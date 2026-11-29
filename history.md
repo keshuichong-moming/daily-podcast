@@ -18,3 +18,6 @@
 - 热点：谷歌发布 DeepCrossAttention 优化架构，最高提速 3 倍
 - 热点：黑五期间电商网站遭遇利用 WebRTC 绕过 CSP 的新型信用卡嗅探脚本
 - 热点：Simon Willison 发布 datasette-mcp 0.4，打通 SQLite 与模型上下文协议
+
+## 2026-11-29 每日开源播客 2026-11-29
+- 主题：每日开源播客 2026-11-29
