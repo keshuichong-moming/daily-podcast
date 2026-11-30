@@ -1,9 +1,7 @@
 name: Daily Podcast Pipeline
 
 on:
-  schedule:
-    # UTC 22:17 = 北京时间次日 06:17，错峰避开整点排队，确保 07:00 前上架 Apple Podcasts
-    - cron: "17 22 * * *"
+  # 云端定时已停用（已切换为 Mac 本地流水线，避免与本地重复发布；保留手动触发应急）
   workflow_dispatch:
     inputs:
       force:

@@ -629,7 +629,7 @@ def call_gemini_generate(
                 "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
                 "generationConfig": {
                     "temperature": 0.7,
-                    "maxOutputTokens": 8192,
+                    "maxOutputTokens": 16384,
                 },
             }
             if use_grounding:
@@ -886,12 +886,13 @@ def run_generate(
     target_date: str,
     force: bool = False,
     dry_run_collect: bool = False,
+    dump_collect_json: str = "",
 ) -> int:
     channel.episodes_path.mkdir(parents=True, exist_ok=True)
     script_path = channel.episodes_path / f"{target_date}-script.txt"
     notes_path = channel.episodes_path / f"{target_date}-notes.md"
 
-    if not dry_run_collect and not force and script_path.exists() and script_path.stat().st_size > 200:
+    if not dry_run_collect and not dump_collect_json and not force and script_path.exists() and script_path.stat().st_size > 200:
         log(f"当天口播稿已存在，幂等跳过：{script_path.name}（如需重跑请传 --force）")
         return 0
 
@@ -918,6 +919,21 @@ def run_generate(
         f"素材采集完成：HN 热点 {len(hn_stories)} 条，技术 RSS {len(rss_items)} 条，"
         f"GitHub 候选项目 {len(github_projects)} 个（含 README 原文 {readme_count} 个）"
     )
+
+    if dump_collect_json:
+        full_payload = {
+            "target_date_beijing": target_date,
+            "preferences_md": preferences_text.strip(),
+            "recent_history_14d": recent_history_lines,
+            "hn_top_stories": hn_stories,
+            "tech_rss_recent": rss_items,
+            "github_candidates_with_readme": github_projects,
+        }
+        out_p = Path(dump_collect_json).expanduser().resolve()
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(full_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        log(f"完整采集素材已落盘：{out_p}")
+        return 0
 
     if dry_run_collect:
         preview = {
@@ -984,7 +1000,9 @@ def run_generate(
 
         script, notes, hist_obj = parse_llm_output(raw_output, target_date)
         char_len = len(re.sub(r"\s+", "", script))
-        if char_len >= 1800 and notes.startswith("# "):
+        notes_body = "\n".join(notes.splitlines()[1:]) if len(notes.splitlines()) > 1 else ""
+        notes_body_len = len(re.sub(r"\s+", "", notes_body))
+        if char_len >= 1800 and notes.startswith("# ") and notes_body_len >= 80:
             script_path.write_text(script + "\n", encoding="utf-8")
             notes_path.write_text(notes, encoding="utf-8")
             projects = hist_obj.get("projects") if isinstance(hist_obj.get("projects"), list) else []
@@ -1016,6 +1034,7 @@ def main() -> int:
     parser.add_argument("--date", default="", help="目标日期 YYYY-MM-DD（默认北京时间今天）")
     parser.add_argument("--force", action="store_true", help="即使当天稿件已存在也强制重新生成")
     parser.add_argument("--dry-run-collect", action="store_true", help="仅测试多源素材采集，不调用大模型")
+    parser.add_argument("--dump-collect-json", default="", help="将完整采集素材（含 README 原文、口味档案、近 14 天去重）导出为 JSON 文件，不调用大模型")
     args = parser.parse_args()
 
     repo_dir = resolve_repo_dir(args.repo_dir)
@@ -1029,6 +1048,7 @@ def main() -> int:
         target_date=target_date,
         force=args.force,
         dry_run_collect=args.dry_run_collect,
+        dump_collect_json=args.dump_collect_json,
     )
 
 
