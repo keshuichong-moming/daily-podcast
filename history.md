@@ -22,5 +22,11 @@
 ## 2026-11-29 每日开源播客 2026-11-29
 - 主题：每日开源播客 2026-11-29
 
-## 2026-11-30 AI Agent 进化论：从方法论到裸机 LLM 的工程实践
-- 主题：AI Agent 进化论：从方法论到裸机 LLM 的工程实践
+## 2026-11-30 帮修 CI 的开源 Agent、本地优先视频切片与红队安全技能引擎
+- 项目：Tracer-Cloud/opensre（https://github.com/Tracer-Cloud/opensre）— 开源自托管的 CI/CD 可靠性与故障排查 Agent
+- 项目：zhouxiaoka/autoclip（https://github.com/zhouxiaoka/autoclip）— 本地优先的开源 AI 视频切片工具与 MCP Server
+- 项目：elementalsouls/Claude-BugHunter（https://github.com/elementalsouls/Claude-BugHunter）— 面向外部攻击面与漏洞赏金的 Agent 技能包与编排引擎
+- 热点：Rust 内存分配器接口迈向稳定化
+- 热点：用 Proxmox + Forgejo + Ansible 搭建全自托管远程 AI 开发工厂
+- 热点：TrojanMaxxing 论文：低成本给视觉语言模型植入后门
+- 热点：Floodgates 让循环语言模型推理最高提速 7.5 倍
