@@ -7,3 +7,5 @@ __pycache__/
 .pytest_cache/
 .state/latest_gemini_raw.txt
 .state/latest_collect.json
+episodes/_test/
+episodes/*.ready
