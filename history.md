@@ -30,3 +30,12 @@
 - 热点：用 Proxmox + Forgejo + Ansible 搭建全自托管远程 AI 开发工厂
 - 热点：TrojanMaxxing 论文：低成本给视觉语言模型植入后门
 - 热点：Floodgates 让循环语言模型推理最高提速 7.5 倍
+
+## 2026-12-01 纯 Rust 逆向英伟达内核驱动、Agent 上下文省钱代理与全协议跨平台下载器
+- 项目：QuixiAI/nvdriver（https://github.com/QuixiAI/nvdriver）— 纯净室逆向开发的开源 Rust Linux 内核级 NVIDIA 显卡驱动，解锁 P2P、NVENC 与 Tesla V100 显存频率限制
+- 项目：JuliusBrussee/caveman（https://github.com/JuliusBrussee/caveman）— 让编程 Agent 少说废话、用本地 3.6MB 小模型智能裁剪工具输出的本地代理与技能套件
+- 项目：XiaoYouChR/Ghost-Downloader-3（https://github.com/XiaoYouChR/Ghost-Downloader-3）— 基于 Python 异步与浏览器 TLS 指纹模拟的跨平台全协议下载器与 CLI 工具
+- 热点：Ai2 发布全开源混合架构小模型家族 Olmicro（275M–2.7B）及 1707 个训练中间检查点
+- 热点：IBM 开源轻量级端到端文档结构化视觉模型 Granite Docling V2（2B 与 500M）
+- 热点：NVIDIA 开源模型评测失败模式自动诊断工具包 AutoFA
+- 热点：CDN77 查明 Linux 内核非根 cgroup 隐藏 TCP 限速根因并向内核贡献 sock_throttled 计数器
