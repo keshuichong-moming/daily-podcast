@@ -102,21 +102,23 @@ done
 shopt -u nullglob
 
 BUILT_STEMS=()
-for stem in "${PENDING_STEMS[@]}"; do
-  log "检测到新完成稿件 ${stem}.ready，开始免费配音并更新 RSS（ALLOW_WTL_FALLBACK=false）..."
-  if REPO_DIR="$REPO" ALLOW_WTL_FALLBACK="false" \
-    "$PYTHON" "$BUILDER" --repo-dir "$REPO" --only-stem "$stem" >> "$LOG" 2>&1; then
-    mp3_file="$REPO/episodes/${stem}.mp3"
-    if [ -f "$mp3_file" ] && [ "$(stat -f%z "$mp3_file" 2>/dev/null || echo 0)" -gt 1024 ]; then
-      BUILT_STEMS+=("$stem")
-      log "配音与 RSS 构建成功：$stem"
+if [ "${#PENDING_STEMS[@]}" -gt 0 ]; then
+  for stem in "${PENDING_STEMS[@]}"; do
+    log "检测到新完成稿件 ${stem}.ready，开始免费配音并更新 RSS（ALLOW_WTL_FALLBACK=false）..."
+    if REPO_DIR="$REPO" ALLOW_WTL_FALLBACK="false" \
+      "$PYTHON" "$BUILDER" --repo-dir "$REPO" --only-stem "$stem" >> "$LOG" 2>&1; then
+      mp3_file="$REPO/episodes/${stem}.mp3"
+      if [ -f "$mp3_file" ] && [ "$(stat -f%z "$mp3_file" 2>/dev/null || echo 0)" -gt 1024 ]; then
+        BUILT_STEMS+=("$stem")
+        log "配音与 RSS 构建成功：$stem"
+      else
+        log "ERROR: 构建返回 0 但未生成有效音频 $mp3_file"
+      fi
     else
-      log "ERROR: 构建返回 0 但未生成有效音频 $mp3_file"
+      log "ERROR: 音频构建失败 ($stem)，等待下次巡检重试"
     fi
-  else
-    log "ERROR: 音频构建失败 ($stem)，等待下次巡检重试"
-  fi
-done
+  done
+fi
 
 # 2. 仅当本次生成了新正式音频时，提交正式文件（绝不提交 episodes/_test/ 或 *.ready）
 if [ "${#BUILT_STEMS[@]}" -gt 0 ]; then
