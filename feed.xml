@@ -9,13 +9,80 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 10–15 分钟，用说人话的方式聊过去 24 小时 AI Agent、开源黑马与实用开发工具。</description>
-    <lastBuildDate>Sun, 29 Nov 2026 11:08:02 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 11:31:59 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 10–15 分钟，用说人话的方式聊过去 24 小时 AI Agent、开源黑马与实用开发工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover.jpg" />
     <itunes:category text="Technology" />
+    <item>
+      <title>AI Agent 进化论：从方法论到裸机 LLM 的工程实践</title>
+      <description># AI Agent 进化论：从方法论到裸机 LLM 的工程实践
+
+（本期深入探讨 AI Agent 如何通过系统方法论提升软件开发效率，一个智能的 Rust 代码迁移工具，以及用纯汇编语言实现 LLM 推理和训练的极致工程项目。）
+
+## 今日热点快讯
+- Google Antigravity Agent 配额消耗：自定义 Agent 消耗 4 倍配额，提示开发者关注 AI 服务计费模型与成本。 [Hacker News](https://github.com/google-antigravity/antigravity-cli/issues/1890)
+- Nvidia 被指控使用盗版书籍训练 AI：揭示 AI 训练数据版权争议，对 AI 伦理和数据合规性提出警示。 [TorrentFreak](https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/)
+- Anthropic 在理论密码分析领域取得突破：AI 技术可能重塑密码学，影响未来安全系统设计。 [Twitter (AndrewCurran_)](https://twitter.com/AndrewCurran_/status/2127127873802911864)
+- 后量子密码学打破政府审查：先进加密技术在对抗信息审查中发挥作用，为隐私保护工具提供新思路。 [Lobsters (xetera.dev)](https://xetera.dev/article/post-quantum-crypto-is-breaking-gov-censors)
+- Simon Willison 论代码驱动的 AI 插画：LLM 生成代码指令而非直接图像，让 AI 视觉内容更可控、可复用。 [Simon Willison](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)
+
+## 开源项目深度拆解
+### 1. obra/superpowers — AI 编码 Agent 的软件开发方法论与技能框架
+- 解决的问题：为 AI 编码 Agent 提供系统性的软件开发流程，使其能像人类工程师一样进行需求分析、设计规划、TDD 和子 Agent 驱动开发，提升代码质量和工程规范。
+- 实现要点：通过一套可插拔的技能集，让 Agent 遵循结构化的 SDLC 流程，包括需求提炼（spec）、计划制定、TDD 实践、YAGNI 和 DRY 原则，并支持子 Agent 协作与审查。兼容 Claude Code, Codex, Gemini CLI 等多种主流 Agent。
+- 适用人群与局限：适用于 AI Agent 开发者、希望将 Agent 融入开发流程的个人或团队。局限在于需要现有 Agent 支持插件，初期仍需人类深度参与需求确认，复杂项目中的子 Agent 协作可能面临挑战。
+- 项目地址：https://github.com/obra/superpowers
+
+### 2. erkamyaman/rust-anything — 行为驱动的多语言代码到 Rust 逐步迁移工具
+- 解决的问题：将现有大型应用逐步、安全地迁移到 Rust，通过行为验证确保迁移过程中功能一致性，降低风险和难度。支持多种源语言。
+- 实现要点：核心是“行为驱动的迁移”。通过 `record` 命令记录原始应用的行为（函数调用、I/O、副作用），然后用 `gate` 命令验证 Rust 版本的行为是否匹配。支持单元级和应用级迁移，处理副作用，并提供 CI 集成。
+- 适用人群与局限：适合有 Rust 迁移需求、追求代码质量和行为一致性的开发者和团队。局限在于录制操作需谨慎（建议沙盒或副本），高度动态行为可能需要额外配置，且核心的逻辑翻译仍需人工完成。
+- 项目地址：https://github.com/erkamyaman/rust-anything
+
+### 3. alesha-pro/llm.asm — 纯汇编实现的极致精简 LLM 推理与训练环境
+- 解决的问题：探索 LLM 在资源极度受限环境下的可能性，追求极致性能和精简，并深入理解 LLM 底层原理。在裸机、Ring -1 和 eBPF 环境中运行 AI。
+- 实现要点：用 100% x86-64 NASM 汇编语言实现 Qwen3-0.6B 推理（12 KB ELF，比 llama.cpp 快 18-36%），裸机可启动 OS（22 KB），以及带盲文 TUI 的 Mini-GPT 训练器（32 KB）。利用 AVX2+F16C、巨页映射等技术极致优化。
+- 适用人群与局限：适合对 LLM 底层、高性能计算、OS 开发和汇编语言有兴趣的硬核开发者；适用于嵌入式、边缘计算等资源受限场景。局限在于开发门槛极高、维护性差，更偏向技术探索和性能验证，不适合快速开发。
+- 项目地址：https://github.com/alesha-pro/llm.asm</description>
+      <itunes:summary># AI Agent 进化论：从方法论到裸机 LLM 的工程实践
+
+（本期深入探讨 AI Agent 如何通过系统方法论提升软件开发效率，一个智能的 Rust 代码迁移工具，以及用纯汇编语言实现 LLM 推理和训练的极致工程项目。）
+
+## 今日热点快讯
+- Google Antigravity Agent 配额消耗：自定义 Agent 消耗 4 倍配额，提示开发者关注 AI 服务计费模型与成本。 [Hacker News](https://github.com/google-antigravity/antigravity-cli/issues/1890)
+- Nvidia 被指控使用盗版书籍训练 AI：揭示 AI 训练数据版权争议，对 AI 伦理和数据合规性提出警示。 [TorrentFreak](https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/)
+- Anthropic 在理论密码分析领域取得突破：AI 技术可能重塑密码学，影响未来安全系统设计。 [Twitter (AndrewCurran_)](https://twitter.com/AndrewCurran_/status/2127127873802911864)
+- 后量子密码学打破政府审查：先进加密技术在对抗信息审查中发挥作用，为隐私保护工具提供新思路。 [Lobsters (xetera.dev)](https://xetera.dev/article/post-quantum-crypto-is-breaking-gov-censors)
+- Simon Willison 论代码驱动的 AI 插画：LLM 生成代码指令而非直接图像，让 AI 视觉内容更可控、可复用。 [Simon Willison](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)
+
+## 开源项目深度拆解
+### 1. obra/superpowers — AI 编码 Agent 的软件开发方法论与技能框架
+- 解决的问题：为 AI 编码 Agent 提供系统性的软件开发流程，使其能像人类工程师一样进行需求分析、设计规划、TDD 和子 Agent 驱动开发，提升代码质量和工程规范。
+- 实现要点：通过一套可插拔的技能集，让 Agent 遵循结构化的 SDLC 流程，包括需求提炼（spec）、计划制定、TDD 实践、YAGNI 和 DRY 原则，并支持子 Agent 协作与审查。兼容 Claude Code, Codex, Gemini CLI 等多种主流 Agent。
+- 适用人群与局限：适用于 AI Agent 开发者、希望将 Agent 融入开发流程的个人或团队。局限在于需要现有 Agent 支持插件，初期仍需人类深度参与需求确认，复杂项目中的子 Agent 协作可能面临挑战。
+- 项目地址：https://github.com/obra/superpowers
+
+### 2. erkamyaman/rust-anything — 行为驱动的多语言代码到 Rust 逐步迁移工具
+- 解决的问题：将现有大型应用逐步、安全地迁移到 Rust，通过行为验证确保迁移过程中功能一致性，降低风险和难度。支持多种源语言。
+- 实现要点：核心是“行为驱动的迁移”。通过 `record` 命令记录原始应用的行为（函数调用、I/O、副作用），然后用 `gate` 命令验证 Rust 版本的行为是否匹配。支持单元级和应用级迁移，处理副作用，并提供 CI 集成。
+- 适用人群与局限：适合有 Rust 迁移需求、追求代码质量和行为一致性的开发者和团队。局限在于录制操作需谨慎（建议沙盒或副本），高度动态行为可能需要额外配置，且核心的逻辑翻译仍需人工完成。
+- 项目地址：https://github.com/erkamyaman/rust-anything
+
+### 3. alesha-pro/llm.asm — 纯汇编实现的极致精简 LLM 推理与训练环境
+- 解决的问题：探索 LLM 在资源极度受限环境下的可能性，追求极致性能和精简，并深入理解 LLM 底层原理。在裸机、Ring -1 和 eBPF 环境中运行 AI。
+- 实现要点：用 100% x86-64 NASM 汇编语言实现 Qwen3-0.6B 推理（12 KB ELF，比 llama.cpp 快 18-36%），裸机可启动 OS（22 KB），以及带盲文 TUI 的 Mini-GPT 训练器（32 KB）。利用 AVX2+F16C、巨页映射等技术极致优化。
+- 适用人群与局限：适合对 LLM 底层、高性能计算、OS 开发和汇编语言有兴趣的硬核开发者；适用于嵌入式、边缘计算等资源受限场景。局限在于开发门槛极高、维护性差，更偏向技术探索和性能验证，不适合快速开发。
+- 项目地址：https://github.com/alesha-pro/llm.asm</itunes:summary>
+      <pubDate>Mon, 30 Nov 2026 11:31:59 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-11-30</guid>
+      <enclosure url="https://keshuichong-moming.github.io/daily-podcast/episodes/2026-11-30.mp3" length="12918430" type="audio/mpeg" />
+      <itunes:duration>00:17:56</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>每日开源播客 2026-11-29</title>
       <description># 每日开源播客 2026-11-29
