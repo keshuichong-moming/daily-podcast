@@ -40,3 +40,6 @@
 
 ## 2026-12-01-b 【好物专题】不派机器人进会议室、完全离线免费的本地会议纪要工具 Yogurt
 - 项目：FrigadeHQ/yogurt（https://github.com/FrigadeHQ/yogurt）— 免费开源、本地离线运行的 AI 会议纪要与转写桌面软件，不派机器人进会议室并支持跨会议问答溯源
+
+## 2026-12-01-c 【好物专题】把 AI 请进文档直接改排版、还能离线转 PDF 的免费办公套件 GenOffice
+- 项目：genspark-ai/genoffice（https://github.com/genspark-ai/genoffice）— 免费开源、本地优先的 AI 办公全家桶，原生读写 Word/Excel/PowerPoint、支持离线转换 PDF 与敏感内容局部遮挡

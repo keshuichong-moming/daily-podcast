@@ -9,13 +9,86 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Tue, 01 Dec 2026 15:04:42 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 16:29:50 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】把 AI 请进文档直接改排版、还能离线转 PDF 的免费办公套件 GenOffice</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:28 别再复制粘贴调排版
+02:51 实测最香和最坑在哪
+06:35 到底值不值得折腾
+
+# 【好物专题】把 AI 请进文档直接改排版、还能离线转 PDF 的免费办公套件 GenOffice
+
+本期《打瞌睡早报》好物专题由老周和小夏面对面闲聊，拆解免费开源的桌面 AI 办公全家桶 GenOffice：不靠来回复制粘贴、直接原格式编辑 Word / Excel / PowerPoint 与 PDF，帮打工人判断是否值得装到电脑上试试。
+
+## 工具信息
+- **工具名称**：GenOffice（`genspark-ai/genoffice`）
+- **定位**：免费、开源、本地优先的 AI 办公全家桶（Microsoft Office 与 LibreOffice 的替代方案）
+- **支持平台**：macOS（Apple Silicon 与 Intel）、Windows（x64 与 Arm）、Linux（deb / rpm / AppImage）
+- **开源协议**：Apache-2.0（软件本体完全免费）
+- **官方网站**：https://genoffice.ai/
+- **GitHub 仓库**：https://github.com/genspark-ai/genoffice
+
+## 核心亮点与实用场景
+- **原生格式、不动原排版**：直接读写 `.docx`、`.xlsx`、`.pptx`，只重写你修改的部分，其余未改动内容按字节原样保留，发回给使用 Microsoft Office 的同事打开不串行、不丢批注和公式。
+- **AI 直接进文件干活、可留痕一键撤回**：
+  - **Docs**：修改以修订追踪形式呈现，每一步生成快照可随时回滚，还支持一键生成文档思维导图；
+  - **Sheets**：内置表格引擎，AI 写入的是可自动重算的活公式与图表，整批改动可一步撤销；
+  - **Slides**：一句话生成可编辑的原生 `.pptx` 演示文稿，支持幻灯片逐页录音旁白；
+  - **PDF**：支持页内直接改字，并可完全在本地离线将 PDF 转为可编辑的 Word / Excel / PowerPoint（含扫描件系统 OCR），无需上传第三方网站。
+- **敏感内容局部遮挡**：在文档或表格中选中敏感段落/单元格隐藏后，自带 AI 面板只会看到占位符，原文留在本地不外发。
+- **本地全文检索与跨文件问答**：支持对工作目录内的多格式文件建立本地全文索引，给常用文件加星标后可跨文件提问并附带出处跳转。
+
+## 上手门槛与注意事项
+- **费用边界**：桌面软件本体与本地离线编辑、PDF 转换完全免费；使用内置 AI 功能需登录 Genspark 账号，或自带 Claude、OpenAI、Gemini、DeepSeek、Qwen、Kimi 等模型 API Key，也可连接本地模型服务。
+- **隐私遮挡边界**：局部隐藏仅对应用内自带 AI 面板生效；若额外配置了命令行（CLI）或 MCP 外部助手直接读取文件，外部工具仍可看到原始文本。
+- **老格式与协同局限**：打开旧版 `.doc` / `.xls` / `.ppt` 或 ODF 文件时会本地转换为新版副本保存，不改动原件；产品主打单机桌面个人办公，多人实时在线协同和移动端体验不如大厂云文档。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:28 别再复制粘贴调排版
+02:51 实测最香和最坑在哪
+06:35 到底值不值得折腾
+
+# 【好物专题】把 AI 请进文档直接改排版、还能离线转 PDF 的免费办公套件 GenOffice
+
+本期《打瞌睡早报》好物专题由老周和小夏面对面闲聊，拆解免费开源的桌面 AI 办公全家桶 GenOffice：不靠来回复制粘贴、直接原格式编辑 Word / Excel / PowerPoint 与 PDF，帮打工人判断是否值得装到电脑上试试。
+
+## 工具信息
+- **工具名称**：GenOffice（`genspark-ai/genoffice`）
+- **定位**：免费、开源、本地优先的 AI 办公全家桶（Microsoft Office 与 LibreOffice 的替代方案）
+- **支持平台**：macOS（Apple Silicon 与 Intel）、Windows（x64 与 Arm）、Linux（deb / rpm / AppImage）
+- **开源协议**：Apache-2.0（软件本体完全免费）
+- **官方网站**：https://genoffice.ai/
+- **GitHub 仓库**：https://github.com/genspark-ai/genoffice
+
+## 核心亮点与实用场景
+- **原生格式、不动原排版**：直接读写 `.docx`、`.xlsx`、`.pptx`，只重写你修改的部分，其余未改动内容按字节原样保留，发回给使用 Microsoft Office 的同事打开不串行、不丢批注和公式。
+- **AI 直接进文件干活、可留痕一键撤回**：
+  - **Docs**：修改以修订追踪形式呈现，每一步生成快照可随时回滚，还支持一键生成文档思维导图；
+  - **Sheets**：内置表格引擎，AI 写入的是可自动重算的活公式与图表，整批改动可一步撤销；
+  - **Slides**：一句话生成可编辑的原生 `.pptx` 演示文稿，支持幻灯片逐页录音旁白；
+  - **PDF**：支持页内直接改字，并可完全在本地离线将 PDF 转为可编辑的 Word / Excel / PowerPoint（含扫描件系统 OCR），无需上传第三方网站。
+- **敏感内容局部遮挡**：在文档或表格中选中敏感段落/单元格隐藏后，自带 AI 面板只会看到占位符，原文留在本地不外发。
+- **本地全文检索与跨文件问答**：支持对工作目录内的多格式文件建立本地全文索引，给常用文件加星标后可跨文件提问并附带出处跳转。
+
+## 上手门槛与注意事项
+- **费用边界**：桌面软件本体与本地离线编辑、PDF 转换完全免费；使用内置 AI 功能需登录 Genspark 账号，或自带 Claude、OpenAI、Gemini、DeepSeek、Qwen、Kimi 等模型 API Key，也可连接本地模型服务。
+- **隐私遮挡边界**：局部隐藏仅对应用内自带 AI 面板生效；若额外配置了命令行（CLI）或 MCP 外部助手直接读取文件，外部工具仍可看到原始文本。
+- **老格式与协同局限**：打开旧版 `.doc` / `.xls` / `.ppt` 或 ODF 文件时会本地转换为新版副本保存，不改动原件；产品主打单机桌面个人办公，多人实时在线协同和移动端体验不如大厂云文档。</itunes:summary>
+      <pubDate>Tue, 01 Dec 2026 16:29:50 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-01-c</guid>
+      <enclosure url="https://keshuichong-moming.github.io/daily-podcast/episodes/2026-12-01-c.mp3" length="7894490" type="audio/mpeg" />
+      <itunes:duration>00:07:53</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【好物专题】不派机器人进会议室、完全离线免费的本地会议纪要工具 Yogurt</title>
       <description>【本期章节】
