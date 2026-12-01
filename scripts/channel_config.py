@@ -60,9 +60,9 @@ class AudioMixConfig:
 class ChannelConfig:
     repo_dir: Path
     id: str = "daily-open-source"
-    title: str = "每日开源播客"
+    title: str = "打瞌睡早报"
     author: str = "打瞌睡"
-    description: str = "每天 5–8 分钟，快报与好物专题分期放送，用大白话聊清好用的 AI 新工具、实用开源软件和科技新鲜事。"
+    description: str = "每天 5–8 分钟，每日快报与好物专题分期放送：快报聊国际局势、金融股市与全网飙升热点，专题用大白话讲透一个实用新工具。"
     language: str = "zh-cn"
     site_base: str = "https://keshuichong-moming.github.io/daily-podcast"
     output_dir: str = "."

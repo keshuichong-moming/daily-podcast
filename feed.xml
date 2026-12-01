@@ -4,18 +4,18 @@
      xmlns:atom="http://www.w3.org/2005/Atom"
      xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>每日开源播客</title>
+    <title>打瞌睡早报</title>
     <link>https://keshuichong-moming.github.io/daily-podcast/</link>
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
-    <description>每天 5–8 分钟，快报与好物专题分期放送，用大白话聊清好用的 AI 新工具、实用开源软件和科技新鲜事。</description>
+    <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报聊国际局势、金融股市与全网飙升热点，专题用大白话讲透一个实用新工具。</description>
     <lastBuildDate>Tue, 01 Dec 2026 09:24:13 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
-    <itunes:summary>每天 5–8 分钟，快报与好物专题分期放送，用大白话聊清好用的 AI 新工具、实用开源软件和科技新鲜事。</itunes:summary>
+    <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报聊国际局势、金融股市与全网飙升热点，专题用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
-    <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover.jpg" />
-    <itunes:category text="Technology" />
+    <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v2.jpg" />
+    <itunes:category text="News" />
     <item>
       <title>【每日快报】亚洲关税谈判与股市反弹、人工智能主动踩刹车及年度词汇出炉</title>
       <description># 【每日快报】亚洲关税谈判与股市反弹、人工智能主动踩刹车及年度词汇出炉

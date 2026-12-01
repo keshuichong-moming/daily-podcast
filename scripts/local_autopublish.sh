@@ -85,6 +85,7 @@ fi
 # 1. 仅扫描顶层 episodes/*.ready（严格忽略 episodes/_test/ 与子目录）
 shopt -s nullglob
 PENDING_STEMS=()
+FORCE_STEMS=()
 for ready_file in "$REPO/episodes/"*.ready; do
   [ -f "$ready_file" ] || continue
   base="$(basename "$ready_file")"
@@ -92,24 +93,36 @@ for ready_file in "$REPO/episodes/"*.ready; do
   script_file="$REPO/episodes/${stem}-script.txt"
   mp3_file="$REPO/episodes/${stem}.mp3"
 
-  # 必须有非空口播稿，且尚未生成有效 MP3（绝不覆盖已发布期次）
+  # 必须有非空口播稿
   if [ ! -s "$script_file" ]; then
     log "SKIP $stem: 检测到 $base 但缺少非空口播稿 ${stem}-script.txt"
     continue
   fi
-  if [ -f "$mp3_file" ] && [ "$(stat -f%z "$mp3_file" 2>/dev/null || echo 0)" -gt 1024 ]; then
-    continue
+  # 若 MP3 尚不存在，或 .ready 晚于现有 MP3（桌面版 Gemini 刚重跑覆盖了当期新稿），则触发构建
+  if [ ! -f "$mp3_file" ] || [ "$(stat -f%z "$mp3_file" 2>/dev/null || echo 0)" -le 1024 ]; then
+    PENDING_STEMS+=("$stem")
+  elif [ "$ready_file" -nt "$mp3_file" ]; then
+    PENDING_STEMS+=("$stem")
+    FORCE_STEMS+=("$stem")
   fi
-  PENDING_STEMS+=("$stem")
 done
 shopt -u nullglob
 
 BUILT_STEMS=()
 if [ "${#PENDING_STEMS[@]}" -gt 0 ]; then
   for stem in "${PENDING_STEMS[@]}"; do
-    log "检测到新完成稿件 ${stem}.ready，开始免费配音并更新 RSS（ALLOW_WTL_FALLBACK=false）..."
+    EXTRA_FLAGS=()
+    if [ "${#FORCE_STEMS[@]}" -gt 0 ]; then
+      for fstem in "${FORCE_STEMS[@]}"; do
+        if [ "$fstem" = "$stem" ]; then
+          EXTRA_FLAGS+=("--force")
+          break
+        fi
+      done
+    fi
+    log "检测到新完成稿件 ${stem}.ready，开始免费配音、配乐混音并更新 RSS（ALLOW_WTL_FALLBACK=false）..."
     if REPO_DIR="$REPO" ALLOW_WTL_FALLBACK="false" \
-      "$PYTHON" "$BUILDER" --repo-dir "$REPO" --only-stem "$stem" >> "$LOG" 2>&1; then
+      "$PYTHON" "$BUILDER" --repo-dir "$REPO" --only-stem "$stem" ${EXTRA_FLAGS[@]+"${EXTRA_FLAGS[@]}"} >> "$LOG" 2>&1; then
       mp3_file="$REPO/episodes/${stem}.mp3"
       if [ -f "$mp3_file" ] && [ "$(stat -f%z "$mp3_file" 2>/dev/null || echo 0)" -gt 1024 ]; then
         BUILT_STEMS+=("$stem")
