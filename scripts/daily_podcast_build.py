@@ -261,7 +261,7 @@ def gemini_tts_chunk(
             if resp.status_code != 200:
                 log(f"  [gemini-free] HTTP {resp.status_code} (attempt {attempt}/3)")
                 if resp.status_code == 429:
-                    time.sleep(26)
+                    time.sleep(30 + 15 * (attempt - 1))
                     continue
                 if resp.status_code in (500, 502, 503, 504):
                     time.sleep(6 * attempt)
@@ -538,7 +538,7 @@ def edge_tts_chunk(
     return False
 
 
-def probe_duration_seconds(ffprobe_bin: str, mp3_path: Path) -> int:
+def probe_duration_float(ffprobe_bin: str, media_path: Path) -> float:
     try:
         out = subprocess.check_output(
             [
@@ -546,13 +546,127 @@ def probe_duration_seconds(ffprobe_bin: str, mp3_path: Path) -> int:
                 "-v", "error",
                 "-show_entries", "format=duration",
                 "-of", "default=noprint_wrappers=1:nokey=1",
-                str(mp3_path),
+                str(media_path),
             ],
             text=True,
         ).strip()
-        return max(1, int(round(float(out))))
+        return max(0.5, float(out))
     except Exception:
-        return 60
+        return 60.0
+
+
+def probe_duration_seconds(ffprobe_bin: str, mp3_path: Path) -> int:
+    return max(1, int(round(probe_duration_float(ffprobe_bin, mp3_path))))
+
+
+def master_podcast_mp3(
+    ffmpeg_bin: str,
+    ffprobe_bin: str,
+    channel: ChannelConfig,
+    concat_list: Path,
+    tmp_dir: Path,
+    out_mp3: Path,
+) -> bool:
+    """对拼接人声执行播客母带处理：有背景乐时自动加入片头淡入、EQ避让与侧链闪避铺底、片尾回升淡出。"""
+    bgm_path = channel.bgm_path
+    use_bgm = bool(bgm_path and bgm_path.is_file() and bgm_path.stat().st_size > 1000)
+
+    if not use_bgm:
+        subprocess.run(
+            [
+                ffmpeg_bin, "-y",
+                "-f", "concat", "-safe", "0", "-i", str(concat_list),
+                "-af", "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11",
+                "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "96k",
+                str(out_mp3),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return False
+
+    # 1. 先导出干净规范化人声主轨（44.1kHz stereo WAV，便于与立体声配乐混音和侧链闪避）
+    voice_wav = tmp_dir / "voice_norm.wav"
+    subprocess.run(
+        [
+            ffmpeg_bin, "-y",
+            "-f", "concat", "-safe", "0", "-i", str(concat_list),
+            "-af", "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=9",
+            "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le",
+            str(voice_wav),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    voice_dur = probe_duration_float(ffprobe_bin, voice_wav)
+    cfg = channel.audio
+    intro_solo = max(0.0, cfg.intro_solo_sec)
+    intro_fade = max(0.3, cfg.intro_fade_sec)
+    outro_tail = max(1.0, cfg.outro_tail_sec)
+    outro_fade = min(outro_tail, max(0.5, cfg.outro_fade_sec))
+    total_dur = intro_solo + voice_dur + outro_tail
+
+    t1 = intro_solo
+    t2 = intro_solo + intro_fade
+    t3 = intro_solo + voice_dur
+    t4 = min(total_dur, t3 + 1.2)
+    iv = max(0.05, min(1.0, cfg.intro_volume))
+    bv = max(0.02, min(0.5, cfg.bed_volume))
+    ov = max(0.05, min(1.0, cfg.outro_volume))
+    fade_out_start = max(0.0, total_dur - outro_fade)
+    delay_ms = int(round(intro_solo * 1000))
+
+    # 三段平滑动态包络：片头主旋律 -> 人声开口时平滑降入柔和铺底 -> 人声结束后回升片尾并优雅淡出
+    vol_expr = (
+        f"if(lt(t,{t1:.3f}),{iv:.3f},"
+        f"if(lt(t,{t2:.3f}),{iv:.3f}-({iv - bv:.3f})*(t-{t1:.3f})/{intro_fade:.3f},"
+        f"if(lt(t,{t3:.3f}),{bv:.3f},"
+        f"if(lt(t,{t4:.3f}),{bv:.3f}+({ov - bv:.3f})*(t-{t3:.3f})/{max(0.1, t4 - t3):.3f},{ov:.3f}))))"
+    )
+
+    # 先让出 1.8kHz 人声清晰度核心区，再叠加三段动态包络与头尾淡入淡出
+    bgm_chain = (
+        f"[1:a]aresample=44100,aformat=channel_layouts=stereo,"
+        f"highpass=f=90,lowpass=f=7000,equalizer=f=1800:t=q:w=1.2:g=-4,"
+        f"volume='{vol_expr}':eval=frame,"
+        f"afade=t=in:st=0:d=0.6,"
+        f"afade=t=out:st={fade_out_start:.3f}:d={outro_fade:.3f}[bgm_env]"
+    )
+
+    if cfg.ducking_enabled:
+        filter_complex = (
+            f"[0:a]adelay={delay_ms}|{delay_ms},apad=whole_dur={total_dur:.3f},asplit=2[v_mix][v_sc];"
+            f"{bgm_chain};"
+            f"[bgm_env][v_sc]sidechaincompress=threshold=0.025:ratio=3.0:attack=120:release=450:makeup=1[bgm_duck];"
+            f"[v_mix][bgm_duck]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+            f"alimiter=limit=0.95,loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+        )
+    else:
+        filter_complex = (
+            f"[0:a]adelay={delay_ms}|{delay_ms},apad=whole_dur={total_dur:.3f}[v_mix];"
+            f"{bgm_chain};"
+            f"[v_mix][bgm_env]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+            f"alimiter=limit=0.95,loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+        )
+
+    subprocess.run(
+        [
+            ffmpeg_bin, "-y",
+            "-i", str(voice_wav),
+            "-stream_loop", "-1", "-t", f"{total_dur:.3f}", "-i", str(bgm_path),
+            "-filter_complex", filter_complex,
+            "-map", "[out]",
+            "-ar", "44100", "-ac", "2", "-c:a", "libmp3lame", "-b:a", cfg.stereo_bitrate,
+            str(out_mp3),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    return True
 
 
 def synthesize_episode(
@@ -663,18 +777,13 @@ def synthesize_episode(
         concat_list.write_text("\n".join(concat_lines) + "\n", encoding="utf-8")
 
         tmp_out = tmp_dir / f"{stem}.mp3"
-        # 播客响度标准 -16 LUFS，CBR 96kbps 44.1kHz mono（苹果播客进度条最稳）
-        subprocess.run(
-            [
-                ffmpeg_bin, "-y",
-                "-f", "concat", "-safe", "0", "-i", str(concat_list),
-                "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-                "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "96k",
-                str(tmp_out),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+        bgm_mixed = master_podcast_mp3(
+            ffmpeg_bin=ffmpeg_bin,
+            ffprobe_bin=ffprobe_bin,
+            channel=channel,
+            concat_list=concat_list,
+            tmp_dir=tmp_dir,
+            out_mp3=tmp_out,
         )
 
         duration_sec = probe_duration_seconds(ffprobe_bin, tmp_out)
@@ -684,7 +793,7 @@ def synthesize_episode(
         # 日志脱敏：仅输出通道分布、耗时和是否触发预算护栏，绝不打印余额或密钥
         log(
             f"合成完成: {asset.filename} ({asset.size / 1024:.1f} KB, {format_hhmmss(duration_sec)}) | "
-            f"通道=[{used_summary}] | 总耗时={total_elapsed:.1f}s | "
+            f"通道=[{used_summary}] | 配乐混音={bgm_mixed} | 总耗时={total_elapsed:.1f}s | "
             f"预算护栏触发={wtl_budget_state['tripped']}"
         )
         return asset

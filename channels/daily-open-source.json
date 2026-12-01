@@ -2,7 +2,7 @@
   "id": "daily-open-source",
   "title": "每日开源播客",
   "author": "打瞌睡",
-  "description": "每天 10–15 分钟，用说人话的方式聊过去 24 小时 AI Agent、开源黑马与实用开发工具。",
+  "description": "每天 5–8 分钟，快报与好物专题分期放送，用大白话聊清好用的 AI 新工具、实用开源软件和科技新鲜事。",
   "language": "zh-cn",
   "site_base": "https://keshuichong-moming.github.io/daily-podcast",
   "output_dir": ".",
@@ -20,10 +20,22 @@
     "gemini_model": "gemini-3.8-flash-tts",
     "gemini_voice_main": "Charon",
     "gemini_voice_cohost": "Sulafat",
-    "gemini_style": "像懂技术的朋友聊天，语速自然，吐字清晰，中英混读顺滑，不要僵硬播音腔",
+    "gemini_style": "像懂行的朋友轻松聊天，语速自然，吐字清晰，大白话讲述顺滑有温度，不要僵硬播音腔",
     "gemini_pace_seconds": 22.0,
     "edge_voice_main": "zh-CN-YunxiNeural",
     "edge_voice_cohost": "zh-CN-XiaoxiaoNeural"
+  },
+  "audio": {
+    "bgm_file": "assets/bgm/podcast-theme.mp3",
+    "intro_solo_sec": 3.5,
+    "intro_fade_sec": 2.0,
+    "intro_volume": 0.72,
+    "bed_volume": 0.14,
+    "outro_volume": 0.65,
+    "outro_tail_sec": 6.0,
+    "outro_fade_sec": 3.5,
+    "ducking_enabled": true,
+    "stereo_bitrate": "128k"
   },
   "storage": {
     "backend": "git"

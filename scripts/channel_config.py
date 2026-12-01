@@ -43,12 +43,26 @@ class StorageConfig:
 
 
 @dataclass
+class AudioMixConfig:
+    bgm_file: str = ""
+    intro_solo_sec: float = 3.5
+    intro_fade_sec: float = 2.0
+    intro_volume: float = 0.55
+    bed_volume: float = 0.13
+    outro_volume: float = 0.52
+    outro_tail_sec: float = 6.0
+    outro_fade_sec: float = 3.5
+    ducking_enabled: bool = True
+    stereo_bitrate: str = "128k"
+
+
+@dataclass
 class ChannelConfig:
     repo_dir: Path
     id: str = "daily-open-source"
     title: str = "每日开源播客"
     author: str = "打瞌睡"
-    description: str = "每天 10–15 分钟，用说人话的方式聊过去 24 小时 AI Agent、开源黑马与实用开发工具。"
+    description: str = "每天 5–8 分钟，快报与好物专题分期放送，用大白话聊清好用的 AI 新工具、实用开源软件和科技新鲜事。"
     language: str = "zh-cn"
     site_base: str = "https://keshuichong-moming.github.io/daily-podcast"
     output_dir: str = "."
@@ -63,6 +77,7 @@ class ChannelConfig:
     category: str = "Technology"
     explicit: bool = False
     tts: TTSConfig = field(default_factory=TTSConfig)
+    audio: AudioMixConfig = field(default_factory=AudioMixConfig)
     storage: StorageConfig = field(default_factory=StorageConfig)
 
     @property
@@ -92,6 +107,16 @@ class ChannelConfig:
     @property
     def state_path(self) -> Path:
         return (self.repo_dir / self.state_file).resolve()
+
+    @property
+    def bgm_path(self) -> Path | None:
+        raw = (self.audio.bgm_file or "").strip()
+        if not raw:
+            return None
+        p = Path(raw)
+        if not p.is_absolute():
+            p = (self.repo_dir / p).resolve()
+        return p
 
     @property
     def feed_url(self) -> str:
@@ -132,6 +157,20 @@ def load_channel_config(repo_dir: Path, channel_path: str | None = None) -> Chan
         edge_voice_cohost=str(tts_raw.get("edge_voice_cohost") or TTSConfig.edge_voice_cohost),
     )
 
+    audio_raw = data.get("audio") if isinstance(data.get("audio"), dict) else {}
+    audio = AudioMixConfig(
+        bgm_file=str(audio_raw.get("bgm_file") or ""),
+        intro_solo_sec=float(audio_raw.get("intro_solo_sec", AudioMixConfig.intro_solo_sec)),
+        intro_fade_sec=float(audio_raw.get("intro_fade_sec", AudioMixConfig.intro_fade_sec)),
+        intro_volume=float(audio_raw.get("intro_volume", AudioMixConfig.intro_volume)),
+        bed_volume=float(audio_raw.get("bed_volume", AudioMixConfig.bed_volume)),
+        outro_volume=float(audio_raw.get("outro_volume", AudioMixConfig.outro_volume)),
+        outro_tail_sec=float(audio_raw.get("outro_tail_sec", AudioMixConfig.outro_tail_sec)),
+        outro_fade_sec=float(audio_raw.get("outro_fade_sec", AudioMixConfig.outro_fade_sec)),
+        ducking_enabled=bool(audio_raw.get("ducking_enabled", AudioMixConfig.ducking_enabled)),
+        stereo_bitrate=str(audio_raw.get("stereo_bitrate") or AudioMixConfig.stereo_bitrate),
+    )
+
     storage_raw = data.get("storage") if isinstance(data.get("storage"), dict) else {}
     storage = StorageConfig(
         backend=str(os.environ.get("AUDIO_STORAGE_BACKEND") or storage_raw.get("backend") or "git").strip().lower(),
@@ -160,5 +199,6 @@ def load_channel_config(repo_dir: Path, channel_path: str | None = None) -> Chan
         category=str(data.get("category") or "Technology"),
         explicit=bool(data.get("explicit", False)),
         tts=tts,
+        audio=audio,
         storage=storage,
     )

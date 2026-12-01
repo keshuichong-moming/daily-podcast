@@ -8,10 +8,10 @@
     <link>https://keshuichong-moming.github.io/daily-podcast/</link>
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
-    <description>每天 10–15 分钟，用说人话的方式聊过去 24 小时 AI Agent、开源黑马与实用开发工具。</description>
+    <description>每天 5–8 分钟，快报与好物专题分期放送，用大白话聊清好用的 AI 新工具、实用开源软件和科技新鲜事。</description>
     <lastBuildDate>Tue, 01 Dec 2026 06:11:40 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
-    <itunes:summary>每天 10–15 分钟，用说人话的方式聊过去 24 小时 AI Agent、开源黑马与实用开发工具。</itunes:summary>
+    <itunes:summary>每天 5–8 分钟，快报与好物专题分期放送，用大白话聊清好用的 AI 新工具、实用开源软件和科技新鲜事。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover.jpg" />

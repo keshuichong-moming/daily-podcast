@@ -43,6 +43,9 @@ if [ "${1:-}" = "--test-dry-run" ]; then
   trap 'rm -rf "$TMP_STAGE"' EXIT
   mkdir -p "$TMP_STAGE/episodes" "$TMP_STAGE/.state" "$TMP_STAGE/channels"
   cp "$REPO/channels/daily-open-source.json" "$TMP_STAGE/channels/daily-open-source.json"
+  if [ -d "$REPO/assets" ]; then
+    ln -s "$REPO/assets" "$TMP_STAGE/assets"
+  fi
   cp "$TEST_SCRIPT" "$TMP_STAGE/episodes/${TEST_STEM}-script.txt"
   if [ -f "$REPO/episodes/_test/${TEST_STEM}-notes.md" ]; then
     cp "$REPO/episodes/_test/${TEST_STEM}-notes.md" "$TMP_STAGE/episodes/${TEST_STEM}-notes.md"
