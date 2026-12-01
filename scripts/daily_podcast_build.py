@@ -60,7 +60,7 @@ LEGACY_CACHE_HASH_DB = Path.home() / ".cache" / "daily-podcast" / "built_hashes.
 USER_AGENT = "daily-podcast-builder/3.0 (+https://github.com/keshuichong-moming/daily-podcast)"
 
 SPEAKER_LINE_RE = re.compile(
-    r"^\s*(主讲|搭档|副主持|男|女|主播A|主播B|嘉宾|主持|A|B)\s*[：:]\s*(.+)$"
+    r"^\s*(老周|小夏|主讲|搭档|副主持|男|女|主播A|主播B|嘉宾|主持|A|B)\s*[：:]\s*(.+)$"
 )
 COLD_OPEN_RE = re.compile(r"^\s*(?:\[\s*COLD_OPEN\s*\]|【\s*(?:开场钩子|冷开场)\s*】)\s*$", re.IGNORECASE)
 SECTION_RE = re.compile(
@@ -210,10 +210,10 @@ def clean_spoken_fragment(raw: str) -> str:
 
 
 def _speaker_to_role(label: str) -> str:
-    return "cohost" if label in ("搭档", "副主持", "女", "主播B", "嘉宾", "B") else "main"
+    return "cohost" if label in ("小夏", "搭档", "副主持", "女", "主播B", "嘉宾", "B") else "main"
 
 
-def _build_section_blocks(raw_body: str, max_chars: int = 1150) -> tuple[list[SpeechBlock], bool]:
+def _build_section_blocks(raw_body: str, max_chars: int = 1250) -> tuple[list[SpeechBlock], bool]:
     """将单个章节正文解析为语音合成块，自动识别双人对谈或单人口播。"""
     cleaned = clean_spoken_fragment(raw_body)
     if not cleaned:
@@ -286,7 +286,7 @@ def _build_section_blocks(raw_body: str, max_chars: int = 1150) -> tuple[list[Sp
     return [SpeechBlock(turns=[("main", c)], is_dialog=False) for c in chunks], False
 
 
-def parse_episode_structure(raw: str, max_chars: int = 1150) -> list[EpisodeSection]:
+def parse_episode_structure(raw: str, max_chars: int = 1250) -> list[EpisodeSection]:
     """解析整期口播稿为结构化章节列表（支持 [COLD_OPEN] 与 [SECTION: 标题]，兼容无标记旧稿）。"""
     text = raw.replace("\r\n", "\n").replace("\r", "\n")
     lines = text.splitlines()
@@ -1230,8 +1230,14 @@ def synthesize_episode(
                 log(f"  [{idx+1}/{len(flat_blocks)}] 通道=wtl-gemini 成功 ({blk.char_count} 字, {time.time()-seg_t0:.1f}s)")
             wtl_all_ok = all_ok
 
-        # 第三级：免费无限 Edge-TTS 整期一致合成（支持单人及双人自然对谈）
+        # 第三级：免费无限 Edge-TTS（仅限单人口播兜底；双人对谈默认严禁降级为机械 Edge-TTS，宁可等待 Gemini 重试）
         if not gemini_all_ok and not wtl_all_ok:
+            allow_edge_dialog = os.environ.get("ALLOW_EDGE_DIALOG_FALLBACK", "false").strip().lower() in ("1", "true", "yes")
+            if any_dialog and not allow_edge_dialog:
+                log(
+                    "  双人对谈拒绝降级为低配 Edge-TTS（避免发假机械音），中止本次构建并等待下次巡检自动重试 Gemini 3.8 Flash 原生多说话人语音。"
+                )
+                return None, []
             block_wav_map.clear()
             channel_counts = {"gemini-free": 0, "wtl-gemini": 0, "edge-tts": 0}
             for idx, (si, bi, blk) in enumerate(flat_blocks):

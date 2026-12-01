@@ -20,8 +20,8 @@
     "gemini_model": "gemini-3.8-flash-tts",
     "gemini_voice_main": "Charon",
     "gemini_voice_cohost": "Sulafat",
-    "gemini_style": "像懂行的朋友轻松聊天，语速自然利落，吐字清晰，大白话讲述有温度有节奏，不要僵硬播音腔",
-    "gemini_style_cohost": "像好奇心强、反应机敏的好友搭档，自然插话追问和替听众发问，语气温和松弛有生活感",
+    "gemini_style": "你是老周，30多岁爱折腾实测的实用派哥们，正跟多年老友小夏面对面喝咖啡闲聊。语速自然放松，带轻微调侃、气口停顿和真实笑意，像聊家常一样顺着对方的话接茬回应，绝对不要播音腔或念稿感",
+    "gemini_style_cohost": "你是小夏，跟老周熟得能互怼的清醒打工人搭子，面对面聊天反应快、会自然轻笑、会忍不住吐槽插嘴和追问，语气鲜活灵动带生活烟火气，像真人在对话而不是记者念采访提纲",
     "gemini_pace_seconds": 22.0,
     "edge_voice_main": "zh-CN-YunxiNeural",
     "edge_voice_cohost": "zh-CN-XiaoxiaoNeural"
