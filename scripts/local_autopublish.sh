@@ -14,6 +14,7 @@ set -euo pipefail
 
 export PATH="/Users/admin/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export ALLOW_WTL_FALLBACK="false"
+export TTS_SOURCE="${TTS_SOURCE:-auto}"
 
 REPO="/Users/admin/播客"
 PYTHON="/Users/admin/.local/bin/python3"

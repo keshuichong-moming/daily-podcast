@@ -52,6 +52,13 @@ if str(SCRIPT_DIR) not in sys.path:
 from channel_config import ChannelConfig, load_channel_config, resolve_repo_dir  # noqa: E402
 from storage import AudioAsset, AudioStorage, create_audio_storage  # noqa: E402
 
+try:
+    from aistudio_web_tts import AIStudioWebSession, AIStudioWebUnavailable, cleanup_dl_dir  # noqa: E402
+except Exception:
+    AIStudioWebSession = None  # type: ignore[assignment]
+    AIStudioWebUnavailable = RuntimeError  # type: ignore[assignment]
+    cleanup_dl_dir = None  # type: ignore[assignment]
+
 TZ_BJ = datetime.timezone(datetime.timedelta(hours=8))
 LOCAL_KEY_FILE = Path.home() / ".config" / "daily-podcast" / "gemini_api_key"
 LOCAL_WTL_ENV_FILE = Path.home() / ".config" / "daily-podcast" / "wutonglin.env"
@@ -1149,6 +1156,7 @@ def synthesize_episode(
     wtl_base: str,
     wtl_key: str,
     wtl_budget_state: dict[str, Any],
+    tts_source: str = "auto",
 ) -> tuple[AudioAsset | None, list[dict[str, Any]]]:
     raw = script_path.read_text(encoding="utf-8")
     sections = parse_episode_structure(raw)
@@ -1166,18 +1174,63 @@ def synthesize_episode(
     any_dialog = any(blk.is_dialog for _, _, blk in flat_blocks)
     t_start = time.time()
     log(
-        f"开始合成 {stem}（模式={skin_name}, 双人对谈={any_dialog}, "
+        f"开始合成 {stem}（来源={tts_source}, 模式={skin_name}, 双人对谈={any_dialog}, "
         f"{len(sections)} 章节 / {len(flat_blocks)} 语音块, 总字数 {total_chars}）"
     )
 
     with tempfile.TemporaryDirectory(prefix="podcast_tts_") as td:
         tmp_dir = Path(td)
         block_wav_map: dict[tuple[int, int], Path] = {}
-        channel_counts: dict[str, int] = {"gemini-free": 0, "wtl-gemini": 0, "edge-tts": 0}
+        channel_counts: dict[str, int] = {"aistudio-web": 0, "gemini-free": 0, "wtl-gemini": 0, "edge-tts": 0}
 
-        # 优先尝试整期统一走 Google 官方免费 Gemini 3.8 Flash TTS（含原生双人多说话人）
-        gemini_all_ok = False
-        if api_key:
+        # 第零级（本机桌面默认优先）：独立 Chrome 网页端 AI Studio（0 元不占 API 额度，用完自动关窗）
+        web_all_ok = False
+        if tts_source in ("auto", "web") and AIStudioWebSession is not None:
+            dl_dir = channel.state_path.parent / "aistudio_dl"
+            try:
+                with AIStudioWebSession(
+                    model=channel.tts.gemini_model,
+                    dl_dir=dl_dir,
+                    log_fn=log,
+                ) as web_tts:
+                    all_ok = True
+                    for idx, (si, bi, blk) in enumerate(flat_blocks):
+                        raw_wav = tmp_dir / f"web_{si:02d}_{bi:02d}_raw.wav"
+                        norm_wav = tmp_dir / f"web_{si:02d}_{bi:02d}.wav"
+                        seg_t0 = time.time()
+                        ok = web_tts.synthesize_block(
+                            turns=blk.turns,
+                            voice_main=channel.tts.gemini_voice_main,
+                            voice_cohost=channel.tts.gemini_voice_cohost,
+                            out_wav=raw_wav,
+                        )
+                        if not ok:
+                            log(f"  [{idx+1}/{len(flat_blocks)}] aistudio-web 合成失败，为保证整期声线一致，退出网页通道")
+                            all_ok = False
+                            break
+                        normalize_voice_wav(ffmpeg_bin, raw_wav, norm_wav)
+                        block_wav_map[(si, bi)] = norm_wav
+                        channel_counts["aistudio-web"] += 1
+                        mode_tag = "双人" if blk.is_dialog else "单人"
+                        log(f"  [{idx+1}/{len(flat_blocks)}] 通道=aistudio-web({mode_tag}) 成功 ({blk.char_count} 字, {time.time()-seg_t0:.1f}s)")
+                    web_all_ok = all_ok
+            except AIStudioWebUnavailable as e:
+                log(f"  [aistudio-web] 当前不可用（{e}），将安全回退后续通道")
+            except Exception as e:
+                log(f"  [aistudio-web] 会话异常（{type(e).__name__}: {str(e)[:120]}），将安全回退后续通道")
+            finally:
+                if cleanup_dl_dir is not None:
+                    cleanup_dl_dir(dl_dir)
+
+        if tts_source == "web" and not web_all_ok:
+            log("  已指定 --tts-source=web 且网页通道未完成，中止本次构建（不回退 API）。")
+            return None, []
+
+        # 第一级（网页不可用时回退，或 --tts-source=api）：Google 官方免费 Gemini 3.8 Flash TTS API
+        gemini_all_ok = web_all_ok
+        if not gemini_all_ok and api_key:
+            block_wav_map.clear()
+            channel_counts = {"aistudio-web": 0, "gemini-free": 0, "wtl-gemini": 0, "edge-tts": 0}
             last_gemini_call = 0.0
             all_ok = True
             for idx, (si, bi, blk) in enumerate(flat_blocks):
@@ -1205,7 +1258,7 @@ def synthesize_episode(
         wtl_all_ok = False
         if not gemini_all_ok and wtl_key and not any_dialog:
             block_wav_map.clear()
-            channel_counts = {"gemini-free": 0, "wtl-gemini": 0, "edge-tts": 0}
+            channel_counts = {"aistudio-web": 0, "gemini-free": 0, "wtl-gemini": 0, "edge-tts": 0}
             all_ok = True
             for idx, (si, bi, blk) in enumerate(flat_blocks):
                 if wtl_budget_state["spent_rmb"] >= wtl_budget_state["limit_rmb"]:
@@ -1239,7 +1292,7 @@ def synthesize_episode(
                 )
                 return None, []
             block_wav_map.clear()
-            channel_counts = {"gemini-free": 0, "wtl-gemini": 0, "edge-tts": 0}
+            channel_counts = {"aistudio-web": 0, "gemini-free": 0, "wtl-gemini": 0, "edge-tts": 0}
             for idx, (si, bi, blk) in enumerate(flat_blocks):
                 raw_wav = tmp_dir / f"e_{si:02d}_{bi:02d}_raw.wav"
                 norm_wav = tmp_dir / f"e_{si:02d}_{bi:02d}.wav"
@@ -1589,7 +1642,16 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="忽略哈希缓存强制重合成")
     parser.add_argument("--only-stem", default="", help="仅合成指定期次（如 2026-12-02）")
     parser.add_argument("--skip-tts", action="store_true", help="跳过音频合成，仅重建 feed.xml 与 index.html")
+    parser.add_argument(
+        "--tts-source",
+        choices=("auto", "web", "api"),
+        default="",
+        help="配音来源：auto(优先本机独立Chrome网页端，不可用退回官方免费API) | web(仅网页端) | api(跳过网页直走API)",
+    )
     args = parser.parse_args()
+    tts_source = (args.tts_source or os.environ.get("TTS_SOURCE", "auto")).strip().lower()
+    if tts_source not in ("auto", "web", "api"):
+        tts_source = "auto"
 
     repo_dir = resolve_repo_dir(args.repo_dir)
     channel = load_channel_config(repo_dir, args.channel or None)
@@ -1633,6 +1695,7 @@ def main() -> int:
                 wtl_base=wtl_base,
                 wtl_key=wtl_key,
                 wtl_budget_state=wtl_budget_state,
+                tts_source=tts_source,
             )
             if asset is None:
                 return 1
