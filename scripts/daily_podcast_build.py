@@ -888,6 +888,15 @@ def extract_episode_meta(
         else:
             duration_sec = 60
 
+    rec = state_db.get(stem) or {}
+    revision = int(rec.get("revision") or 1)
+    audio_url = asset.url
+    guid_suffix = ""
+    if revision > 1:
+        sep = "&" if "?" in audio_url else "?"
+        audio_url = f"{audio_url}{sep}v={revision}"
+        guid_suffix = f"-r{revision}"
+
     return {
         "stem": stem,
         "title": title,
@@ -897,7 +906,8 @@ def extract_episode_meta(
         "pub_rfc2822": email.utils.format_datetime(pub_dt),
         "size": asset.size,
         "duration_sec": duration_sec,
-        "url": asset.url,
+        "url": audio_url,
+        "guid_suffix": guid_suffix,
     }
 
 
@@ -922,7 +932,7 @@ def build_feed_and_index(
         desc_esc = html.escape(ep["summary"])
         title_esc = html.escape(ep["title"])
         dur_str = format_hhmmss(ep["duration_sec"])
-        guid = f"{channel.guid_prefix}{ep['stem']}"
+        guid = f"{channel.guid_prefix}{ep['stem']}{ep.get('guid_suffix', '')}"
         items_xml.append(f"""    <item>
       <title>{title_esc}</title>
       <description>{desc_esc}</description>
@@ -1082,8 +1092,12 @@ def main() -> int:
 
             now_bj = datetime.datetime.now(TZ_BJ).replace(microsecond=0)
             entry = state_db.setdefault(stem, {})
+            had_prev = bool(entry.get("hash"))
             entry["hash"] = cur_hash
             entry["duration_sec"] = asset.duration_sec
+            # 若同一期发生覆盖重做，递增 revision 使 RSS URL 与 GUID 换新，破除苹果播客本地旧音频缓存
+            if had_prev and args.force:
+                entry["revision"] = int(entry.get("revision") or 1) + 1
             # 若本期之前没有 pub_date，或本次强制重做当天新期次，记录不超前的真实发布时间
             if "pub_date" not in entry or args.force:
                 entry.pop("pub_date", None)
