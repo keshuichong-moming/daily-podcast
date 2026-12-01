@@ -9,13 +9,62 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Tue, 01 Dec 2026 16:29:50 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 06:15:08 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【每日快报】美国进口额创历史新高、网银密码被破解传闻反转与苹果折叠机销量反超</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:14 今日速览
+00:48 关税挡不住进口破纪录
+02:14 美股开门红与金价走势
+03:20 网银密码被破解是真是假
+04:44 苹果折叠机销量反超三星
+05:52 算力中心填埋四百条小溪
+07:11 三十秒带走三句话
+
+# 【每日快报】美国进口额创历史新高、网银密码被破解传闻反转与苹果折叠机销量反超
+
+本期《打瞌睡早报》每日快报跨板块梳理美国商品进口额创 3650 亿美元纪录与全球首家跨国防务银行成立、12 月开局美股与金价比特币走势、Anthropic 辟谣“AI 攻破网银加密”传闻、苹果折叠机 iPhone Duo 第三周销量反超三星，以及 OpenAI 俄亥俄州超大算力中心拟填埋 417 条溪流引发争议五条过去 24 小时热点。
+
+## 今日跨板块快报
+- **【国际与经贸】美国单月商品进口额创 3650 亿美元历史新高，九国签署全球首家防务银行章程**：尽管关税压力持续，受本土 AI 数据中心建设对海外服务器与电力硬件的强劲需求拉动，美国最新公布的单月商品进口额攀升至创纪录的 3,650 亿美元；同期，土耳其表态将放弃俄制 S-400 防空系统以重返美制 F-35 项目，九个国家正式签署建立全球首家跨国防务银行章程。[Fortune 贸易报道](https://fortune.com/2026/12/01/trump-ai-trade-deficit-imports-october/) / [半岛电视台防务汇总](https://www.aljazeera.com/tag/military/)
+- **【金融与市场】12 月首日美股迎开门红，比特币重回 6 万美元上方，国际金价小幅盘整**：12 月 1 日美股标普 500 指数上涨约 0.8%、纳斯达克综合指数上涨约 1.1%，英伟达 CEO 黄仁勋赴美国国会听证会作证；随着量子与加密破解恐慌缓解，比特币反弹突破 60,000 美元关口，现货黄金小幅回落 0.23% 至约 3,618.62 美元/盎司附近。（仅作市场信息整理，不构成任何投资建议。）[Google Finance 市场行情](https://www.google.com/finance/) / [Charles Schwab 市场观察](https://www.schwab.com/learn/story/stock-market-update-open) / [Trading Economics 金价数据](https://tradingeconomics.com/commodity/gold)
+- **【科技与 AI 精选】马斯克转发“AI 攻破网银加密”传闻引发震动，Anthropic 辟谣并披露真实研究结果**：针对社交平台疯传 AI 已破解现有 RSA 网银加密的流言，Anthropic 与 21 位密码学家组成的审查小组（CIRG）正式澄清：现有网银与日常通信加密完好无损；未发布的 Claude 模型实际发现的是针对部分新一代结构化格密码（后量子加密迁移候选方案）的理论量子攻击路径，且所需算力规模巨大、短期内不构成现实威胁。[Fortune 深度报道](https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/)
+- **【全网热议 · 消费电子】苹果折叠机 iPhone Duo 上市第三周销量反超三星折叠系列 37%，但内存涨价致发货排至明年 1 月底**：据 Counterpoint Research 最新周度追踪数据，苹果单款折叠机 iPhone Duo 在上市第三周销量比三星 Galaxy Z Fold8 与 Fold8 Ultra 两款机型总和高出 37%，将前三周累计销量差距缩小至仅 2%；但受全球内存芯片价格大幅上涨与供应链瓶颈影响，目前新订单交付需等待至明年 1 月底。[MLQ.ai / Counterpoint 报道](https://mlq.ai/news/apples-iphone-duo-outsold-samsung-foldables-by-37-in-week-three/) / [Fortune 苹果供应链报道](https://fortune.com/2026/11/02/new-apple-ceo-john-ternus-chalks-up-some-early-wins-but-the-honeymoon-is-over/)
+- **【全网热议 · 社会与商业】OpenAI 俄亥俄州超大 AI 数据中心被曝拟填埋 417 条溪流与 16 处湿地**：由软银与 SB Energy 开发、英伟达提供 1,050 亿美元融资并由 OpenAI 签署 20 年租约的俄亥俄州 PORTS-Pike 科技园区（占地 3,775 英亩、共 17 栋建筑），被曝在施工规划中需填埋 417 条天然溪流和 16 处湿地，引发公众与建筑界关于“算力中心为何不能向高层发展而要大面积侵占自然水系与土地”的广泛讨论。[Fortune 报道](https://fortune.com/2026/12/01/openais-sprawling-ohio-data-center-require-fill-in-417-streams-and-16-wetlands-what-will-it-take-to-build-upnot-out/)</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:14 今日速览
+00:48 关税挡不住进口破纪录
+02:14 美股开门红与金价走势
+03:20 网银密码被破解是真是假
+04:44 苹果折叠机销量反超三星
+05:52 算力中心填埋四百条小溪
+07:11 三十秒带走三句话
+
+# 【每日快报】美国进口额创历史新高、网银密码被破解传闻反转与苹果折叠机销量反超
+
+本期《打瞌睡早报》每日快报跨板块梳理美国商品进口额创 3650 亿美元纪录与全球首家跨国防务银行成立、12 月开局美股与金价比特币走势、Anthropic 辟谣“AI 攻破网银加密”传闻、苹果折叠机 iPhone Duo 第三周销量反超三星，以及 OpenAI 俄亥俄州超大算力中心拟填埋 417 条溪流引发争议五条过去 24 小时热点。
+
+## 今日跨板块快报
+- **【国际与经贸】美国单月商品进口额创 3650 亿美元历史新高，九国签署全球首家防务银行章程**：尽管关税压力持续，受本土 AI 数据中心建设对海外服务器与电力硬件的强劲需求拉动，美国最新公布的单月商品进口额攀升至创纪录的 3,650 亿美元；同期，土耳其表态将放弃俄制 S-400 防空系统以重返美制 F-35 项目，九个国家正式签署建立全球首家跨国防务银行章程。[Fortune 贸易报道](https://fortune.com/2026/12/01/trump-ai-trade-deficit-imports-october/) / [半岛电视台防务汇总](https://www.aljazeera.com/tag/military/)
+- **【金融与市场】12 月首日美股迎开门红，比特币重回 6 万美元上方，国际金价小幅盘整**：12 月 1 日美股标普 500 指数上涨约 0.8%、纳斯达克综合指数上涨约 1.1%，英伟达 CEO 黄仁勋赴美国国会听证会作证；随着量子与加密破解恐慌缓解，比特币反弹突破 60,000 美元关口，现货黄金小幅回落 0.23% 至约 3,618.62 美元/盎司附近。（仅作市场信息整理，不构成任何投资建议。）[Google Finance 市场行情](https://www.google.com/finance/) / [Charles Schwab 市场观察](https://www.schwab.com/learn/story/stock-market-update-open) / [Trading Economics 金价数据](https://tradingeconomics.com/commodity/gold)
+- **【科技与 AI 精选】马斯克转发“AI 攻破网银加密”传闻引发震动，Anthropic 辟谣并披露真实研究结果**：针对社交平台疯传 AI 已破解现有 RSA 网银加密的流言，Anthropic 与 21 位密码学家组成的审查小组（CIRG）正式澄清：现有网银与日常通信加密完好无损；未发布的 Claude 模型实际发现的是针对部分新一代结构化格密码（后量子加密迁移候选方案）的理论量子攻击路径，且所需算力规模巨大、短期内不构成现实威胁。[Fortune 深度报道](https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/)
+- **【全网热议 · 消费电子】苹果折叠机 iPhone Duo 上市第三周销量反超三星折叠系列 37%，但内存涨价致发货排至明年 1 月底**：据 Counterpoint Research 最新周度追踪数据，苹果单款折叠机 iPhone Duo 在上市第三周销量比三星 Galaxy Z Fold8 与 Fold8 Ultra 两款机型总和高出 37%，将前三周累计销量差距缩小至仅 2%；但受全球内存芯片价格大幅上涨与供应链瓶颈影响，目前新订单交付需等待至明年 1 月底。[MLQ.ai / Counterpoint 报道](https://mlq.ai/news/apples-iphone-duo-outsold-samsung-foldables-by-37-in-week-three/) / [Fortune 苹果供应链报道](https://fortune.com/2026/11/02/new-apple-ceo-john-ternus-chalks-up-some-early-wins-but-the-honeymoon-is-over/)
+- **【全网热议 · 社会与商业】OpenAI 俄亥俄州超大 AI 数据中心被曝拟填埋 417 条溪流与 16 处湿地**：由软银与 SB Energy 开发、英伟达提供 1,050 亿美元融资并由 OpenAI 签署 20 年租约的俄亥俄州 PORTS-Pike 科技园区（占地 3,775 英亩、共 17 栋建筑），被曝在施工规划中需填埋 417 条天然溪流和 16 处湿地，引发公众与建筑界关于“算力中心为何不能向高层发展而要大面积侵占自然水系与土地”的广泛讨论。[Fortune 报道](https://fortune.com/2026/12/01/openais-sprawling-ohio-data-center-require-fill-in-417-streams-and-16-wetlands-what-will-it-take-to-build-upnot-out/)</itunes:summary>
+      <pubDate>Wed, 02 Dec 2026 06:15:08 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-02</guid>
+      <enclosure url="https://keshuichong-moming.github.io/daily-podcast/episodes/2026-12-02.mp3" length="8107288" type="audio/mpeg" />
+      <itunes:duration>00:08:06</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【好物专题】把 AI 请进文档直接改排版、还能离线转 PDF 的免费办公套件 GenOffice</title>
       <description>【本期章节】
