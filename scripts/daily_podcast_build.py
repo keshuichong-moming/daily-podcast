@@ -612,10 +612,30 @@ def wtl_tts_chunk(
 
 
 async def _edge_tts_save(text: str, voice: str, out_mp3: Path) -> None:
+    import socket
+    import aiohttp
     import edge_tts
 
-    comm = edge_tts.Communicate(text, voice=voice)
-    await comm.save(str(out_mp3))
+    connector = aiohttp.TCPConnector(family=socket.AF_INET)
+    try:
+        comm = edge_tts.Communicate(
+            text,
+            voice=voice,
+            connector=connector,
+            connect_timeout=20,
+            receive_timeout=90,
+        )
+        await comm.save(str(out_mp3))
+    finally:
+        await connector.close()
+
+
+_EDGE_TURN_CACHE_DIR = Path("/tmp/podcast_edge_turn_cache")
+
+
+def _edge_turn_cache_path(voice: str, text: str) -> Path:
+    key = hashlib.sha256(f"{voice}\n{text}".encode("utf-8")).hexdigest()[:24]
+    return _EDGE_TURN_CACHE_DIR / f"{key}.wav"
 
 
 def edge_tts_single(
@@ -624,10 +644,22 @@ def edge_tts_single(
     text: str,
     role: str,
     out_wav: Path,
-) -> bool:
+) -> tuple[bool, bool]:
+    """返回 (ok, from_cache)。带 IPv4 强制连接器、6 次重试与 24h 本地句级缓存。"""
     voice = channel.tts.edge_voice_cohost if role == "cohost" else channel.tts.edge_voice_main
+    cache_wav = _edge_turn_cache_path(voice, text)
+    try:
+        if cache_wav.exists() and cache_wav.stat().st_size >= 1000:
+            age_sec = time.time() - cache_wav.stat().st_mtime
+            if age_sec < 86400:
+                shutil.copy2(cache_wav, out_wav)
+                return True, True
+    except Exception:
+        pass
+
     tmp_mp3 = out_wav.with_suffix(".edge.mp3")
-    for attempt in range(1, 4):
+    backoffs = [2, 4, 6, 10, 15, 20]
+    for attempt, wait_sec in enumerate(backoffs, start=1):
         try:
             asyncio.run(_edge_tts_save(text, voice, tmp_mp3))
             subprocess.run(
@@ -637,13 +669,21 @@ def edge_tts_single(
                 stderr=subprocess.DEVNULL,
             )
             if out_wav.exists() and out_wav.stat().st_size >= 1000:
-                return True
+                try:
+                    _EDGE_TURN_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                    tmp_cache = cache_wav.with_suffix(".tmp.wav")
+                    shutil.copy2(out_wav, tmp_cache)
+                    tmp_cache.replace(cache_wav)
+                except Exception:
+                    pass
+                return True, False
         except Exception as e:
-            log(f"  [edge-tts] 合成异常 (attempt {attempt}/3): {type(e).__name__}")
-            time.sleep(3 * attempt)
+            err_detail = str(e).strip().replace("\n", " ")[:90]
+            log(f"  [edge-tts] 合成异常 (attempt {attempt}/{len(backoffs)}): {type(e).__name__} {err_detail}")
+            time.sleep(wait_sec)
         finally:
             tmp_mp3.unlink(missing_ok=True)
-    return False
+    return False, False
 
 
 def edge_tts_block(
@@ -659,7 +699,8 @@ def edge_tts_block(
         role, text = block.turns[0]
         if len(block.turns) > 1:
             text = "\n".join(t for _, t in block.turns)
-        return edge_tts_single(channel, ffmpeg_bin, text, role, out_wav)
+        ok, _ = edge_tts_single(channel, ffmpeg_bin, text, role, out_wav)
+        return ok
 
     turn_wavs: list[Path] = []
     gap_wav = tmp_dir / f"turn_gap_{block_id}.wav"
@@ -672,9 +713,12 @@ def edge_tts_block(
 
     for ti, (role, text) in enumerate(block.turns):
         tw = tmp_dir / f"edge_{block_id}_t{ti:02d}.wav"
-        if not edge_tts_single(channel, ffmpeg_bin, text, role, tw):
+        ok, from_cache = edge_tts_single(channel, ffmpeg_bin, text, role, tw)
+        if not ok:
             return False
         turn_wavs.append(tw)
+        if not from_cache and ti < len(block.turns) - 1:
+            time.sleep(0.5)
 
     concat_txt = tmp_dir / f"edge_{block_id}_concat.txt"
     lines: list[str] = []
