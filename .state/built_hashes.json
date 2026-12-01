@@ -29,5 +29,37 @@
     "duration_sec": 377,
     "pub_date": "2026-12-01T09:24:13+08:00",
     "revision": 2
+  },
+  "2026-12-01-b": {
+    "hash": "b7ab387222255c3a26fe211ff0a6532329bd6d47d8970a991da85785abc21454",
+    "duration_sec": 492,
+    "chapters": [
+      {
+        "title": "开场钩子",
+        "start_ms": 0,
+        "end_ms": 20778
+      },
+      {
+        "title": "这到底是个啥",
+        "start_ms": 20778,
+        "end_ms": 125098
+      },
+      {
+        "title": "日常怎么用最香",
+        "start_ms": 125098,
+        "end_ms": 263678
+      },
+      {
+        "title": "上手门槛与避坑",
+        "start_ms": 263678,
+        "end_ms": 430890
+      },
+      {
+        "title": "一句话决定要不要试",
+        "start_ms": 430890,
+        "end_ms": 491566
+      }
+    ],
+    "pub_date": "2026-12-01T15:04:42+08:00"
   }
 }

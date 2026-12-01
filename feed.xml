@@ -9,13 +9,82 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Tue, 01 Dec 2026 09:24:13 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 15:04:42 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】不派机器人进会议室、完全离线免费的本地会议纪要工具 Yogurt</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:20 这到底是个啥
+02:05 日常怎么用最香
+04:23 上手门槛与避坑
+07:10 一句话决定要不要试
+
+# 【好物专题】不派机器人进会议室、完全离线免费的本地会议纪要工具 Yogurt
+
+本期《打瞌睡早报》好物专题以双人对谈形式，拆解免费开源的本地 AI 会议纪要软件 Yogurt：不用注册账号、不往会议里拉机器人、全部录音与纪要留在自己电脑上，帮你判断是否值得入手。
+
+## 工具信息
+- **工具名称**：Yogurt（`FrigadeHQ/yogurt`）
+- **定位**：免费、开源、本地优先的 AI 会议纪要与转写桌面应用（Granola / Otter / Fireflies 的离线开源替代）
+- **支持平台**：macOS 14.4+（Apple Silicon）、Windows 10（2004+，64 位）、Linux（Ubuntu 22.04+ AppImage）
+- **开源协议**：MIT（完全免费，无需注册账号）
+- **官方网站**：https://yogurt.so
+- **GitHub 仓库**：https://github.com/FrigadeHQ/yogurt
+
+## 核心亮点与使用场景
+- **无机器人静默录制**：直接录制本机麦克风与系统播放音频，不往 Zoom、Teams、Google Meet 等会议室里加入第三方机器人；支持检测到通话结束时自动停止录音，也支持拖入现有 MP3、M4A、WAV 录音文件离线整理。
+- **数据全程留在本地**：首次下载模型后可完全离线运行语音转写与纪要总结，原始音频、逐字稿与笔记全部保存在本机硬盘，无第三方服务器上传，适合注重保密的客户沟通、内部复盘或法务/咨询场景。
+- **实时转写 + 随手笔记融合**：开会时随手记下几个关键词，会后自动结合完整转写生成结构化纪要；支持 99 种语言及中英混说/中途切换语种，并支持自定义词表修正人名与专有名词；macOS 端配合辅助功能权限还可识别常见会议软件里的发言人姓名。
+- **跨会议问答与溯源**：内置 Ask 功能，可直接跨多场会议提问（如“上次关于报价定了哪些条件”），回答附带出处链接；并可选开启只读本地 MCP Server，让本机其他 AI 助手安全读取会议笔记。
+
+## 上手门槛与注意事项
+- **硬件要求**：苹果电脑需 Apple Silicon 芯片，全平台至少需要 8 GB 内存（推荐 16 GB 以上以运行效果更好的本地总结模型）；性能较弱的电脑会自动改为会后集中转写。
+- **硬盘与录音管理**：首次使用需下载本地模型，且默认保存会议原始录音；若在意磁盘占用或有保密规范，可在设置中关闭“保存音频”。
+- **准确率与移动端现状**：英语及部分欧洲语言识别采用本地 Parakeet 模型，中文及其他语言采用 Whisper 模型，低配电脑切到轻量模型时错别字会比云端付费服务略多；目前主打桌面端，iPhone 伴侣应用仍在开发中。
+- **录音合规提醒**：由于不会在会议中显示录制机器人，涉及外部客户或敏感会议时请务必提前口头告知参会方并取得同意。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:20 这到底是个啥
+02:05 日常怎么用最香
+04:23 上手门槛与避坑
+07:10 一句话决定要不要试
+
+# 【好物专题】不派机器人进会议室、完全离线免费的本地会议纪要工具 Yogurt
+
+本期《打瞌睡早报》好物专题以双人对谈形式，拆解免费开源的本地 AI 会议纪要软件 Yogurt：不用注册账号、不往会议里拉机器人、全部录音与纪要留在自己电脑上，帮你判断是否值得入手。
+
+## 工具信息
+- **工具名称**：Yogurt（`FrigadeHQ/yogurt`）
+- **定位**：免费、开源、本地优先的 AI 会议纪要与转写桌面应用（Granola / Otter / Fireflies 的离线开源替代）
+- **支持平台**：macOS 14.4+（Apple Silicon）、Windows 10（2004+，64 位）、Linux（Ubuntu 22.04+ AppImage）
+- **开源协议**：MIT（完全免费，无需注册账号）
+- **官方网站**：https://yogurt.so
+- **GitHub 仓库**：https://github.com/FrigadeHQ/yogurt
+
+## 核心亮点与使用场景
+- **无机器人静默录制**：直接录制本机麦克风与系统播放音频，不往 Zoom、Teams、Google Meet 等会议室里加入第三方机器人；支持检测到通话结束时自动停止录音，也支持拖入现有 MP3、M4A、WAV 录音文件离线整理。
+- **数据全程留在本地**：首次下载模型后可完全离线运行语音转写与纪要总结，原始音频、逐字稿与笔记全部保存在本机硬盘，无第三方服务器上传，适合注重保密的客户沟通、内部复盘或法务/咨询场景。
+- **实时转写 + 随手笔记融合**：开会时随手记下几个关键词，会后自动结合完整转写生成结构化纪要；支持 99 种语言及中英混说/中途切换语种，并支持自定义词表修正人名与专有名词；macOS 端配合辅助功能权限还可识别常见会议软件里的发言人姓名。
+- **跨会议问答与溯源**：内置 Ask 功能，可直接跨多场会议提问（如“上次关于报价定了哪些条件”），回答附带出处链接；并可选开启只读本地 MCP Server，让本机其他 AI 助手安全读取会议笔记。
+
+## 上手门槛与注意事项
+- **硬件要求**：苹果电脑需 Apple Silicon 芯片，全平台至少需要 8 GB 内存（推荐 16 GB 以上以运行效果更好的本地总结模型）；性能较弱的电脑会自动改为会后集中转写。
+- **硬盘与录音管理**：首次使用需下载本地模型，且默认保存会议原始录音；若在意磁盘占用或有保密规范，可在设置中关闭“保存音频”。
+- **准确率与移动端现状**：英语及部分欧洲语言识别采用本地 Parakeet 模型，中文及其他语言采用 Whisper 模型，低配电脑切到轻量模型时错别字会比云端付费服务略多；目前主打桌面端，iPhone 伴侣应用仍在开发中。
+- **录音合规提醒**：由于不会在会议中显示录制机器人，涉及外部客户或敏感会议时请务必提前口头告知参会方并取得同意。</itunes:summary>
+      <pubDate>Tue, 01 Dec 2026 15:04:42 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-01-b</guid>
+      <enclosure url="https://keshuichong-moming.github.io/daily-podcast/episodes/2026-12-01-b.mp3" length="8191575" type="audio/mpeg" />
+      <itunes:duration>00:08:12</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】亚洲关税谈判与股市反弹、人工智能主动踩刹车及年度词汇出炉</title>
       <description># 【每日快报】亚洲关税谈判与股市反弹、人工智能主动踩刹车及年度词汇出炉
