@@ -9,13 +9,62 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Thu, 03 Dec 2026 06:29:59 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 06:27:24 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【每日快报】黄仁勋赴美参议院受审、八大科技巨头联名催换加密锁与金价大涨</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:16 今日速览
+00:54 黄仁勋赴美参议院受审
+02:13 金价大涨与比特币跳水
+03:12 巴菲特谢幕与千亿遗产
+04:31 八大巨头联名催换密码锁
+06:08 网购退货潮与关闭算法
+07:34 三十秒带走三句话
+
+# 【每日快报】黄仁勋赴美参议院受审、八大科技巨头联名催换加密锁与金价大涨
+
+本期《打瞌睡早报》每日快报跨板块梳理英伟达掌门人黄仁勋出席美国参议院银行委员会听证会、现货黄金大涨冲上 3748 美元与比特币跳水、96 岁巴菲特谢幕与 1580 亿美元遗产八年分配计划、苹果谷歌等八大科技巨头罕见发联合声明催促升级抗量子加密，以及年末网购退货搜索量暴涨 50 倍与社交平台上线关闭算法推荐开关五条过去 24 小时热点。
+
+## 今日跨板块快报
+- **【国际与科技博弈】黄仁勋出席美国参议院银行委员会公开听证会，就芯片出口管制受两党严厉质询**：12 月 3 日，英伟达 CEO 黄仁勋出席美国参议院银行委员会听证会，面对两党议员关于高端 AI 芯片如何绕过管制流向海外的质询，在开场证词中承认公司过去“未能足够清晰地认清自身在地缘政治中的位置”，承诺加强出口合规与风控；美国商务部长也将于 12 月 10 日赴该委员会作证。[半岛电视台听证会直播汇总](https://www.aljazeera.com/news/liveblog/2026/12/3/live-nvidia-ceo-jensen-huang-faces-us-senate-hearing-over-china-ties) / [NPR / Iowa Public Radio 报道](https://www.iowapublicradio.org/news-from-npr/2026-12-03/nvidia-ceo-jensen-huang-testifies-to-senate-committee) / [黄仁勋参议院书面证词 PDF](https://www.banking.senate.gov/download/huang-testimony-12-3-26)
+- **【金融与市场 · 避险】国际金价单日大涨超 2% 站上 3748 美元，比特币受加密预警冲击跌 11%**：受网络安全与加密升级预警影响，比特币在 12 月 3 日回落约 11%，避险资金涌入黄金推动现货金价单日大涨 2.40% 至约 3,748.67 美元/盎司（盘中摸高 3,778 美元）；同期数据显示全球央行 10 月净增持 40 吨黄金，由中国与波兰央行领衔买入。（仅作市场信息整理，不构成任何投资建议。）[Trading Economics 金价行情](https://tradingeconomics.com/commodity/gold) / [Kitco 黄金与央行购金快讯](https://www.kitco.com/)
+- **【金融与市场 · 商业人物】96 岁“股神”沃伦·巴菲特谢幕，1580 亿美元遗产启动 8 年清零分配倒计时**：伯克希尔·哈撒韦宣布荣誉主席沃伦·巴菲特逝世，享年 96 岁；按其生前规划，其约 1,580 亿美元财富将停止向盖茨基金会新增捐赠，转由三名子女在 2034 年底前全数分配至四个家族慈善基金会；其子彼得·巴菲特于 12 月 3 日发表专栏，批评部分富豪让慈善资金长期闲置账上。[伯克希尔官方公告 PDF](https://www.berkshirehathaway.com/dec0126.pdf) / [CNN 遗产分配报道](https://www.cnn.com/2026/12/02/business/warren-buffett-billionaires-giving-pledge) / [Forbes 报道](https://www.forbes.com/sites/conormurray/2026/12/03/warren-buffetts-son-criticizes-billionaires-who-let-money-sit-idle/)
+- **【科技与 AI 精选】苹果、谷歌、微软、亚马逊、OpenAI、Anthropic 等八大巨头罕见发联合声明催促尽快升级抗量子加密**：八家科技与云安全巨头引用美国网安机构最新通报发表联合声明，敦促全球企业与机构“尽快加速向后量子加密标准迁移”；Cloudflare CEO Matthew Prince 公开警告任何仍在使用传统 RSA 或椭圆曲线加密的机构应立即着手升级，称内部已听取相关简报，“这确实是件大事”。[Fortune 深度报道](https://fortune.com/2026/12/03/amazon-apple-openai-anthropic-and-other-top-ai-and-tech-companies-urge-moving-to-stronger-encryption-as-soon-as-possible-in-rare-joint-statement/)
+- **【全网热议 · 消费与平台风向】年末大促“退货政策”搜索量暴涨超 50 倍，Instagram 上线青少年关闭算法开关、Facebook 限流未标注 AI 内容**：谷歌公布 2026 黑五促销季搜索趋势，网民对“网购订单退货政策”的搜索量同比暴增超 5,000%；同日 Meta 宣布在 Instagram 为美国青少年上线“退出算法推荐”选项，并在 Facebook 升级 AI 披露新规，对未主动标注的 AI 生成内容实施推荐限流。[Social Media Today 汇总报道](https://www.socialmediatoday.com/)</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:16 今日速览
+00:54 黄仁勋赴美参议院受审
+02:13 金价大涨与比特币跳水
+03:12 巴菲特谢幕与千亿遗产
+04:31 八大巨头联名催换密码锁
+06:08 网购退货潮与关闭算法
+07:34 三十秒带走三句话
+
+# 【每日快报】黄仁勋赴美参议院受审、八大科技巨头联名催换加密锁与金价大涨
+
+本期《打瞌睡早报》每日快报跨板块梳理英伟达掌门人黄仁勋出席美国参议院银行委员会听证会、现货黄金大涨冲上 3748 美元与比特币跳水、96 岁巴菲特谢幕与 1580 亿美元遗产八年分配计划、苹果谷歌等八大科技巨头罕见发联合声明催促升级抗量子加密，以及年末网购退货搜索量暴涨 50 倍与社交平台上线关闭算法推荐开关五条过去 24 小时热点。
+
+## 今日跨板块快报
+- **【国际与科技博弈】黄仁勋出席美国参议院银行委员会公开听证会，就芯片出口管制受两党严厉质询**：12 月 3 日，英伟达 CEO 黄仁勋出席美国参议院银行委员会听证会，面对两党议员关于高端 AI 芯片如何绕过管制流向海外的质询，在开场证词中承认公司过去“未能足够清晰地认清自身在地缘政治中的位置”，承诺加强出口合规与风控；美国商务部长也将于 12 月 10 日赴该委员会作证。[半岛电视台听证会直播汇总](https://www.aljazeera.com/news/liveblog/2026/12/3/live-nvidia-ceo-jensen-huang-faces-us-senate-hearing-over-china-ties) / [NPR / Iowa Public Radio 报道](https://www.iowapublicradio.org/news-from-npr/2026-12-03/nvidia-ceo-jensen-huang-testifies-to-senate-committee) / [黄仁勋参议院书面证词 PDF](https://www.banking.senate.gov/download/huang-testimony-12-3-26)
+- **【金融与市场 · 避险】国际金价单日大涨超 2% 站上 3748 美元，比特币受加密预警冲击跌 11%**：受网络安全与加密升级预警影响，比特币在 12 月 3 日回落约 11%，避险资金涌入黄金推动现货金价单日大涨 2.40% 至约 3,748.67 美元/盎司（盘中摸高 3,778 美元）；同期数据显示全球央行 10 月净增持 40 吨黄金，由中国与波兰央行领衔买入。（仅作市场信息整理，不构成任何投资建议。）[Trading Economics 金价行情](https://tradingeconomics.com/commodity/gold) / [Kitco 黄金与央行购金快讯](https://www.kitco.com/)
+- **【金融与市场 · 商业人物】96 岁“股神”沃伦·巴菲特谢幕，1580 亿美元遗产启动 8 年清零分配倒计时**：伯克希尔·哈撒韦宣布荣誉主席沃伦·巴菲特逝世，享年 96 岁；按其生前规划，其约 1,580 亿美元财富将停止向盖茨基金会新增捐赠，转由三名子女在 2034 年底前全数分配至四个家族慈善基金会；其子彼得·巴菲特于 12 月 3 日发表专栏，批评部分富豪让慈善资金长期闲置账上。[伯克希尔官方公告 PDF](https://www.berkshirehathaway.com/dec0126.pdf) / [CNN 遗产分配报道](https://www.cnn.com/2026/12/02/business/warren-buffett-billionaires-giving-pledge) / [Forbes 报道](https://www.forbes.com/sites/conormurray/2026/12/03/warren-buffetts-son-criticizes-billionaires-who-let-money-sit-idle/)
+- **【科技与 AI 精选】苹果、谷歌、微软、亚马逊、OpenAI、Anthropic 等八大巨头罕见发联合声明催促尽快升级抗量子加密**：八家科技与云安全巨头引用美国网安机构最新通报发表联合声明，敦促全球企业与机构“尽快加速向后量子加密标准迁移”；Cloudflare CEO Matthew Prince 公开警告任何仍在使用传统 RSA 或椭圆曲线加密的机构应立即着手升级，称内部已听取相关简报，“这确实是件大事”。[Fortune 深度报道](https://fortune.com/2026/12/03/amazon-apple-openai-anthropic-and-other-top-ai-and-tech-companies-urge-moving-to-stronger-encryption-as-soon-as-possible-in-rare-joint-statement/)
+- **【全网热议 · 消费与平台风向】年末大促“退货政策”搜索量暴涨超 50 倍，Instagram 上线青少年关闭算法开关、Facebook 限流未标注 AI 内容**：谷歌公布 2026 黑五促销季搜索趋势，网民对“网购订单退货政策”的搜索量同比暴增超 5,000%；同日 Meta 宣布在 Instagram 为美国青少年上线“退出算法推荐”选项，并在 Facebook 升级 AI 披露新规，对未主动标注的 AI 生成内容实施推荐限流。[Social Media Today 汇总报道](https://www.socialmediatoday.com/)</itunes:summary>
+      <pubDate>Fri, 04 Dec 2026 06:27:24 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-04</guid>
+      <enclosure url="https://keshuichong-moming.github.io/daily-podcast/episodes/2026-12-04.mp3" length="8497206" type="audio/mpeg" />
+      <itunes:duration>00:08:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【好物专题】摔断手指逼出的免费离线语音输入神器 Handy：按住说话、松手直接出字</title>
       <description>【本期章节】
