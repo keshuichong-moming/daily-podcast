@@ -9,13 +9,78 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Fri, 04 Dec 2026 06:27:24 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 06:15:59 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】跨平台免费的“通用隔空投送” LocalSend：不连外网、不压画质，手机电脑秒传大文件</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:31 跨设备传文件太折磨
+02:44 真香现场和实测小坑
+05:34 到底值不值得装一个
+
+# 【好物专题】跨平台免费的“通用隔空投送” LocalSend：不连外网、不压画质，手机电脑秒传大文件
+
+本期《打瞌睡早报》好物专题由老周和小夏面对面闲聊，拆解在 GitHub 斩获超 10 万星、全球下载超 3500 万次的免费开源局域网直传工具 LocalSend：不用注册账号、不经云端服务器、零广告零压缩，在 iPhone、Android、Windows、macOS 与 Linux 之间轻松互传原图、大视频、文件夹与文本。
+
+## 工具信息
+- **工具名称**：LocalSend（`localsend/localsend`）
+- **定位**：免费、开源、跨平台的局域网离线文件与文本直传工具（全平台通用的 AirDrop 替代品）
+- **支持平台**：iOS 15+、Android 7+、Windows 10+、macOS 12+、Linux、Fire OS（覆盖各大官方应用商店与官网安装包）
+- **开源协议**：Apache-2.0（永久免费，无广告、无追踪、无需账号）
+- **官方网站**：https://localsend.org/
+- **GitHub 仓库**：https://github.com/localsend/localsend
+
+## 核心亮点与实用场景
+- **全平台通吃，打破生态墙**：无论你是 iPhone 配 Windows 电脑，还是 Android 手机配 MacBook，只要连在同一个局域网（或手机热点）下，打开软件即可互相发现并直传，告别微信文件传输助手压缩画质与大小限制。
+- **完全离线、端到端加密**：文件与文字直接在本地设备之间点对点传输，完全不上传第三方云服务器，拔掉外网网线也能跑；传输默认采用本地动态生成的 TLS 证书进行 HTTPS 加密，且接收方需手动确认，避免误传。
+- **不限文件大小、支持传文件夹与纯文本**：传几 GB 的 4K 原画质视频、批量照片、文档或复制的一段网址/验证码都极快，在 5 GHz 家庭 Wi-Fi 下几乎跑满局域网带宽，并支持接收端自动复制文本到剪贴板。
+- **零门槛上手**：给局域网内的设备自动分配好记的趣味随机别名，认设备直观；各大应用商店与包管理器均可一键安装。
+
+## 上手门槛与避坑指南
+- **搜不到设备的三大常见元凶**：设备必须在同一局域网下；如果遇到搜不到对方，90% 是因为开启了代理/VPN 软件拦截局域网流量、Windows 防火墙屏蔽（默认使用 53317 端口），或者所处的公司/酒店/咖啡馆公共 Wi-Fi 开启了“AP 隔离（客户端隔离）”。排查或改用手机热点通常即可解决。
+- **不支持跨网络远程传输**：它专注近距离同局域网直传，无法替代网盘进行异地跨城传输。
+- **大批量复杂嵌套与后台限制**：手机端传大文件时建议保持应用在前台亮屏，避免系统省电策略中断传输；若需一次性备份数百 GB 或包含数万个零散文件的深层嵌套文件夹，直接插 USB 数据线或移动硬盘依然更稳妥。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:31 跨设备传文件太折磨
+02:44 真香现场和实测小坑
+05:34 到底值不值得装一个
+
+# 【好物专题】跨平台免费的“通用隔空投送” LocalSend：不连外网、不压画质，手机电脑秒传大文件
+
+本期《打瞌睡早报》好物专题由老周和小夏面对面闲聊，拆解在 GitHub 斩获超 10 万星、全球下载超 3500 万次的免费开源局域网直传工具 LocalSend：不用注册账号、不经云端服务器、零广告零压缩，在 iPhone、Android、Windows、macOS 与 Linux 之间轻松互传原图、大视频、文件夹与文本。
+
+## 工具信息
+- **工具名称**：LocalSend（`localsend/localsend`）
+- **定位**：免费、开源、跨平台的局域网离线文件与文本直传工具（全平台通用的 AirDrop 替代品）
+- **支持平台**：iOS 15+、Android 7+、Windows 10+、macOS 12+、Linux、Fire OS（覆盖各大官方应用商店与官网安装包）
+- **开源协议**：Apache-2.0（永久免费，无广告、无追踪、无需账号）
+- **官方网站**：https://localsend.org/
+- **GitHub 仓库**：https://github.com/localsend/localsend
+
+## 核心亮点与实用场景
+- **全平台通吃，打破生态墙**：无论你是 iPhone 配 Windows 电脑，还是 Android 手机配 MacBook，只要连在同一个局域网（或手机热点）下，打开软件即可互相发现并直传，告别微信文件传输助手压缩画质与大小限制。
+- **完全离线、端到端加密**：文件与文字直接在本地设备之间点对点传输，完全不上传第三方云服务器，拔掉外网网线也能跑；传输默认采用本地动态生成的 TLS 证书进行 HTTPS 加密，且接收方需手动确认，避免误传。
+- **不限文件大小、支持传文件夹与纯文本**：传几 GB 的 4K 原画质视频、批量照片、文档或复制的一段网址/验证码都极快，在 5 GHz 家庭 Wi-Fi 下几乎跑满局域网带宽，并支持接收端自动复制文本到剪贴板。
+- **零门槛上手**：给局域网内的设备自动分配好记的趣味随机别名，认设备直观；各大应用商店与包管理器均可一键安装。
+
+## 上手门槛与避坑指南
+- **搜不到设备的三大常见元凶**：设备必须在同一局域网下；如果遇到搜不到对方，90% 是因为开启了代理/VPN 软件拦截局域网流量、Windows 防火墙屏蔽（默认使用 53317 端口），或者所处的公司/酒店/咖啡馆公共 Wi-Fi 开启了“AP 隔离（客户端隔离）”。排查或改用手机热点通常即可解决。
+- **不支持跨网络远程传输**：它专注近距离同局域网直传，无法替代网盘进行异地跨城传输。
+- **大批量复杂嵌套与后台限制**：手机端传大文件时建议保持应用在前台亮屏，避免系统省电策略中断传输；若需一次性备份数百 GB 或包含数万个零散文件的深层嵌套文件夹，直接插 USB 数据线或移动硬盘依然更稳妥。</itunes:summary>
+      <pubDate>Sat, 05 Dec 2026 06:15:59 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-05</guid>
+      <enclosure url="https://keshuichong-moming.github.io/daily-podcast/episodes/2026-12-05.mp3" length="7012557" type="audio/mpeg" />
+      <itunes:duration>00:06:58</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】黄仁勋赴美参议院受审、八大科技巨头联名催换加密锁与金价大涨</title>
       <description>【本期章节】
