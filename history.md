@@ -79,3 +79,11 @@
 ## 2026-12-08 【好物专题】不靠手动打卡，用开源工具 Dayflow 自动生成每天的工作时间线
 2026-12-08 【好物专题】不靠手动打卡，用开源工具 Dayflow 自动生成每天的工作时间线
 * 项目：JerryZLiu/Dayflow（https://github.com/JerryZLiu/Dayflow）— 免费开源、本地优先的 macOS 自动工作日志与时间线工具，定时低频截屏并用本地或云端 AI 总结每日工作内容与日报。
+
+## 2026-12-08-kuaibao 【每日快报】政治局会议定调明年经济、美股开启23小时交易与特斯拉SpaceX合并告吹
+2026-12-08-kuaibao 【每日快报】政治局会议定调明年经济、美股开启23小时交易与特斯拉SpaceX合并告吹
+* 热点：中共中央政治局12月7日召开会议定调2027年经济工作，突出扩大内需、就业优先及稳住股市楼市（https://www.xinhuanet.com/20261207/edf155a26fde478496a3d57efd85a319/c.html）
+* 热点：伊朗证实三艘油轮在霍尔木兹海峡触雷起火漂流（https://apnews.com/article/iran-israel-eisenkot-houthis-december-7-2026-beb844aaa3dc06103923d0bf7f5aec91）
+* 热点：美股五家交易所开启"23×5"全天候交易机制；特斯拉与 SpaceX 正式宣布谈崩取消合并，拖累周一美股收跌（https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-fb1347340c470afd53d7fb31bbbf9428）
+* 热点：AI 购物代理在节日季信任度高于好友但实际代下单占比不足 1%（https://fortune.com/2026/12/07/google-nick-fox-ai-best-thing-search-splinternet-ads-brainstorm-ai/）
+* 热点：礼来新一代减重药 Retatrutide 三期试验平均减重 25.7% 击败替尔泊肽；优衣库回应时尚编辑门店穿搭挑战样衣争议（https://www.biospace.com/drug-development/lillys-next-gen-weight-loss-drug-beats-zepbound-in-head-to-head-study）
