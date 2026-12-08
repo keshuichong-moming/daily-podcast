@@ -418,35 +418,45 @@
     "pub_date": "2026-12-09T05:31:54+08:00"
   },
   "2026-12-09-kuaibao": {
-    "hash": "0c0a302bf247d9757ede7b4fc4ea9fe97f4a8f3331ccabc6e477bce4bde922f5",
-    "duration_sec": 271,
+    "hash": "d64249c696d6219a6e0445536f2c43e307a59446268f19c4903ad95238ea62e6",
+    "duration_sec": 388,
     "chapters": [
       {
         "title": "开场钩子",
         "start_ms": 0,
-        "end_ms": 12325
+        "end_ms": 13015
       },
       {
         "title": "今日速览",
-        "start_ms": 12325,
-        "end_ms": 39070
+        "start_ms": 13015,
+        "end_ms": 39250
       },
       {
         "title": "美国停摆危机波及欧洲",
-        "start_ms": 39070,
-        "end_ms": 105255
+        "start_ms": 39250,
+        "end_ms": 105025
       },
       {
         "title": "中美股市齐涨与港股打假",
-        "start_ms": 105255,
-        "end_ms": 201070
+        "start_ms": 105025,
+        "end_ms": 205690
       },
       {
         "title": "微软喊话给大模型上实名",
-        "start_ms": 201070,
-        "end_ms": 270915
+        "start_ms": 205690,
+        "end_ms": 267665
+      },
+      {
+        "title": "宇宙泡泡糖与金球奖名单",
+        "start_ms": 267665,
+        "end_ms": 348520
+      },
+      {
+        "title": "三十秒带走三句话",
+        "start_ms": 348520,
+        "end_ms": 387735
       }
     ],
-    "pub_date": "2026-12-09T06:31:05+08:00"
+    "pub_date": "2026-12-09T07:09:36+08:00"
   }
 }

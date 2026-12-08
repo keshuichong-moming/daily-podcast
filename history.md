@@ -92,5 +92,9 @@
 2026-12-09-haowu 【好物专题】不花冤枉钱也不怕隐私泄露：本地免费的开源 PDF 工具箱 Stirling PDF
 * 项目：Stirling-Tools/Stirling-PDF（https://github.com/Stirling-Tools/Stirling-PDF）— 开源免费的跨平台 PDF 工具箱，桌面端支持纯本地离线运行合并、拆分、压缩、涂黑与加水印，避免敏感文件上传陌生网页或被乱收费。
 
-## 2026-12-09-kuaibao 【每日快报】打瞌睡早报 2026-12-09
-- 主题：【每日快报】打瞌睡早报 2026-12-09
+## 2026-12-09-kuaibao 【每日快报】美政府停摆危机波及欧洲、中美股市同步反弹与微软呼吁大模型实名制
+2026-12-09-kuaibao 【每日快报】美政府停摆危机波及欧洲、中美股市同步反弹与微软呼吁大模型实名制
+* 热点：五角大楼草案曝光若周五美国政府停摆拟暂停对乌情报支持并从欧洲撤军，同日美财政部制裁伊朗石油跨国航运网络（https://www.cbc.ca/news/world/us-defence-memo-shutdown-ukraine-war-9.7452167）
+* 热点：12月8日A股沪指涨1.08%、港股恒指涨0.9%，香港证监会停牌年内第四家涉IPO操纵公司上海汇舸；隔夜美股三大指数反弹静待美联储议息（https://thebusinessjournal.com/wall-street-rebounds-technology-stocks-selloff/）
+* 热点：微软总裁 Brad Smith 发文呼吁为前沿 AI 立法设限，并要求云服务商核查调用大模型客户身份（https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/）
+* 热点：NASA 罗曼空间望远镜发布首批十亿像素"宇宙泡泡糖"星云深空照；第84届金球奖提名揭晓，诺兰《奥德赛》9项领跑（https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/）
