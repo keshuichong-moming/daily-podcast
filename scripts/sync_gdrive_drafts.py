@@ -690,12 +690,39 @@ def sync_via_chrome(
                 continue
             script_txt, notes_md, hist_block = parse_cloud_document(raw_txt, raw_md)
             pure_chars = _count_pure_speech_chars(script_txt)
-            if pure_chars < 800:
+            has_notes = len(notes_md.strip()) >= 80
+            has_hist = len(hist_block.strip()) >= 30
+            script_ended = bool(re.search(r"[。！？…\"”'’）)\]]\s*$", script_txt.strip()))
+            is_complete = pure_chars >= 1200 and has_notes and has_hist and script_ended
+
+            pending_docs: dict[str, Any] = sync_state.setdefault("pending_docs", {})
+            doc_id = doc_item["id"]
+            if not is_complete:
+                now_ts = time.time()
+                total_len = len(raw_txt or "") + len(raw_md or "")
+                prev = pending_docs.get(doc_id) if isinstance(pending_docs.get(doc_id), dict) else None
+                if prev and prev.get("total_len") == total_len:
+                    stable_sec = now_ts - float(prev.get("stable_since_ts") or now_ts)
+                else:
+                    pending_docs[doc_id] = {
+                        "total_len": total_len,
+                        "stable_since_ts": now_ts,
+                        "pure_chars": pure_chars,
+                    }
+                    stable_sec = 0.0
+
+                # 仅当正文已 ≥1200 字且整篇文档连续 25 分钟不再增长（说明云端已彻底写完但可能漏了三段标记）才兜底放行
+                if not (pure_chars >= 1200 and stable_sec >= 1500):
+                    log(
+                        f"跳过 {doc_item.get('title', dt_str)}：云端文档疑似仍在流式写入中"
+                        f"（有效字数={pure_chars}, notes={len(notes_md.strip())}, history={len(hist_block.strip())}, "
+                        f"句尾完整={script_ended}, 静置={int(stable_sec)}s），等待完整后抓取"
+                    )
+                    continue
                 log(
-                    f"跳过 {doc_item.get('title', dt_str)}：云端文档尚未满足完整口播稿门槛"
-                    f"（有效字数={pure_chars} < 800，可能仍在生成中）"
+                    f"放行 {doc_item.get('title', dt_str)}：虽缺少部分尾段标记但文档已静置 {int(stable_sec)}s 不再增长"
                 )
-                continue
+            pending_docs.pop(doc_id, None)
 
             # 结合文件名与正文内容精确判定栏目槽位（kuaibao / haowu）
             is_dialog = "老周：" in script_txt and "小夏：" in script_txt
