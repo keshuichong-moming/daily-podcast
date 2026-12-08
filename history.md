@@ -91,3 +91,6 @@
 ## 2026-12-09-haowu 【好物专题】不花冤枉钱也不怕隐私泄露：本地免费的开源 PDF 工具箱 Stirling PDF
 2026-12-09-haowu 【好物专题】不花冤枉钱也不怕隐私泄露：本地免费的开源 PDF 工具箱 Stirling PDF
 * 项目：Stirling-Tools/Stirling-PDF（https://github.com/Stirling-Tools/Stirling-PDF）— 开源免费的跨平台 PDF 工具箱，桌面端支持纯本地离线运行合并、拆分、压缩、涂黑与加水印，避免敏感文件上传陌生网页或被乱收费。
+
+## 2026-12-09-kuaibao 【每日快报】打瞌睡早报 2026-12-09
+- 主题：【每日快报】打瞌睡早报 2026-12-09

@@ -9,13 +9,42 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Wed, 09 Dec 2026 05:31:54 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 06:31:05 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【每日快报】打瞌睡早报 2026-12-09</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:12 今日速览
+00:39 美国停摆危机波及欧洲
+01:45 中美股市齐涨与港股打假
+03:21 微软喊话给大模型上实名
+
+# 【每日快报】打瞌睡早报 2026-12-09
+
+本期稿件由云端自动同步生成。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:12 今日速览
+00:39 美国停摆危机波及欧洲
+01:45 中美股市齐涨与港股打假
+03:21 微软喊话给大模型上实名
+
+# 【每日快报】打瞌睡早报 2026-12-09
+
+本期稿件由云端自动同步生成。</itunes:summary>
+      <pubDate>Wed, 09 Dec 2026 06:31:05 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-09-kuaibao</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-09-kuaibao.mp3" length="4657525" type="audio/mpeg" />
+      <itunes:duration>00:04:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【好物专题】不花冤枉钱也不怕隐私泄露：本地免费的开源 PDF 工具箱 Stirling PDF</title>
       <description>【本期章节】

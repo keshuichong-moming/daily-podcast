@@ -416,5 +416,37 @@
       }
     ],
     "pub_date": "2026-12-09T05:31:54+08:00"
+  },
+  "2026-12-09-kuaibao": {
+    "hash": "0c0a302bf247d9757ede7b4fc4ea9fe97f4a8f3331ccabc6e477bce4bde922f5",
+    "duration_sec": 271,
+    "chapters": [
+      {
+        "title": "开场钩子",
+        "start_ms": 0,
+        "end_ms": 12325
+      },
+      {
+        "title": "今日速览",
+        "start_ms": 12325,
+        "end_ms": 39070
+      },
+      {
+        "title": "美国停摆危机波及欧洲",
+        "start_ms": 39070,
+        "end_ms": 105255
+      },
+      {
+        "title": "中美股市齐涨与港股打假",
+        "start_ms": 105255,
+        "end_ms": 201070
+      },
+      {
+        "title": "微软喊话给大模型上实名",
+        "start_ms": 201070,
+        "end_ms": 270915
+      }
+    ],
+    "pub_date": "2026-12-09T06:31:05+08:00"
   }
 }
