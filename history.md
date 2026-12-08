@@ -87,3 +87,7 @@
 * 热点：美股五家交易所开启"23×5"全天候交易机制；特斯拉与 SpaceX 正式宣布谈崩取消合并，拖累周一美股收跌（https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-fb1347340c470afd53d7fb31bbbf9428）
 * 热点：AI 购物代理在节日季信任度高于好友但实际代下单占比不足 1%（https://fortune.com/2026/12/07/google-nick-fox-ai-best-thing-search-splinternet-ads-brainstorm-ai/）
 * 热点：礼来新一代减重药 Retatrutide 三期试验平均减重 25.7% 击败替尔泊肽；优衣库回应时尚编辑门店穿搭挑战样衣争议（https://www.biospace.com/drug-development/lillys-next-gen-weight-loss-drug-beats-zepbound-in-head-to-head-study）
+
+## 2026-12-09-haowu 【好物专题】不花冤枉钱也不怕隐私泄露：本地免费的开源 PDF 工具箱 Stirling PDF
+2026-12-09-haowu 【好物专题】不花冤枉钱也不怕隐私泄露：本地免费的开源 PDF 工具箱 Stirling PDF
+* 项目：Stirling-Tools/Stirling-PDF（https://github.com/Stirling-Tools/Stirling-PDF）— 开源免费的跨平台 PDF 工具箱，桌面端支持纯本地离线运行合并、拆分、压缩、涂黑与加水印，避免敏感文件上传陌生网页或被乱收费。
