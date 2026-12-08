@@ -1,0 +1,10 @@
+{
+  "2026-12-08": {
+    "filename": "2026-12-08.mp3",
+    "url": "https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-08.mp3",
+    "size": 6269940,
+    "duration_sec": 372,
+    "backend": "github-release",
+    "release_tag": "episodes-audio"
+  }
+}

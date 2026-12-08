@@ -9,13 +9,50 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Mon, 07 Dec 2026 06:13:01 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:39:24 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】不靠手动打卡，用开源工具 Dayflow 自动生成每天的工作时间线</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:22 下班灵魂拷问，谁偷走了我的时间
+02:10 录屏不怕泄密？实测真香与真坑
+05:00 谁值得装，谁赶紧劝退
+
+# 【好物专题】不靠手动打卡，用开源工具 Dayflow 自动生成每天的工作时间线
+* 项目名称：JerryZLiu/Dayflow
+* 开源协议：MIT License
+* 项目主页：https://github.com/JerryZLiu/Dayflow
+* 适用平台：macOS 14 及以上系统（Windows 仅社区移植版）
+* 适用场景：每天下班搞不清时间去向、需要写日报/周报、按小时计费的自由职业者或独立顾问。
+* 隐私与费用说明：软件本体与核心功能免费开源。默认本地存储并自动清理 3 天前录屏记录；支持连接 Ollama 或 LM Studio 完全离线分析，也支持自带 Gemini API 密钥或现有 ChatGPT/Claude 订阅额度，另有官方托管版 Pro 方案（20 美元/月）。
+* 注意事项：开启本地视觉模型推理对笔记本电量和显卡负载较高；需授予系统屏幕录制权限，公司受控设备使用前请先确认合规要求。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:22 下班灵魂拷问，谁偷走了我的时间
+02:10 录屏不怕泄密？实测真香与真坑
+05:00 谁值得装，谁赶紧劝退
+
+# 【好物专题】不靠手动打卡，用开源工具 Dayflow 自动生成每天的工作时间线
+* 项目名称：JerryZLiu/Dayflow
+* 开源协议：MIT License
+* 项目主页：https://github.com/JerryZLiu/Dayflow
+* 适用平台：macOS 14 及以上系统（Windows 仅社区移植版）
+* 适用场景：每天下班搞不清时间去向、需要写日报/周报、按小时计费的自由职业者或独立顾问。
+* 隐私与费用说明：软件本体与核心功能免费开源。默认本地存储并自动清理 3 天前录屏记录；支持连接 Ollama 或 LM Studio 完全离线分析，也支持自带 Gemini API 密钥或现有 ChatGPT/Claude 订阅额度，另有官方托管版 Pro 方案（20 美元/月）。
+* 注意事项：开启本地视觉模型推理对笔记本电量和显卡负载较高；需授予系统屏幕录制权限，公司受控设备使用前请先确认合规要求。</itunes:summary>
+      <pubDate>Tue, 08 Dec 2026 09:39:24 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-08</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-08.mp3" length="6269940" type="audio/mpeg" />
+      <itunes:duration>00:06:12</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】英伟达因内控缺陷推迟季报、以色列压哨变天与比特币跌破五万美元</title>
       <description>【本期章节】
