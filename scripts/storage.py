@@ -16,6 +16,7 @@ import json
 import os
 import shutil
 import subprocess
+import time
 import urllib.parse
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -214,16 +215,49 @@ class GitHubReleaseStorage(_ManifestBackedStorage):
             pass
         return "keshuichong-moming/daily-podcast"
 
+    def _run_gh_with_retry(
+        self,
+        cmd: list[str],
+        timeout: int = 30,
+        attempts: int = 4,
+        base_delay: float = 2.5,
+    ) -> subprocess.CompletedProcess[str]:
+        """带指数退避重试的 gh 调用，抵御跨代理瞬时 connection reset / TLS 抖动。"""
+        last_res: subprocess.CompletedProcess[str] | None = None
+        last_exc: Exception | None = None
+        for i in range(max(1, attempts)):
+            try:
+                res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+                last_res = res
+                if res.returncode == 0:
+                    return res
+                err_low = (res.stderr or "").lower()
+                # 明确 404 / release not found 不必反复重试 view
+                if "release not found" in err_low or "http 404" in err_low:
+                    return res
+            except Exception as e:
+                last_exc = e
+            if i + 1 < attempts:
+                time.sleep(base_delay * (i + 1))
+        if last_res is not None:
+            return last_res
+        raise RuntimeError(f"执行 gh 命令异常: {last_exc}")
+
     def _ensure_release_exists(self) -> None:
-        check = subprocess.run(
+        check = self._run_gh_with_retry(
             [self.gh_bin, "release", "view", self.release_tag, "--repo", self.repo],
-            capture_output=True,
-            text=True,
             timeout=25,
+            attempts=4,
+            base_delay=2.0,
         )
         if check.returncode == 0:
             return
-        create = subprocess.run(
+        err_low = (check.stderr or "").lower()
+        if "release not found" not in err_low and "http 404" not in err_low:
+            raise RuntimeError(
+                f"查询 GitHub Release ({self.release_tag}) 网络失败: {check.stderr.strip()[:220]}"
+            )
+        create = self._run_gh_with_retry(
             [
                 self.gh_bin,
                 "release",
@@ -236,12 +270,12 @@ class GitHubReleaseStorage(_ManifestBackedStorage):
                 "--notes",
                 "自动托管每日播客 MP3 音频资产（不占用 Git 仓库历史体积，专供 RSS 与 Apple Podcasts 高速直连播放）。",
             ],
-            capture_output=True,
-            text=True,
-            timeout=30,
+            timeout=35,
+            attempts=4,
+            base_delay=2.5,
         )
-        if create.returncode != 0:
-            raise RuntimeError(f"创建 GitHub Release ({self.release_tag}) 失败: {create.stderr.strip()[:200]}")
+        if create.returncode != 0 and "already_exists" not in (create.stderr or "").lower():
+            raise RuntimeError(f"创建 GitHub Release ({self.release_tag}) 失败: {create.stderr.strip()[:220]}")
 
     def publish(self, local_mp3: Path, stem: str, duration_sec: int) -> AudioAsset:
         if not Path(self.gh_bin).exists():
@@ -253,7 +287,7 @@ class GitHubReleaseStorage(_ManifestBackedStorage):
             shutil.copy2(local_mp3, dest)
 
         self._ensure_release_exists()
-        up = subprocess.run(
+        up = self._run_gh_with_retry(
             [
                 self.gh_bin,
                 "release",
@@ -264,9 +298,9 @@ class GitHubReleaseStorage(_ManifestBackedStorage):
                 self.repo,
                 "--clobber",
             ],
-            capture_output=True,
-            text=True,
             timeout=180,
+            attempts=5,
+            base_delay=3.0,
         )
         if up.returncode != 0:
             raise RuntimeError(f"上传 {dest.name} 至 GitHub Release 失败: {up.stderr.strip()[:240]}")

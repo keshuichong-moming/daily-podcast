@@ -39,6 +39,7 @@ from aistudio_web_tts import (  # noqa: E402
     _cdp_alive,
     _cdp_list_pages,
     _find_free_port,
+    _goto_with_retry,
     _is_profile_cdp_running,
     _port_in_use,
 )
@@ -57,9 +58,9 @@ DEFAULT_GDRIVE_CONFIG = {
 
 _DATE_RE = re.compile(r"(20\d{2}-\d{2}-\d{2})")
 _IGNORE_TITLES = ("写稿规则", "口味档案", "已播历史", "每日成稿", "音频归档", "我的云端硬盘")
-_SCRIPT_MARKER_RE = re.compile(r"(?im)^\s*(?:[#>*`\s]*)={2,}\s*SCRIPT\s*={2,}\s*$")
-_NOTES_MARKER_RE = re.compile(r"(?im)^\s*(?:[#>*`\s]*)={2,}\s*NOTES\s*={2,}\s*$")
-_HISTORY_MARKER_RE = re.compile(r"(?im)^\s*(?:[#>*`\s]*)={2,}\s*HISTORY\s*={2,}\s*$")
+_SCRIPT_MARKER_RE = re.compile(r"(?im)^\s*(?:\\|[#>*`\s])*={2,}\s*SCRIPT\s*={2,}\s*$")
+_NOTES_MARKER_RE = re.compile(r"(?im)^\s*(?:\\|[#>*`\s])*={2,}\s*NOTES\s*={2,}\s*$")
+_HISTORY_MARKER_RE = re.compile(r"(?im)^\s*(?:\\|[#>*`\s])*={2,}\s*HISTORY\s*={2,}\s*$")
 
 
 def log(msg: str) -> None:
@@ -300,21 +301,41 @@ def _fallback_split_single_doc(txt_body: str, md_body: str) -> tuple[str, str, s
     return "", "", ""
 
 
+def _clean_md_notes(notes_md: str) -> str:
+    """清理 Google Docs Markdown 导出给笔记带来的标题加粗与行尾多余空格，保留所有超链接。"""
+    lines = []
+    for raw in notes_md.splitlines():
+        line = raw.rstrip()
+        # 还原 Google Docs 对常见符号的误转义（保留 Markdown 链接语法）
+        line = re.sub(r"\\([:._\-~*#])", r"\1", line)
+        # `# **标题**` -> `# 标题`
+        m = re.match(r"^(#{1,3})\s+\*\*(.+?)\*\*\s*$", line)
+        if m:
+            line = f"{m.group(1)} {m.group(2).strip()}"
+        lines.append(line)
+    out = "\n".join(lines).strip()
+    out = re.sub(r"\n{3,}", "\n\n", out)
+    return out
+
+
 def parse_cloud_document(txt_body: str, md_body: str) -> tuple[str, str, str]:
     """解析单篇云端稿件，返回 (script_txt, notes_md, history_block)。"""
     txt_clean = clean_exported_text(txt_body)
     md_clean = clean_exported_text(md_body) if md_body else ""
 
     script_txt, notes_txt, hist_txt = _extract_sections_by_markers(txt_clean)
-    if md_clean:
-        _, notes_md, hist_md = _extract_sections_by_markers(md_clean)
-        if notes_md:
-            notes_txt = notes_md
-        if hist_md:
-            hist_txt = hist_md
+    script_md, notes_md, hist_md = _extract_sections_by_markers(md_clean) if md_clean else ("", "", "")
+
+    # 口播稿优先用纯文本，缺省时兜底用 md；笔记优先用 md（保超链接）；历史优先用纯文本（URL 无反斜杠转义）
+    if not script_txt and script_md:
+        script_txt = script_md
+    if notes_md:
+        notes_txt = _clean_md_notes(notes_md)
+    if not hist_txt and hist_md:
+        hist_txt = _clean_md_notes(hist_md)
 
     if not script_txt:
-        script_txt, notes_txt, hist_txt = _fallback_split_single_doc(txt_clean, md_clean)
+        script_txt, notes_txt, hist_txt = _fallback_split_single_doc(txt_clean or md_clean, md_clean)
 
     script_txt = _strip_md_for_speech(script_txt) if script_txt else ""
     notes_txt = notes_txt.strip() if notes_txt else ""
@@ -488,7 +509,7 @@ class ChromeDriveSession:
 
     def list_url_items(self, url: str, wait_ms: int = 4000) -> list[dict[str, str]]:
         assert self._page is not None
-        self._page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        _goto_with_retry(self._page, url, attempts=3, timeout_ms=30000)
         self._page.wait_for_timeout(wait_ms)
         if "accounts.google.com" in self._page.url:
             raise RuntimeError("Google 云盘登录态已失效，请在独立 Chrome 重新登录一次")
@@ -512,39 +533,62 @@ class ChromeDriveSession:
         )
         return items if isinstance(items, list) else []
 
-    def export_doc(self, file_id: str) -> tuple[str, str]:
-        """同时导出 Google Doc 的纯文本（给口播稿）和 Markdown（保留笔记超链接），若为普通上传文本则直下。"""
+    def _download_via_chrome_page(self, url: str) -> str:
+        """走 Chrome 浏览器原生网络栈触发文件下载，彻底规避 Playwright Node 层跨代理 ECONNRESET。"""
+        import tempfile
+
+        assert self._page is not None
+        with self._page.expect_download(timeout=28000) as dl_info:
+            try:
+                self._page.goto(url, timeout=25000)
+            except Exception:
+                # 触发附件下载时 page.goto 会抛出 Download is starting，属于正常预期
+                pass
+        dl = dl_info.value
+        tmp = Path(tempfile.gettempdir()) / f"daily_podcast_export_{os.getpid()}_{int(time.time() * 1000)}.tmp"
+        try:
+            dl.save_as(str(tmp))
+            body = tmp.read_text(encoding="utf-8", errors="replace")
+            if body.lstrip().startswith("<!DOCTYPE html") or "<html" in body[:200].lower():
+                return ""
+            return body
+        finally:
+            tmp.unlink(missing_ok=True)
+
+    def _fetch_export_url(self, url: str) -> str:
+        """优先走 Chrome 原生下载通道（带重试），失败再回退 Playwright request。"""
+        for attempt in range(2):
+            try:
+                body = self._download_via_chrome_page(url)
+                if body:
+                    return body
+            except Exception:
+                time.sleep(1.2 * (attempt + 1))
+
         assert self._ctx is not None
-        txt = ""
-        md = ""
-        for fmt in ("txt", "md"):
-            url = f"https://docs.google.com/document/d/{file_id}/export?format={fmt}"
+        for attempt in range(2):
             try:
                 resp = self._ctx.request.get(url, timeout=25000)
                 if resp.status == 200:
                     ct = (resp.headers.get("content-type") or "").lower()
                     body = resp.text()
                     if "text/html" not in ct and not body.lstrip().startswith("<!DOCTYPE html"):
-                        if fmt == "txt":
-                            txt = body
-                        else:
-                            md = body
+                        return body
             except Exception:
-                pass
+                time.sleep(1.5 * (attempt + 1))
+        return ""
+
+    def export_doc(self, file_id: str) -> tuple[str, str]:
+        """同时导出 Google Doc 的纯文本（给口播稿）和 Markdown（保留笔记超链接），若为普通上传文本则直下。"""
+        txt = self._fetch_export_url(f"https://docs.google.com/document/d/{file_id}/export?format=txt")
+        md = self._fetch_export_url(f"https://docs.google.com/document/d/{file_id}/export?format=md")
 
         # 若不是原生 Google Doc（比如云端直接上传了 .txt / .md 普通文件），回退到 Drive 直下
         if not txt and not md:
-            dl_url = f"https://drive.google.com/uc?export=download&id={file_id}"
-            try:
-                resp = self._ctx.request.get(dl_url, timeout=25000)
-                if resp.status == 200:
-                    ct = (resp.headers.get("content-type") or "").lower()
-                    body = resp.text()
-                    if "text/html" not in ct:
-                        txt = body
-                        md = body
-            except Exception:
-                pass
+            body = self._fetch_export_url(f"https://drive.google.com/uc?export=download&id={file_id}")
+            if body:
+                txt = body
+                md = body
         return txt, md
 
 
@@ -698,7 +742,8 @@ def main() -> int:
     parser.add_argument("--repo-dir", default="", help="播客仓库根目录")
     parser.add_argument("--channel", default="", help="频道配置 JSON 路径")
     parser.add_argument("--date", default="", help="只抓取指定北京时间日期 YYYY-MM-DD")
-    parser.add_argument("--now", "--force", dest="force", action="store_true", help="忽略轮询节流立即抓取")
+    parser.add_argument("--now", action="store_true", help="忽略 10 分钟轮询节流立即检查（不覆盖已抓期次）")
+    parser.add_argument("--force", action="store_true", help="强制重新抓取并覆盖已有期次")
     parser.add_argument("--lookback-days", type=int, default=3, help="默认回看天数（含今日）")
     args = parser.parse_args()
 
@@ -711,7 +756,7 @@ def main() -> int:
     state_path = channel.state_path.parent / "gdrive_sync_state.json"
     sync_state = load_sync_state(state_path)
 
-    do_poll, reason = should_poll_now(channel, sync_state, force=bool(args.force or args.date))
+    do_poll, reason = should_poll_now(channel, sync_state, force=bool(args.now or args.force or args.date))
     if not do_poll:
         return 0
 

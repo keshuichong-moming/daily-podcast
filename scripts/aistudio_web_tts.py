@@ -63,7 +63,8 @@ def _dismiss_overlays(page: Any) -> None:
     """尝试关闭残留的 Angular CDK 抽屉/弹窗，防止主容器被 aria-hidden='true' 锁死。"""
     ov = page.locator(".cdk-overlay-container")
     close_btn = ov.locator(
-        "button[aria-label='关闭面板'], button[aria-label='Close'], button[aria-label='close']"
+        "button[aria-label='关闭面板'], button[aria-label='Close'], button[aria-label='close'], "
+        "button:has(span:text-is('close'))"
     ).first
     try:
         if _is_visible_now(close_btn):
@@ -71,17 +72,36 @@ def _dismiss_overlays(page: Any) -> None:
             page.wait_for_timeout(200)
     except Exception:
         pass
-    for _ in range(2):
+    for _ in range(3):
         try:
             has_overlay = ov.locator(
-                "input:visible, textarea:visible, [role='dialog']:visible, .cdk-overlay-pane"
+                "input:visible, textarea:visible, [role='dialog']:visible, .cdk-overlay-pane:visible"
             ).count() > 0
             if not has_overlay:
                 break
             page.keyboard.press("Escape")
-            page.wait_for_timeout(200)
+            page.wait_for_timeout(220)
+            backdrop = ov.locator(".cdk-overlay-backdrop-showing, .cdk-overlay-backdrop").first
+            if _is_visible_now(backdrop):
+                backdrop.click(position={"x": 8, "y": 8}, force=True, timeout=1200)
+                page.wait_for_timeout(220)
         except Exception:
             break
+
+
+def _goto_with_retry(page: Any, url: str, attempts: int = 3, timeout_ms: int = 30000) -> None:
+    """带退避重试的页面跳转，自动扛过代理瞬时 ERR_CONNECTION_RESET / ERR_CONNECTION_CLOSED。"""
+    last_err: Exception | None = None
+    for i in range(max(1, attempts)):
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            return
+        except Exception as e:
+            last_err = e
+            if i + 1 < attempts:
+                time.sleep(1.8 * (i + 1))
+    if last_err is not None:
+        raise last_err
 
 
 def _wait_editor_ready(page: Any, timeout_ms: int = 18000) -> None:
@@ -597,7 +617,7 @@ class AIStudioWebSession:
                 # 已有活动窗口时，强制新建专属标签页，绝不碰/不跳转用户正在使用的任何其他标签页
                 page = ctx.new_page()
                 self._we_created_page = True
-                page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
+                _goto_with_retry(page, target_url, attempts=3, timeout_ms=30000)
             else:
                 # 自己刚冷启动或刚从无窗空壳态唤起的页面：优先使用刚刚打开的 AI Studio 页面
                 page = None
@@ -611,12 +631,15 @@ class AIStudioWebSession:
                     time.sleep(0.4)
                 if page is None:
                     page = ctx.new_page()
-                    page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
+                    _goto_with_retry(page, target_url, attempts=3, timeout_ms=30000)
                 elif f"model={self.model}" not in page.url and "accounts.google.com" not in page.url:
-                    page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
+                    _goto_with_retry(page, target_url, attempts=3, timeout_ms=30000)
                 self._we_created_page = True
 
-            page.wait_for_load_state("domcontentloaded", timeout=25000)
+            try:
+                page.wait_for_load_state("domcontentloaded", timeout=25000)
+            except Exception:
+                _goto_with_retry(page, target_url, attempts=2, timeout_ms=30000)
             _dismiss_overlays(page)
             page.wait_for_timeout(800)
 
@@ -643,8 +666,14 @@ class AIStudioWebSession:
             )
             self._browser_cdp = browser_cdp
 
-            # 轮询等待 Create new dialog 或 Speech block text 先出现者，避免 is_visible(timeout=...) 瞬时返回
-            _wait_editor_ready(page, timeout_ms=22000)
+            # 轮询等待 Create new dialog 或 Speech block text 先出现者；首载代理卡顿时自动重载一次
+            try:
+                _wait_editor_ready(page, timeout_ms=22000)
+            except Exception:
+                self.log("  [aistudio-web] 编辑器首载超时，自动刷新页面重试 1 次...")
+                _goto_with_retry(page, target_url, attempts=2, timeout_ms=30000)
+                _dismiss_overlays(page)
+                _wait_editor_ready(page, timeout_ms=22000)
             self._page = page
             self._current_voices.clear()
             return self
@@ -710,8 +739,8 @@ class AIStudioWebSession:
         last_err: Exception | None = None
         for attempt in range(2):
             _dismiss_overlays(page)
-            btn.scroll_into_view_if_needed()
-            btn.click()
+            btn.scroll_into_view_if_needed(timeout=8000)
+            btn.click(timeout=8000)
             ov = page.locator(".cdk-overlay-container")
             try:
                 search_box = ov.locator(search_selector).first
@@ -719,42 +748,43 @@ class AIStudioWebSession:
                     # 2026-12 新版 UI：点击预览态 Search voices 后会切换到展开态 VOICE 库（Search 2,000+ voices），
                     # 必须先点击触发切换、等输入框稳定后再写入目标音色名并校验 input_value()
                     search_box.click()
-                    page.wait_for_timeout(550)
+                    page.wait_for_timeout(750)
                     search_box = ov.locator(search_selector).first
                     if not _wait_visible(search_box, 3000):
                         search_box = page.locator(search_selector).first
                     search_box.click()
                     search_box.fill("")
                     search_box.type(voice_name, delay=30)
-                    page.wait_for_timeout(350)
+                    page.wait_for_timeout(450)
                     try:
                         if search_box.input_value().strip().lower() != voice_name.strip().lower():
                             search_box.fill(voice_name)
-                            page.wait_for_timeout(350)
+                            search_box.dispatch_event("input")
+                            page.wait_for_timeout(450)
                     except Exception:
                         pass
                     try:
-                        ov.get_by_text("Searching...").first.wait_for(state="hidden", timeout=8000)
+                        ov.get_by_text("Searching...").first.wait_for(state="hidden", timeout=12000)
                     except Exception:
                         pass
-                    page.wait_for_timeout(450)
+                    page.wait_for_timeout(500)
 
-                scope = ov if ov.count() > 0 else page
+                scope = ov if ov.locator(".cdk-overlay-pane:visible").count() > 0 else page
                 exact_btn = scope.get_by_role(
                     "button", name=re.compile(rf"^\s*{re.escape(voice_name)}\s*$", re.I)
                 ).first
                 exact_txt = scope.get_by_text(re.compile(rf"^\s*{re.escape(voice_name)}\s*$", re.I)).first
                 fallback_txt = scope.get_by_text(re.compile(rf"^\s*{re.escape(voice_name)}\b", re.I)).first
 
-                if _wait_visible(exact_btn, 2000):
+                if _wait_visible(exact_btn, 2500):
                     opt = exact_btn
-                elif _wait_visible(exact_txt, 3000):
+                elif _wait_visible(exact_txt, 3500):
                     opt = exact_txt
                 else:
-                    fallback_txt.wait_for(state="visible", timeout=8000)
+                    fallback_txt.wait_for(state="visible", timeout=12000)
                     opt = fallback_txt
-                opt.scroll_into_view_if_needed()
-                opt.click()
+                opt.scroll_into_view_if_needed(timeout=8000)
+                opt.click(timeout=8000)
                 page.wait_for_timeout(450)
 
                 # 关闭 Speaker settings 抽屉（2026-12 新版选中音色后抽屉可能停留在展开态）
@@ -1007,8 +1037,8 @@ class AIStudioWebSession:
 
         while cur_count < target_count:
             add_btn = page.get_by_role("button", name="Add speech block")
-            add_btn.scroll_into_view_if_needed()
-            add_btn.click()
+            add_btn.scroll_into_view_if_needed(timeout=8000)
+            add_btn.click(timeout=8000)
             page.wait_for_timeout(200)
             new_count = tb_loc.count()
             if new_count == cur_count:
@@ -1063,10 +1093,14 @@ class AIStudioWebSession:
             if ok:
                 return True
             if attempt == 0:
-                self.log("  [aistudio-web] 单块首次合成未成功，自动刷新编辑器状态重试 1 次...")
+                self.log("  [aistudio-web] 单块首次合成未成功，自动重载编辑器重试 1 次...")
                 try:
                     _dismiss_overlays(page)
-                    page.wait_for_timeout(1500)
+                    target_url = f"https://aistudio.google.com/generate-speech?model={self.model}"
+                    _goto_with_retry(page, target_url, attempts=2, timeout_ms=30000)
+                    _dismiss_overlays(page)
+                    _wait_editor_ready(page, timeout_ms=22000)
+                    self._current_voices.clear()
                 except Exception:
                     pass
         return False
@@ -1165,7 +1199,7 @@ class AIStudioWebSession:
             shutil.move(str(raw_wav), str(out_wav))
             return out_wav.exists() and out_wav.stat().st_size >= 1000
         except Exception as e:
-            self.log(f"  [aistudio-web] 合成异常: {type(e).__name__}: {str(e)[:120]}")
+            self.log(f"  [aistudio-web] 合成异常: {type(e).__name__}: {str(e)[:260]}")
             return False
 
 
