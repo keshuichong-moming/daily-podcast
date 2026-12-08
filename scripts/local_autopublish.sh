@@ -1,5 +1,5 @@
 #!/bin/bash
-# 《打瞌睡早报》本机自动抓取云盘稿件、网页端配音、双云盘归档与发布守护脚本
+# 《打瞌睡早报》本机自动抓取云盘稿件、网页端配音、Google 云盘归档与发布守护脚本
 #
 # 工作方式：
 # 0. 先调用 scripts/sync_gdrive_drafts.py 按智能节流检查 Google 云盘《打瞌睡早报/每日成稿》，
@@ -8,9 +8,8 @@
 # 2. 默认锁定 TTS_SOURCE=web（仅走本机独立 Chrome AI Studio 网页端 Gemini 3.8 Flash TTS，
 #    0 元不占 API 额度，复用已有 Chrome 时仅新开独立标签页并在用完后关闭自己那一页，绝不干扰其他任务）；
 #    严格零付费：强制 ALLOW_WTL_FALLBACK=false；
-# 3. 音频分发由 storage.backend 控制（默认 github-release：新期 MP3 上传至 GitHub Release 资产，
-#    原生支持 HTTPS + Range 且不再塞进 .git 仓库，彻底杜绝仓库体积膨胀），并同步调用 archive_audio.py
-#    向 Google 云盘（30 TB）与本地极空间 NAS 做双云盘永久归档；
+# 3. 音频分发默认走 github-release（新期 MP3 上传至 GitHub Release 资产，原生 HTTPS + Range 且不再塞进
+#    .git 仓库，彻底杜绝仓库体积膨胀），并同步调用 archive_audio.py 永久归档至 Google 云盘（30 TB）；
 # 4. 仅提交轻量文本与元数据（script/notes/history/feed/index/.state/*.json），自动 pull --rebase 并推送；
 # 5. 支持 --test-dry-run <stem>：仅对 episodes/_test/<stem>-script.txt 免费合成测试 MP3，不推送。
 set -euo pipefail
@@ -145,7 +144,7 @@ if [ "${#PENDING_STEMS[@]}" -gt 0 ]; then
       if [ -f "$mp3_file" ] && [ "$(stat -f%z "$mp3_file" 2>/dev/null || echo 0)" -gt 1024 ]; then
         BUILT_STEMS+=("$stem")
         log "配音与 RSS 构建成功：$stem"
-        # 双云盘永久归档（Google 云盘 30 TB + 极空间 NAS，归档异常绝不阻断主发布）
+        # Google 云盘永久归档（30 TB 空间，归档异常绝不阻断主发布）
         if [ -f "$ARCHIVER" ]; then
           REPO_DIR="$REPO" "$PYTHON" "$ARCHIVER" --repo-dir "$REPO" --stem "$stem" >> "$LOG" 2>&1 || true
         fi

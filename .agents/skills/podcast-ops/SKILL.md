@@ -11,9 +11,9 @@ description: 管理《每日开源播客》（本目录）：用户说"我想听
 2. **本机自动抓取云盘稿件**：本机守护脚本 `scripts/local_autopublish.sh` 每 5 分钟巡检时，先调用 `scripts/sync_gdrive_drafts.py`（复用独立 Chrome 登录态、新开专属标签页并在拉完后立刻关闭该页，已出片当天自动休眠不弹窗），自动从 Google 云盘抓取新稿并拆分落盘为 `episodes/YYYY-MM-DD-script.txt`、`episodes/YYYY-MM-DD-notes.md`、更新 `history.md`，最后写 `episodes/YYYY-MM-DD.ready`。（同时向下兼容本地直接放 `.ready`。）
 3. **本机 AI Studio 网页端纯免费配音（不走免费 API）**：守护脚本检测到顶层 `episodes/*.ready` 后，默认锁定 `TTS_SOURCE=web`（且强制 `ALLOW_WTL_FALLBACK=false`），使用本机独立 Chrome（`~/.config/daily-podcast/chrome-profile`，端口 `9333`）走 AI Studio 网页端 `Gemini 3.8 Flash TTS` 合成原声音频。
    - **多标签隔离**：若端口 `9333` 已有 Chrome 运行（含用户其他任务），只新开一个专属标签页执行合成，跑完仅关闭该标签页，绝不触碰用户原有标签页或整个窗口；若端口被无关进程占用则自动顺延空闲端口冷启动。
-4. **防仓库膨胀的音频分发 + 双云盘永久归档**：
-   - 在线分发默认走 `storage.backend = "github-release"`：新期 `.mp3` 自动上传到仓库的 GitHub Release 资产（tag: `episodes-audio`，原生 HTTPS + Range 206，不占 `.git` 历史体积；历史已提交的老期无缝保留不断链）；若未来极空间绑好固定公网 HTTPS 域名，也可一键切换 `storage.backend = "zspace"`。
-   - 同步调用 `scripts/archive_audio.py` 将成品 `.mp3` 双保险永久归档到 **Google 云盘 `打瞌睡早报/音频归档`（30 TB）** 与 **本地极空间 NAS（官方 `zspace-cli`）**。
+4. **防仓库膨胀的音频分发 + Google 云盘永久归档**：
+   - 在线分发默认走 `storage.backend = "github-release"`：新期 `.mp3` 自动上传到仓库的 GitHub Release 资产（tag: `episodes-audio`，原生 HTTPS + Range 206，不占 `.git` 历史体积；历史已提交的老期无缝保留不断链）。
+   - 同步调用 `scripts/archive_audio.py` 将成品 `.mp3` 永久归档到 **Google 云盘 `打瞌睡早报/音频归档`（30 TB）**，彻底免去极空间反复 OAuth 重授烦恼。
    - 最后仅提交轻量的文本与元数据（`script/notes/history/feed/index/.state/*.json`）推送到 GitHub Pages。日志：`~/Library/Logs/daily-podcast-autopush.log`。
 5. `episodes/_test/` 是试写区，守护脚本不会处理，也不进 git。
 

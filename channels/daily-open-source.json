@@ -47,10 +47,7 @@
   "storage": {
     "backend": "github-release",
     "github_repo": "keshuichong-moming/daily-podcast",
-    "release_tag": "episodes-audio",
-    "zspace_profile": "default",
-    "zspace_dir": "",
-    "public_base_url": ""
+    "release_tag": "episodes-audio"
   },
   "gdrive": {
     "root_folder_id": "1GkYziSadnPdj_5b5Xf8pwBvylKvYQVZR",
@@ -61,9 +58,6 @@
     "history_doc_id": "1C-jO4jwCRE-IrX-RIkN8bPOiqkymnG_BnD71wEud-sQ"
   },
   "archive": {
-    "gdrive_folder_id": "1B9AXA4E7jffPVmsptnYH4bOz__6GrxQd",
-    "zspace_profile": "default",
-    "zspace_subdir": "打瞌睡早报/音频归档",
-    "zspace_dir": ""
+    "gdrive_folder_id": "1B9AXA4E7jffPVmsptnYH4bOz__6GrxQd"
   }
 }
