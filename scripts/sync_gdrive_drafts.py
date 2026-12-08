@@ -149,18 +149,31 @@ def clean_exported_text(raw: str) -> str:
 
 
 def _strip_md_for_speech(text: str) -> str:
-    """清理口播稿中 Google Docs 导出可能残留的极少量围栏/转义字符，保留合法 <tag> 与 [SECTION:]。"""
+    """清理口播稿中 Google Docs 导出残留的转义字符，并规范化 [COLD_OPEN]/[SECTION:] 与双人轮次断行。"""
     lines: list[str] = []
     for raw_line in text.splitlines():
         line = raw_line.strip()
         if line.startswith("```"):
             continue
-        # 还原 Google Docs Markdown 导出对中括号/尖括号/竖线的反斜杠转义
+        # 还原 Google Docs 导出对中括号/尖括号/竖线的反斜杠转义
         line = re.sub(r"\\([\[\]<>|_*#`\-])", r"\1", line)
-        # 去掉整行包裹的加粗标记（但保留正常内容）
+        # 去掉整行包裹的加粗标记
         line = re.sub(r"\*\*([^*]+)\*\*", r"\1", line)
         lines.append(line)
     out = "\n".join(lines)
+
+    # 云端 Google Doc 有时会把 [COLD_OPEN] / [SECTION: ...] 与正文粘在同一行，强制拆为独占一行
+    out = re.sub(r"[ \t]*(\[COLD_OPEN\])[ \t]*", r"\n\n\1\n", out)
+    out = re.sub(r"[ \t]*(\[SECTION\s*[:：][^\]]+\])[ \t]*", r"\n\n\1\n", out)
+
+    # 双人专题若同一段落中连续粘了多轮“老周：... 小夏：...”，自动在每轮角色前缀前断行
+    out = re.sub(r"(?<=[^\n])[ \t]+((?:老周|小夏)\s*[:：])", r"\n\1", out)
+    # 兜底：若角色前缀紧贴在中文标点后无空格也断行
+    out = re.sub(r"([。？！…])((?:老周|小夏)\s*[:：])", r"\1\n\2", out)
+
+    # 清理每行首尾空白并压缩多余空行
+    cleaned_lines = [ln.strip() for ln in out.splitlines()]
+    out = "\n".join(cleaned_lines)
     out = re.sub(r"\n{3,}", "\n\n", out)
     return out.strip()
 

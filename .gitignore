@@ -13,4 +13,5 @@ __pycache__/
 .state/replaced/
 episodes/_test/
 episodes/*.ready
+episodes/*.mp3
 .archive_legacy_2026-12-05/

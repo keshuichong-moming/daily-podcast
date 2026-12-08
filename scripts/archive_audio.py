@@ -104,22 +104,36 @@ def archive_to_gdrive_chrome(mp3_path: Path, folder_id: str) -> tuple[bool, str]
             page.wait_for_timeout(800)
 
             upload_item = page.locator(
-                "[role='menuitem']:has-text('文件上传'), [role='menuitem']:has-text('File upload')"
+                "[role='menuitem']:has-text('上传文件'):not(:has-text('文件夹')), "
+                "[role='menuitem']:has-text('文件上传'):not(:has-text('文件夹')), "
+                "[role='menuitem']:has-text('File upload')"
             ).first
-            upload_item.wait_for(state="visible", timeout=6000)
+            upload_item.wait_for(state="visible", timeout=8000)
             with page.expect_file_chooser(timeout=10000) as fc_info:
                 upload_item.click()
             fc_info.value.set_files(str(mp3_path))
 
-            deadline = datetime.datetime.now().timestamp() + 90
+            deadline = datetime.datetime.now().timestamp() + 120
             while datetime.datetime.now().timestamp() < deadline:
                 page.wait_for_timeout(2000)
                 body = page.locator("body").inner_text()
-                if any(k in body for k in ("上传已完成", "1 项上传已完成", "1 upload complete", "Uploads complete")):
+                if any(
+                    k in body
+                    for k in (
+                        "上传已完成",
+                        "1 项上传已完成",
+                        "项上传已完成",
+                        "已完成 1 项上传",
+                        "1 upload complete",
+                        "Uploads complete",
+                    )
+                ):
                     return True, "chrome_upload_ok"
-                if mp3_path.name in body and ("正在上传" not in body and "Uploading" not in body):
+                if mp3_path.name in body and (
+                    "正在上传" not in body and "Uploading" not in body and "剩" not in body
+                ):
                     return True, "chrome_listed_ok"
-            return False, "网页上传超时(90s)"
+            return False, "网页上传超时(120s)"
     except Exception as e:
         return False, f"chrome_err:{type(e).__name__}:{str(e)[:120]}"
 
