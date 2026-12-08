@@ -8,5 +8,9 @@ __pycache__/
 .state/latest_gemini_raw.txt
 .state/latest_collect.json
 .state/aistudio_dl/
+.state/gdrive_sync_state.json
+.state/audio_archive_state.json
+.state/replaced/
 episodes/_test/
 episodes/*.ready
+.archive_legacy_2026-12-05/

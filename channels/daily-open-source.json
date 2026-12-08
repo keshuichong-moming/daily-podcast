@@ -20,8 +20,8 @@
     "gemini_model": "gemini-3.8-flash-tts",
     "gemini_voice_main": "Charon",
     "gemini_voice_cohost": "Sulafat",
-    "gemini_style": "你是老周，30多岁爱折腾实测的实用派哥们，正跟多年老友小夏面对面喝咖啡闲聊。语速自然放松，带轻微调侃、气口停顿和真实笑意，像聊家常一样顺着对方的话接茬回应，绝对不要播音腔或念稿感",
-    "gemini_style_cohost": "你是小夏，跟老周熟得能互怼的清醒打工人搭子，面对面聊天反应快、会自然轻笑、会忍不住吐槽插嘴和追问，语气鲜活灵动带生活烟火气，像真人在对话而不是记者念采访提纲",
+    "gemini_style": "标准大陆普通话，松弛实在的实用派男声，带轻微笑意与调侃，语速自然利落。",
+    "gemini_style_cohost": "标准大陆普通话，鲜活机敏的女搭档，反应快、带轻笑与吐槽感，节奏轻快。",
     "gemini_pace_seconds": 22.0,
     "edge_voice_main": "zh-CN-YunxiNeural",
     "edge_voice_cohost": "zh-CN-XiaoxiaoNeural"
@@ -45,6 +45,25 @@
     "stereo_bitrate": "128k"
   },
   "storage": {
-    "backend": "git"
+    "backend": "github-release",
+    "github_repo": "keshuichong-moming/daily-podcast",
+    "release_tag": "episodes-audio",
+    "zspace_profile": "default",
+    "zspace_dir": "",
+    "public_base_url": ""
+  },
+  "gdrive": {
+    "root_folder_id": "1GkYziSadnPdj_5b5Xf8pwBvylKvYQVZR",
+    "drafts_folder_id": "1rQCY2jZULLeooO1WGjg2DDGgk9z_pivs",
+    "audio_archive_folder_id": "1B9AXA4E7jffPVmsptnYH4bOz__6GrxQd",
+    "rules_doc_id": "17khDbQ5vELg-6Qbf4j5hLt8Xj2tw0_r0njFbrv8jPes",
+    "preferences_doc_id": "1Fjs1Ged_BAv1z1ixnPqI9mr0-kGxrNjD9A5EQRDnCSU",
+    "history_doc_id": "1C-jO4jwCRE-IrX-RIkN8bPOiqkymnG_BnD71wEud-sQ"
+  },
+  "archive": {
+    "gdrive_folder_id": "1B9AXA4E7jffPVmsptnYH4bOz__6GrxQd",
+    "zspace_profile": "default",
+    "zspace_subdir": "打瞌睡早报/音频归档",
+    "zspace_dir": ""
   }
 }

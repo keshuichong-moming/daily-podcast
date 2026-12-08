@@ -92,6 +92,7 @@ jobs:
           WTL_API_KEY: ${{ secrets.WTL_API_KEY }}
           WTL_BASE_URL: ${{ vars.WTL_BASE_URL || 'https://hao.token6688.com' }}
           WTL_DAILY_BUDGET_RMB: ${{ vars.WTL_DAILY_BUDGET_RMB || '3.0' }}
+          ALLOW_WTL_FALLBACK: "false"
         run: |
           ARGS=()
           if [ "${{ inputs.force }}" = "true" ]; then

@@ -1,31 +1,43 @@
 #!/bin/bash
-# 《每日开源播客》本机自动配音与发布守护脚本（配合桌面版 Gemini.app 使用）
+# 《打瞌睡早报》本机自动抓取云盘稿件、网页端配音、双云盘归档与发布守护脚本
 #
 # 工作方式：
-# 1. 仅扫描仓库顶层 episodes/*.ready（严格忽略 episodes/_test/ 与任何子目录）；
-# 2. 若发现 episodes/<stem>.ready 且对应 episodes/<stem>-script.txt 存在、episodes/<stem>.mp3 尚不存在，
-#    则调用 scripts/daily_podcast_build.py 合成音频并更新 feed.xml / index.html；
-# 3. 严格零付费：强制 ALLOW_WTL_FALLBACK=false，仅使用 Google 官方免费 Gemini TTS 与免费 Edge-TTS；
-# 4. 构建完成后，仅提交正式播客文件（script/notes/mp3/history.md/feed.xml/index.html/.state/built_hashes.json），
-#    执行 git pull --rebase 后自动推送到 origin main（HTTP/1.1 重试 3 次）；
-# 5. 支持 --test-dry-run <stem>：仅对 episodes/_test/<stem>-script.txt 免费合成测试 MP3 到
-#    episodes/_test/<stem>.mp3，不改正式 feed.xml / index.html / history.md / .state，也不提交推送。
+# 0. 先调用 scripts/sync_gdrive_drafts.py 按智能节流检查 Google 云盘《打瞌睡早报/每日成稿》，
+#    发现云端 Gemini 新写好的正式稿件即自动解析落盘并写入 episodes/<stem>.ready；
+# 1. 扫描仓库顶层 episodes/*.ready（严格忽略 episodes/_test/ 与任何子目录）；
+# 2. 默认锁定 TTS_SOURCE=web（仅走本机独立 Chrome AI Studio 网页端 Gemini 3.8 Flash TTS，
+#    0 元不占 API 额度，复用已有 Chrome 时仅新开独立标签页并在用完后关闭自己那一页，绝不干扰其他任务）；
+#    严格零付费：强制 ALLOW_WTL_FALLBACK=false；
+# 3. 音频分发由 storage.backend 控制（默认 github-release：新期 MP3 上传至 GitHub Release 资产，
+#    原生支持 HTTPS + Range 且不再塞进 .git 仓库，彻底杜绝仓库体积膨胀），并同步调用 archive_audio.py
+#    向 Google 云盘（30 TB）与本地极空间 NAS 做双云盘永久归档；
+# 4. 仅提交轻量文本与元数据（script/notes/history/feed/index/.state/*.json），自动 pull --rebase 并推送；
+# 5. 支持 --test-dry-run <stem>：仅对 episodes/_test/<stem>-script.txt 免费合成测试 MP3，不推送。
 set -euo pipefail
 
 export PATH="/Users/admin/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export ALLOW_WTL_FALLBACK="false"
-export TTS_SOURCE="${TTS_SOURCE:-auto}"
+# 明确默认锁死网页端制作，避免静默退回免费 API；仅人工应急显式覆盖 TTS_SOURCE=api 时才走 API
+export TTS_SOURCE="${TTS_SOURCE:-web}"
 
 REPO="/Users/admin/播客"
 PYTHON="/Users/admin/.local/bin/python3"
+SYNC_GDRIVE="$REPO/scripts/sync_gdrive_drafts.py"
 BUILDER="$REPO/scripts/daily_podcast_build.py"
+ARCHIVER="$REPO/scripts/archive_audio.py"
 LOG="$HOME/Library/Logs/daily-podcast-autopush.log"
 LOCK="/tmp/daily-podcast-autopush.lock"
 
 mkdir -p "$(dirname "$LOG")"
 
 log() {
-  echo "[$(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M:%S+08')] $*" | tee -a "$LOG"
+  local line="[$(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M:%S+08')] $*"
+  # LaunchAgent 已将 stdout 重定向至 $LOG，避免 tee 重复写入两行
+  if [ -t 1 ]; then
+    echo "$line" | tee -a "$LOG"
+  else
+    echo "$line"
+  fi
 }
 
 # 测试稿本地干跑模式：只合成 episodes/_test/<stem>.mp3，不改正式 RSS/网页/历史，不推送
@@ -51,9 +63,9 @@ if [ "${1:-}" = "--test-dry-run" ]; then
   if [ -f "$REPO/episodes/_test/${TEST_STEM}-notes.md" ]; then
     cp "$REPO/episodes/_test/${TEST_STEM}-notes.md" "$TMP_STAGE/episodes/${TEST_STEM}-notes.md"
   fi
-  log "[test-dry-run] 开始对 episodes/_test/${TEST_STEM}-script.txt 执行免费配音干跑（不推送、不修改正式文件）..."
-  REPO_DIR="$TMP_STAGE" ALLOW_WTL_FALLBACK="false" \
-    "$PYTHON" "$BUILDER" --repo-dir "$TMP_STAGE" --only-stem "$TEST_STEM" --force
+  log "[test-dry-run] 开始对 episodes/_test/${TEST_STEM}-script.txt 执行 AI Studio 网页端免费配音干跑（不上传、不推送、不修改正式文件）..."
+  REPO_DIR="$TMP_STAGE" ALLOW_WTL_FALLBACK="false" AUDIO_STORAGE_BACKEND="git" TTS_SOURCE="$TTS_SOURCE" \
+    "$PYTHON" "$BUILDER" --repo-dir "$TMP_STAGE" --only-stem "$TEST_STEM" --tts-source "$TTS_SOURCE" --force
   cp "$TMP_STAGE/episodes/${TEST_STEM}.mp3" "$REPO/episodes/_test/${TEST_STEM}.mp3"
   log "[test-dry-run] 干跑完成 -> $REPO/episodes/_test/${TEST_STEM}.mp3（已确认未修改正式 feed/index 且未推送）"
   exit 0
@@ -81,6 +93,11 @@ trap 'rmdir "$LOCK" 2>/dev/null || true' EXIT
 if [ ! -d "$REPO/.git" ] || [ ! -f "$BUILDER" ]; then
   log "SKIP: 仓库或构建脚本不可用 ($REPO)"
   exit 0
+fi
+
+# 0. 自动从 Google 云盘拉取云端 Gemini 写好的当日正式稿（内置智能节流，已出片当天不弹窗打扰）
+if [ -f "$SYNC_GDRIVE" ]; then
+  REPO_DIR="$REPO" "$PYTHON" "$SYNC_GDRIVE" --repo-dir "$REPO" >> "$LOG" 2>&1 || true
 fi
 
 # 1. 仅扫描顶层 episodes/*.ready（严格忽略 episodes/_test/ 与子目录）
@@ -121,13 +138,17 @@ if [ "${#PENDING_STEMS[@]}" -gt 0 ]; then
         fi
       done
     fi
-    log "检测到新完成稿件 ${stem}.ready，开始免费配音、配乐混音并更新 RSS（ALLOW_WTL_FALLBACK=false）..."
-    if REPO_DIR="$REPO" ALLOW_WTL_FALLBACK="false" \
-      "$PYTHON" "$BUILDER" --repo-dir "$REPO" --only-stem "$stem" ${EXTRA_FLAGS[@]+"${EXTRA_FLAGS[@]}"} >> "$LOG" 2>&1; then
+    log "检测到新完成稿件 ${stem}.ready，开始 AI Studio 网页端免费配音、配乐混音并更新 RSS（TTS_SOURCE=${TTS_SOURCE}, ALLOW_WTL_FALLBACK=false）..."
+    if REPO_DIR="$REPO" ALLOW_WTL_FALLBACK="false" TTS_SOURCE="$TTS_SOURCE" \
+      "$PYTHON" "$BUILDER" --repo-dir "$REPO" --only-stem "$stem" --tts-source "$TTS_SOURCE" ${EXTRA_FLAGS[@]+"${EXTRA_FLAGS[@]}"} >> "$LOG" 2>&1; then
       mp3_file="$REPO/episodes/${stem}.mp3"
       if [ -f "$mp3_file" ] && [ "$(stat -f%z "$mp3_file" 2>/dev/null || echo 0)" -gt 1024 ]; then
         BUILT_STEMS+=("$stem")
         log "配音与 RSS 构建成功：$stem"
+        # 双云盘永久归档（Google 云盘 30 TB + 极空间 NAS，归档异常绝不阻断主发布）
+        if [ -f "$ARCHIVER" ]; then
+          REPO_DIR="$REPO" "$PYTHON" "$ARCHIVER" --repo-dir "$REPO" --stem "$stem" >> "$LOG" 2>&1 || true
+        fi
       else
         log "ERROR: 构建返回 0 但未生成有效音频 $mp3_file"
       fi
@@ -137,15 +158,19 @@ if [ "${#PENDING_STEMS[@]}" -gt 0 ]; then
   done
 fi
 
-# 2. 仅当本次生成了新正式音频时，提交正式文件（绝不提交 episodes/_test/ 或 *.ready）
+# 2. 仅当本次生成了新正式音频时，提交正式文件（外部存储后端下不再提交 .mp3 进 .git 仓库）
 if [ "${#BUILT_STEMS[@]}" -gt 0 ]; then
+  STORAGE_BACKEND=$("$PYTHON" -c 'import json; print((json.load(open("/Users/admin/播客/channels/daily-open-source.json")).get("storage") or {}).get("backend", "git"))' 2>/dev/null || echo "git")
   STAGE_FILES=()
   for stem in "${BUILT_STEMS[@]}"; do
-    for rel in "episodes/${stem}-script.txt" "episodes/${stem}-notes.md" "episodes/${stem}.mp3"; do
+    for rel in "episodes/${stem}-script.txt" "episodes/${stem}-notes.md"; do
       [ -f "$REPO/$rel" ] && STAGE_FILES+=("$rel")
     done
+    if [ "$STORAGE_BACKEND" = "git" ] && [ -f "$REPO/episodes/${stem}.mp3" ]; then
+      STAGE_FILES+=("episodes/${stem}.mp3")
+    fi
   done
-  for rel in "history.md" "feed.xml" "index.html" ".state/built_hashes.json"; do
+  for rel in "history.md" "feed.xml" "index.html" ".state/built_hashes.json" ".state/daily-open-source-audio-manifest.json"; do
     [ -f "$REPO/$rel" ] && STAGE_FILES+=("$rel")
   done
 

@@ -164,8 +164,8 @@ def load_wtl_config() -> tuple[str, str, float]:
     except ValueError:
         budget_rmb = 3.0
 
-    allow_raw = os.environ.get("ALLOW_WTL_FALLBACK", "true").strip().lower()
-    if allow_raw in ("0", "false", "no", "off"):
+    allow_raw = os.environ.get("ALLOW_WTL_FALLBACK", "false").strip().lower()
+    if allow_raw not in ("1", "true", "yes", "on"):
         api_key = ""
 
     return base_url, api_key, budget_rmb
@@ -206,10 +206,10 @@ def sha256_file(path: Path) -> str:
 
 
 def clean_spoken_fragment(raw: str) -> str:
-    """清理偶发 Markdown / URL 残留，保留自然口语文本。"""
+    """清理偶发 Markdown / URL 残留，保留自然口语文本、合法 <tag> 标签与 |...| 叠声插话。"""
     text = raw.replace("\r\n", "\n").replace("\r", "\n")
     text = re.sub(r"\[([^\]]+)\]\(https?://[^)]+\)", r"\1", text)
-    text = re.sub(r"https?://\S+", "", text)
+    text = re.sub(r"https?://[^\s<>|]+", "", text)
     text = re.sub(r"^\s*#{1,6}\s+", "", text, flags=re.M)
     text = re.sub(r"[`*_~]+", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
@@ -765,12 +765,23 @@ def probe_duration_seconds(ffprobe_bin: str, mp3_path: Path) -> int:
     return max(1, int(round(probe_duration_float(ffprobe_bin, mp3_path))))
 
 
-def normalize_voice_wav(ffmpeg_bin: str, src_wav: Path, dst_wav: Path) -> None:
-    """将任意通道生成的语音块统一为 44.1kHz stereo -16 LUFS 清透广播人声。"""
+def normalize_voice_wav(
+    ffmpeg_bin: str,
+    src_wav: Path,
+    dst_wav: Path,
+    lead_pad_ms: int = 45,
+    fade_in_ms: int = 12,
+) -> None:
+    """将任意通道生成的语音块统一为 44.1kHz stereo -16 LUFS 清透广播人声，并补前置静音与淡入防吞首音。"""
+    filters = ["highpass=f=80", "loudnorm=I=-16:TP=-1.5:LRA=9"]
+    if fade_in_ms > 0:
+        filters.append(f"afade=t=in:d={fade_in_ms / 1000.0:.3f}")
+    if lead_pad_ms > 0:
+        filters.append(f"adelay={int(lead_pad_ms)}:all=1")
     subprocess.run(
         [
             ffmpeg_bin, "-y", "-i", str(src_wav),
-            "-af", "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=9",
+            "-af", ",".join(filters),
             "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le",
             str(dst_wav),
         ],
@@ -1203,6 +1214,8 @@ def synthesize_episode(
                             voice_main=channel.tts.gemini_voice_main,
                             voice_cohost=channel.tts.gemini_voice_cohost,
                             out_wav=raw_wav,
+                            style_main=channel.tts.gemini_style,
+                            style_cohost=channel.tts.gemini_style_cohost,
                         )
                         if not ok:
                             log(f"  [{idx+1}/{len(flat_blocks)}] aistudio-web 合成失败，为保证整期声线一致，退出网页通道")

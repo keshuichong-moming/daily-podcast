@@ -41,6 +41,10 @@ class StorageConfig:
     public_base_url: str = ""
     bucket: str = ""
     key_prefix: str = "episodes"
+    github_repo: str = ""
+    release_tag: str = "episodes-audio"
+    zspace_profile: str = "default"
+    zspace_dir: str = ""
 
 
 @dataclass
@@ -210,6 +214,10 @@ def load_channel_config(repo_dir: Path, channel_path: str | None = None) -> Chan
         public_base_url=str(os.environ.get("R2_PUBLIC_BASE_URL") or storage_raw.get("public_base_url") or "").strip(),
         bucket=str(os.environ.get("R2_BUCKET") or storage_raw.get("bucket") or "").strip(),
         key_prefix=str(storage_raw.get("key_prefix") or "episodes").strip("/"),
+        github_repo=str(os.environ.get("PODCAST_GITHUB_REPO") or storage_raw.get("github_repo") or "").strip(),
+        release_tag=str(os.environ.get("PODCAST_RELEASE_TAG") or storage_raw.get("release_tag") or "episodes-audio").strip(),
+        zspace_profile=str(storage_raw.get("zspace_profile") or "default").strip(),
+        zspace_dir=str(storage_raw.get("zspace_dir") or "").strip(),
     )
 
     return ChannelConfig(
