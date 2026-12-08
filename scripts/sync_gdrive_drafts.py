@@ -115,30 +115,76 @@ def has_built_episode(channel, stem: str) -> bool:
     return False
 
 
+def _infer_slot_from_text(text: str) -> str:
+    """从文件名、标题或正文中识别双更栏目槽位：kuaibao（每日快报）或 haowu（好物专题）。"""
+    low = (text or "").lower()
+    if any(k in low for k in ("每日快报", "快报", "kuaibao", "briefing")):
+        return "kuaibao"
+    if any(k in low for k in ("好物专题", "好物推荐", "好物", "专题", "haowu", "topic")):
+        return "haowu"
+    return ""
+
+
+def _legacy_episode_slot(channel, date_str: str) -> str:
+    """兼容无后缀旧期（如 2026-12-08），判断该期实际属于快报还是好物专题，避免同日重复抓同一栏目。"""
+    if not (has_built_episode(channel, date_str) or (channel.episodes_path / f"{date_str}.ready").exists()):
+        return ""
+    notes_p = channel.episodes_path / f"{date_str}-notes.md"
+    if notes_p.exists():
+        try:
+            first = notes_p.read_text(encoding="utf-8").splitlines()[0]
+            slot = _infer_slot_from_text(first)
+            if slot:
+                return slot
+        except Exception:
+            pass
+    script_p = channel.episodes_path / f"{date_str}-script.txt"
+    if script_p.exists():
+        try:
+            raw = script_p.read_text(encoding="utf-8")
+            if "老周：" in raw and "小夏：" in raw:
+                return "haowu"
+            return "kuaibao"
+        except Exception:
+            pass
+    return ""
+
+
+def is_slot_covered(channel, date_str: str, slot: str) -> bool:
+    """判断指定日期的某个栏目槽位（kuaibao / haowu）是否已有成品或待配音 .ready。"""
+    stem = f"{date_str}-{slot}"
+    if has_built_episode(channel, stem) or (channel.episodes_path / f"{stem}.ready").exists():
+        return True
+    if _legacy_episode_slot(channel, date_str) == slot:
+        return True
+    return False
+
+
+def missing_slots_for_date(channel, date_str: str) -> list[str]:
+    return [slot for slot in ("kuaibao", "haowu") if not is_slot_covered(channel, date_str, slot)]
+
+
 def should_poll_now(channel, sync_state: dict[str, Any], force: bool) -> tuple[bool, str]:
     if force:
         return True, "强制立即检查"
     now_bj = datetime.datetime.now(TZ_BJ)
-    today_stem = now_bj.strftime("%Y-%m-%d")
+    today_date = now_bj.strftime("%Y-%m-%d")
     now_ts = time.time()
     last_ts = float(sync_state.get("last_check_ts") or 0.0)
     elapsed = now_ts - last_ts
 
-    # 今日正式音频已生成：不主动冷启动 Chrome 弹窗，仅当 Chrome 9333 正在运行且距上次满 60 分钟时顺带检查（捕捉加更/补稿）
-    if has_built_episode(channel, today_stem):
-        if _cdp_alive(DEFAULT_DEBUG_PORT) and _cdp_list_pages(DEFAULT_DEBUG_PORT) and elapsed >= 3600:
-            return True, f"今日({today_stem})已出片，复用运行中 Chrome 顺带巡检"
-        return False, f"今日({today_stem})已出片，跳过云盘轮询以节省资源"
+    missing = missing_slots_for_date(channel, today_date)
 
-    # 今日尚未出片，且本地尚未拿到今日 .ready：每 10 分钟检查一次 Google 云盘
-    today_ready = channel.episodes_path / f"{today_stem}.ready"
-    if today_ready.exists():
-        return False, f"今日({today_stem})本地已存在 .ready，交由配音环节处理"
+    # 今日双更（每日快报 + 好物专题）均已到位：不主动冷启动 Chrome 弹窗，仅在 Chrome 已开且满 60 分钟时顺带巡检
+    if not missing:
+        if _cdp_alive(DEFAULT_DEBUG_PORT) and _cdp_list_pages(DEFAULT_DEBUG_PORT) and elapsed >= 3600:
+            return True, f"今日({today_date})双更均已到位，复用运行中 Chrome 顺带巡检"
+        return False, f"今日({today_date})双更均已到位，跳过云盘轮询以节省资源"
 
     min_interval = int(os.environ.get("GDRIVE_POLL_INTERVAL_SEC", "600"))
     if elapsed < min_interval:
         return False, f"距上次云盘检查仅 {int(elapsed)}s (<{min_interval}s)，等待下次巡检"
-    return True, f"今日({today_stem})尚待出稿，开始检查 Google 云盘"
+    return True, f"今日({today_date})尚缺栏目 {missing}，开始检查 Google 云盘"
 
 
 def clean_exported_text(raw: str) -> str:
@@ -286,26 +332,29 @@ def parse_cloud_document(txt_body: str, md_body: str) -> tuple[str, str, str]:
 
 
 def ensure_history_updated(history_path: Path, stem: str, notes_md: str, hist_block: str) -> None:
-    """将当期记录写入根目录 history.md（已存在同日期区块时跳过，绝不破坏已有历史）。"""
+    """将当期记录写入根目录 history.md（按精确 stem 判重，支持同日双更独立记录）。"""
     existing = history_path.read_text(encoding="utf-8") if history_path.exists() else "# 已播项目与主题记录\n"
-    if re.search(rf"(?m)^##\s+{re.escape(stem)}\b", existing):
+    if re.search(rf"(?m)^##\s+{re.escape(stem)}(?:\s|$)", existing):
         return
 
+    title_line = ""
+    for ln in notes_md.splitlines():
+        if ln.strip().startswith("#"):
+            title_line = ln.strip().lstrip("#").strip()
+            break
+
     block = hist_block.strip()
-    if block and not re.search(rf"(?m)^##\s+{re.escape(stem)}\b", block):
-        # 补上日期前缀
-        title_line = ""
-        for ln in notes_md.splitlines():
-            if ln.strip().startswith("#"):
-                title_line = ln.strip().lstrip("#").strip()
-                break
-        block = f"## {stem} {title_line or '打瞌睡早报'}\n{block}"
-    elif not block:
-        title_line = ""
-        for ln in notes_md.splitlines():
-            if ln.strip().startswith("#"):
-                title_line = ln.strip().lstrip("#").strip()
-                break
+    if block:
+        # 若云端写成了 `## YYYY-MM-DD 【栏目】...` 未带 `-kuaibao`/`-haowu` 后缀，自动规范化为精确 stem 便于核对与去重
+        lines = block.splitlines()
+        if lines and lines[0].lstrip().startswith("## "):
+            m_hdr = re.match(r"^##\s+(\S+)(.*)$", lines[0].strip())
+            if m_hdr and m_hdr.group(1) != stem:
+                lines[0] = f"## {stem}{m_hdr.group(2)}"
+                block = "\n".join(lines)
+        else:
+            block = f"## {stem} {title_line or '打瞌睡早报'}\n{block}"
+    else:
         block = f"## {stem} {title_line or '打瞌睡早报'}\n- 主题：{title_line or stem}"
 
     new_content = existing.rstrip() + "\n\n" + block.strip() + "\n"
@@ -533,16 +582,31 @@ def sync_via_chrome(
             for item in drive.list_url_items(u):
                 candidates[item["id"]] = item
 
-        # 若目标日期（或今日）在专属文件夹中尚未出现，再全盘搜索一次今日日期兜底（防云端 Gemini 丢到云盘根目录）
+        # 若今日尚缺任一栏目在专属文件夹中未发现，全盘搜索一次今日日期兜底（防云端 Gemini 丢到云盘根目录）
         search_date = target_date or now_bj.strftime("%Y-%m-%d")
-        found_search_date = any(search_date in (it.get("title", "") + " " + it.get("raw", "")) for it in candidates.values())
-        if not found_search_date:
+        need_search = False
+        if missing_slots_for_date(channel, search_date):
+            matched_for_search = [
+                it for it in candidates.values()
+                if search_date in (it.get("title", "") + " " + it.get("raw", ""))
+                and not re.search(r"\.(mp3|wav|m4a|zip)\b", it.get("title", "") + " " + it.get("raw", ""), re.I)
+            ]
+            # 若待补槽位比专属目录已见到的当日文档数还多，全盘搜一次兜底
+            if len(matched_for_search) < 2:
+                need_search = True
+        if need_search:
             search_url = f"https://drive.google.com/drive/search?q={search_date}"
             for item in drive.list_url_items(search_url, wait_ms=4500):
                 candidates.setdefault(item["id"], item)
 
-        # 按日期分组匹配到的文档
-        by_date: dict[str, list[dict[str, str]]] = {}
+        already_imported_ids: set[str] = set()
+        if not force:
+            for rec in imported_docs.values():
+                if isinstance(rec, dict):
+                    for did in rec.get("doc_ids") or []:
+                        already_imported_ids.add(str(did))
+
+        # 收集近 N 天所有候选文档，按 (日期, 栏目槽位) 独立处理（支持每日双更：kuaibao + haowu）
         skip_ids = {
             gd_cfg.get("root_folder_id", ""),
             gd_cfg.get("drafts_folder_id", ""),
@@ -551,14 +615,14 @@ def sync_via_chrome(
             gd_cfg.get("preferences_doc_id", ""),
             gd_cfg.get("history_doc_id", ""),
         }
+        eligible_docs: list[tuple[str, str, dict[str, str]]] = []
         for fid, it in candidates.items():
-            if fid in skip_ids:
+            if fid in skip_ids or fid in already_imported_ids:
                 continue
             title = it.get("title", "")
             raw = it.get("raw", "")
             if any(ig in title for ig in _IGNORE_TITLES):
                 continue
-            # 跳过音频文件
             if re.search(r"\.(mp3|wav|m4a|zip)\b", title + " " + raw, re.I):
                 continue
             m = _DATE_RE.search(title) or _DATE_RE.search(raw)
@@ -567,56 +631,48 @@ def sync_via_chrome(
             dt_str = m.group(1)
             if dt_str not in allowed_dates:
                 continue
-            by_date.setdefault(dt_str, []).append(it)
+            hint_slot = _infer_slot_from_text(title) or _infer_slot_from_text(raw)
+            eligible_docs.append((dt_str, hint_slot, it))
 
-        for stem in sorted(by_date.keys()):
-            if not force and has_built_episode(channel, stem):
+        # 按日期与标题稳定排序，逐篇导出并落盘
+        eligible_docs.sort(key=lambda x: (x[0], x[1], x[2].get("title", "")))
+        for dt_str, hint_slot, doc_item in eligible_docs:
+            # 已知槽位且该槽位已覆盖，直接跳过，免多余网络导出
+            if not force and hint_slot and is_slot_covered(channel, dt_str, hint_slot):
                 continue
-            ready_file = channel.episodes_path / f"{stem}.ready"
-            if not force and ready_file.exists():
+
+            raw_txt, raw_md = drive.export_doc(doc_item["id"])
+            if not (raw_txt or raw_md):
                 continue
-
-            docs = by_date[stem]
-            script_txt = ""
-            notes_md = ""
-            hist_block = ""
-            used_doc_ids: list[str] = []
-
-            # 优先识别双文档配对（YYYY-MM-DD-script + YYYY-MM-DD-notes）
-            script_doc = next((d for d in docs if "script" in (d["title"] + d["raw"]).lower()), None)
-            notes_doc = next((d for d in docs if "notes" in (d["title"] + d["raw"]).lower()), None)
-            if script_doc is not None:
-                s_txt, _ = drive.export_doc(script_doc["id"])
-                script_txt = _strip_md_for_speech(clean_exported_text(s_txt))
-                used_doc_ids.append(script_doc["id"])
-                if notes_doc is not None:
-                    n_txt, n_md = drive.export_doc(notes_doc["id"])
-                    notes_md = clean_exported_text(n_md or n_txt)
-                    used_doc_ids.append(notes_doc["id"])
-            else:
-                # 推荐单文档模式（含 ===SCRIPT=== 与 ===NOTES===）
-                for d in docs:
-                    raw_txt, raw_md = drive.export_doc(d["id"])
-                    if not (raw_txt or raw_md):
-                        continue
-                    s_part, n_part, h_part = parse_cloud_document(raw_txt, raw_md)
-                    if _count_pure_speech_chars(s_part) >= 800:
-                        script_txt, notes_md, hist_block = s_part, n_part, h_part
-                        used_doc_ids = [d["id"]]
-                        break
-
+            script_txt, notes_md, hist_block = parse_cloud_document(raw_txt, raw_md)
             pure_chars = _count_pure_speech_chars(script_txt)
             if pure_chars < 800:
-                log(f"跳过 {stem}：云端文档尚未满足完整口播稿门槛（有效字数={pure_chars} < 800，可能仍在生成中）")
+                log(
+                    f"跳过 {doc_item.get('title', dt_str)}：云端文档尚未满足完整口播稿门槛"
+                    f"（有效字数={pure_chars} < 800，可能仍在生成中）"
+                )
                 continue
 
+            # 结合文件名与正文内容精确判定栏目槽位（kuaibao / haowu）
+            is_dialog = "老周：" in script_txt and "小夏：" in script_txt
+            slot = (
+                hint_slot
+                or _infer_slot_from_text(notes_md.splitlines()[0] if notes_md else "")
+                or ("haowu" if is_dialog else "kuaibao")
+            )
+            if not force and is_slot_covered(channel, dt_str, slot):
+                continue
+
+            stem = f"{dt_str}-{slot}"
             if not notes_md:
-                mode_tag = "【好物专题】" if ("老周：" in script_txt and "小夏：" in script_txt) else "【每日快报】"
-                notes_md = f"# {mode_tag}打瞌睡早报 {stem}\n\n本期稿件由云端自动同步生成。\n"
+                mode_tag = "【好物专题】" if slot == "haowu" else "【每日快报】"
+                notes_md = f"# {mode_tag}打瞌睡早报 {dt_str}\n\n本期稿件由云端自动同步生成。\n"
 
             channel.episodes_path.mkdir(parents=True, exist_ok=True)
             script_path = channel.episodes_path / f"{stem}-script.txt"
             notes_path = channel.episodes_path / f"{stem}-notes.md"
+            ready_file = channel.episodes_path / f"{stem}.ready"
+
             script_path.write_text(script_txt.rstrip() + "\n", encoding="utf-8")
             notes_path.write_text(notes_md.rstrip() + "\n", encoding="utf-8")
             ensure_history_updated(channel.history_path, stem, notes_md, hist_block)
@@ -626,13 +682,13 @@ def sync_via_chrome(
             ready_file.write_text(f"{now_str} | gdrive | {title_first}\n", encoding="utf-8")
 
             imported_docs[stem] = {
-                "doc_ids": used_doc_ids,
+                "doc_ids": [doc_item["id"]],
                 "imported_at": now_str,
                 "chars": pure_chars,
                 "title": title_first,
             }
             imported_stems.append(stem)
-            log(f"成功从 Google 云盘抓取 {stem}（{pure_chars} 字，标题：{title_first[:40]}），已生成 .ready")
+            log(f"成功从 Google 云盘抓取 {stem}（{pure_chars} 字，标题：{title_first[:42]}），已生成 .ready")
 
     return imported_stems
 

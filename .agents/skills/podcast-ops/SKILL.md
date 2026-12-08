@@ -7,8 +7,8 @@ description: 管理《每日开源播客》（本目录）：用户说"我想听
 
 ## 一、整条流水线怎么跑（先理解再动手）
 
-1. **云端写稿（彻底脱离本机桌面 App 卡死风险）**：每天由**云端 Gemini 定时任务**在云端运行，直接读取 Google 云盘 `打瞌睡早报` 文件夹（ID: `1GkYziSadnPdj_5b5Xf8pwBvylKvYQVZR`）里的《写稿规则》《口味档案》《已播历史》，写好后在 `打瞌睡早报/每日成稿` 文件夹中保存 1 篇名为 `YYYY-MM-DD 打瞌睡早报` 的 Google 文档（正文含 `===SCRIPT===`、`===NOTES===`、`===HISTORY===`）。日期一律用北京时间。
-2. **本机自动抓取云盘稿件**：本机守护脚本 `scripts/local_autopublish.sh` 每 5 分钟巡检时，先调用 `scripts/sync_gdrive_drafts.py`（复用独立 Chrome 登录态、新开专属标签页并在拉完后立刻关闭该页，已出片当天自动休眠不弹窗），自动从 Google 云盘抓取新稿并拆分落盘为 `episodes/YYYY-MM-DD-script.txt`、`episodes/YYYY-MM-DD-notes.md`、更新 `history.md`，最后写 `episodes/YYYY-MM-DD.ready`。（同时向下兼容本地直接放 `.ready`。）
+1. **云端双更写稿（彻底脱离本机桌面 App 卡死风险）**：每天由**两个独立的云端 Gemini 定时任务**在云端运行（`打瞌睡早报·每日快报（云端）` 和 `打瞌睡早报·好物专题（云端）`），直接读取 Google 云盘 `打瞌睡早报` 文件夹（ID: `1GkYziSadnPdj_5b5Xf8pwBvylKvYQVZR`）里的《写稿规则》《口味档案》《已播历史》，分别在 `打瞌睡早报/每日成稿` 中保存 `YYYY-MM-DD 每日快报` 与 `YYYY-MM-DD 好物专题` 两篇 Google 文档（正文含 `===SCRIPT===`、`===NOTES===`、`===HISTORY===`）。日期一律用北京时间。
+2. **本机自动抓取云盘双更稿件**：本机守护脚本 `scripts/local_autopublish.sh` 每 5 分钟巡检时，先调用 `scripts/sync_gdrive_drafts.py`（复用独立 Chrome 登录态、新开专属标签页并在拉完后立刻关闭该页；当日两期都出齐后自动休眠不弹窗），自动从 Google 云盘抓取新稿并分别落盘为 `episodes/YYYY-MM-DD-kuaibao-*` 与 `episodes/YYYY-MM-DD-haowu-*`、更新 `history.md` 并写入 `.ready`。（向下兼容本地直接放 `.ready` 与单日无后缀旧期。）
 3. **本机 AI Studio 网页端纯免费配音（不走免费 API）**：守护脚本检测到顶层 `episodes/*.ready` 后，默认锁定 `TTS_SOURCE=web`（且强制 `ALLOW_WTL_FALLBACK=false`），使用本机独立 Chrome（`~/.config/daily-podcast/chrome-profile`，端口 `9333`）走 AI Studio 网页端 `Gemini 3.8 Flash TTS` 合成原声音频。
    - **多标签隔离**：若端口 `9333` 已有 Chrome 运行（含用户其他任务），只新开一个专属标签页执行合成，跑完仅关闭该标签页，绝不触碰用户原有标签页或整个窗口；若端口被无关进程占用则自动顺延空闲端口冷启动。
 4. **防仓库膨胀的音频分发 + Google 云盘永久归档**：
