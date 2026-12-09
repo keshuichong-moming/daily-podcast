@@ -102,3 +102,10 @@
 ## 2026-12-10-haowu 【好物专题】把马赛克小图本地变高清：免费开源的 AI 图像放大神器 Upscayl
 2026-12-10-haowu 【好物专题】把马赛克小图本地变高清：免费开源的 AI 图像放大神器 Upscayl
 * 项目：upscayl/upscayl（https://github.com/upscayl/upscayl）— 免费开源的跨平台桌面端 AI 图片无损放大工具，支持断网纯本地批量放大 4 至 16 倍，无水印不限次数。
+
+## 2026-12-10-kuaibao 【每日快报】美联储顶压加息引美股过山车、伊朗停工省气与无印良品取消连环欢迎光临
+2026-12-10-kuaibao 【每日快报】美联储顶压加息引美股过山车、伊朗停工省气与无印良品取消连环欢迎光临
+* 热点：美联储一致投票加息25个基点至4.00%–4.25%并暗示2027年再加两次，标普500盘中急跌1.4%后拉平，金价站上3811美元附近（https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/）
+* 热点：伊朗宣布全国停工放假一天节约冬季天然气并防流感；朝鲜向东部海域试射多枚短程弹道导弹（https://www.washingtonpost.com/world/2026/12/09/iran-declares-public-holiday-save-gas-thwart-flu-outbreak/）
+* 热点：Archer Aviation 电动空中出租车 Midnight 在洛杉矶完成首次载人试飞（https://www.latimes.com/business/story/2026-12-08/air-taxi-maker-archer-completes-first-flight-in-los-angeles）
+* 热点：无印良品回应门店过度服务吐槽宣布取消连环喊欢迎光临考核；Lululemon 新帅拍板砍掉鞋类业务回归主业（https://m.21jingji.com/article/20261209/herald/e46571ee4182b0b1737fcef1d2cbbfb1.html）
