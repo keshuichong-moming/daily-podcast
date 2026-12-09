@@ -9,13 +9,70 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Wed, 09 Dec 2026 07:09:36 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 05:16:59 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】把马赛克小图本地变高清：免费开源的 AI 图像放大神器 Upscayl</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:23 把糊图救回来的免费好物
+01:52 实测表情包跟老照片翻新
+04:40 谁值得装谁直接绕道
+
+# 【好物专题】把马赛克小图本地变高清：免费开源的 AI 图像放大神器 Upscayl
+
+本期介绍的实用工具是 Upscayl（GitHub 开源项目，提供 Windows、macOS 与 Linux 免费桌面客户端，纯本地离线运行，无次数限制与水印）。
+
+* **官方网站（免费桌面版下载）**：[Upscayl Download](https://upscayl.org/download)
+* **GitHub 开源仓库**：[upscayl/upscayl](https://github.com/upscayl/upscayl)
+
+**适用场景**：
+
+* 幻灯片配图、网图或老旧数码照片分辨率不足，需要无损放大 4 倍（最高支持二次叠加 16 倍）
+* 插画、动漫图、白底产品图及截图去锯齿、锐化边缘
+* 需要将整个文件夹里的多张图片一次性批量高清放大，且不希望把私人照片上传到第三方网站
+
+**注意事项**：
+
+* **认准免费桌面版**：请从官网下载页或 GitHub Releases 下载桌面安装包（完全免费、无需登录）；官网同时提供按点数收费的 Upscayl Cloud 云端网页版，注意区分，也不要轻信第三方同名收费网站。
+* **硬件要求**：本地运算需要支持 Vulkan 的显卡（近年的独立显卡或 Apple Silicon 芯片 Mac 均可流畅运行，部分老旧集成显卡可能无法启动）。
+* **效果边界**：最擅长将低分辨率小图变大变锐利；无法修复严重失焦、手抖拍虚的照片，人像噪点较多时建议切换不同内置模型对比效果。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:23 把糊图救回来的免费好物
+01:52 实测表情包跟老照片翻新
+04:40 谁值得装谁直接绕道
+
+# 【好物专题】把马赛克小图本地变高清：免费开源的 AI 图像放大神器 Upscayl
+
+本期介绍的实用工具是 Upscayl（GitHub 开源项目，提供 Windows、macOS 与 Linux 免费桌面客户端，纯本地离线运行，无次数限制与水印）。
+
+* **官方网站（免费桌面版下载）**：[Upscayl Download](https://upscayl.org/download)
+* **GitHub 开源仓库**：[upscayl/upscayl](https://github.com/upscayl/upscayl)
+
+**适用场景**：
+
+* 幻灯片配图、网图或老旧数码照片分辨率不足，需要无损放大 4 倍（最高支持二次叠加 16 倍）
+* 插画、动漫图、白底产品图及截图去锯齿、锐化边缘
+* 需要将整个文件夹里的多张图片一次性批量高清放大，且不希望把私人照片上传到第三方网站
+
+**注意事项**：
+
+* **认准免费桌面版**：请从官网下载页或 GitHub Releases 下载桌面安装包（完全免费、无需登录）；官网同时提供按点数收费的 Upscayl Cloud 云端网页版，注意区分，也不要轻信第三方同名收费网站。
+* **硬件要求**：本地运算需要支持 Vulkan 的显卡（近年的独立显卡或 Apple Silicon 芯片 Mac 均可流畅运行，部分老旧集成显卡可能无法启动）。
+* **效果边界**：最擅长将低分辨率小图变大变锐利；无法修复严重失焦、手抖拍虚的照片，人像噪点较多时建议切换不同内置模型对比效果。</itunes:summary>
+      <pubDate>Thu, 10 Dec 2026 05:16:59 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-10-haowu</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-10-haowu.mp3" length="5862429" type="audio/mpeg" />
+      <itunes:duration>00:05:46</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】美政府停摆危机波及欧洲、中美股市同步反弹与微软呼吁大模型实名制</title>
       <description>【本期章节】

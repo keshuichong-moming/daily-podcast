@@ -98,3 +98,7 @@
 * 热点：12月8日A股沪指涨1.08%、港股恒指涨0.9%，香港证监会停牌年内第四家涉IPO操纵公司上海汇舸；隔夜美股三大指数反弹静待美联储议息（https://thebusinessjournal.com/wall-street-rebounds-technology-stocks-selloff/）
 * 热点：微软总裁 Brad Smith 发文呼吁为前沿 AI 立法设限，并要求云服务商核查调用大模型客户身份（https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/）
 * 热点：NASA 罗曼空间望远镜发布首批十亿像素"宇宙泡泡糖"星云深空照；第84届金球奖提名揭晓，诺兰《奥德赛》9项领跑（https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/）
+
+## 2026-12-10-haowu 【好物专题】把马赛克小图本地变高清：免费开源的 AI 图像放大神器 Upscayl
+2026-12-10-haowu 【好物专题】把马赛克小图本地变高清：免费开源的 AI 图像放大神器 Upscayl
+* 项目：upscayl/upscayl（https://github.com/upscayl/upscayl）— 免费开源的跨平台桌面端 AI 图片无损放大工具，支持断网纯本地批量放大 4 至 16 倍，无水印不限次数。
