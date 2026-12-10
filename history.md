@@ -109,3 +109,7 @@
 * 热点：伊朗宣布全国停工放假一天节约冬季天然气并防流感；朝鲜向东部海域试射多枚短程弹道导弹（https://www.washingtonpost.com/world/2026/12/09/iran-declares-public-holiday-save-gas-thwart-flu-outbreak/）
 * 热点：Archer Aviation 电动空中出租车 Midnight 在洛杉矶完成首次载人试飞（https://www.latimes.com/business/story/2026-12-08/air-taxi-maker-archer-completes-first-flight-in-los-angeles）
 * 热点：无印良品回应门店过度服务吐槽宣布取消连环喊欢迎光临考核；Lululemon 新帅拍板砍掉鞋类业务回归主业（https://m.21jingji.com/article/20261209/herald/e46571ee4182b0b1737fcef1d2cbbfb1.html）
+
+## 2026-12-11-haowu 【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk
+2026-12-11-haowu 【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk
+* 项目：rustdesk/rustdesk（https://github.com/rustdesk/rustdesk）— 开源免费的跨平台远程桌面工具，无需注册即可通过设备号与一次性密码远控协助与传文件，支持全程加密与自建中继服务。

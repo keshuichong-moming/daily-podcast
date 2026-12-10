@@ -9,13 +9,70 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Thu, 10 Dec 2026 06:32:08 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 05:24:51 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:26 帮爸妈修电脑不再被掐线
+02:25 周末救急跟公共线路的真坑
+05:17 谁值得装谁直接绕道
+
+# 【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk
+
+本期介绍的实用工具是 RustDesk（GitHub 开源远程桌面软件，支持 Windows、macOS、Linux、Android、iOS 及网页端，无广告、无需强制注册账号）。
+
+* **官方网站（全平台客户端下载）**：[RustDesk 官网](https://rustdesk.com/zh-cn/)
+* **GitHub 开源仓库**：[rustdesk/rustdesk](https://github.com/rustdesk/rustdesk)
+
+**适用场景**：
+
+* 周末或异地帮家里长辈排查电脑弹窗、设置打印机或整理文件
+* 临时出门在外忘记拷贝文件，通过手机或另一台电脑远程连回家里/办公室桌面救急
+* 同一局域网内多台电脑快速直连操作与文件互传，或自行搭建私有中继服务器保证数据完全自主
+
+**注意事项**：
+
+* **公共线路速度**：不自建服务器时默认走官方公共中继线路，国内晚高峰跨网连接偶尔可能出现延迟或掉帧；同一局域网内会自动直连，速度流畅。
+* **平台权限限制**：macOS 首次被控需在&quot;系统设置 → 隐私与安全性&quot;中手动开启&quot;屏幕录制&quot;与&quot;辅助功能&quot;权限；iOS 设备仅支持作为控制端操作电脑，不支持被远程操控。
+* **安全习惯**：远程协助完成后建议及时退出客户端或刷新随机密码，非必要不长期开启固定密码与无人值守权限，切勿将设备号与密码提供给陌生人。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:26 帮爸妈修电脑不再被掐线
+02:25 周末救急跟公共线路的真坑
+05:17 谁值得装谁直接绕道
+
+# 【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk
+
+本期介绍的实用工具是 RustDesk（GitHub 开源远程桌面软件，支持 Windows、macOS、Linux、Android、iOS 及网页端，无广告、无需强制注册账号）。
+
+* **官方网站（全平台客户端下载）**：[RustDesk 官网](https://rustdesk.com/zh-cn/)
+* **GitHub 开源仓库**：[rustdesk/rustdesk](https://github.com/rustdesk/rustdesk)
+
+**适用场景**：
+
+* 周末或异地帮家里长辈排查电脑弹窗、设置打印机或整理文件
+* 临时出门在外忘记拷贝文件，通过手机或另一台电脑远程连回家里/办公室桌面救急
+* 同一局域网内多台电脑快速直连操作与文件互传，或自行搭建私有中继服务器保证数据完全自主
+
+**注意事项**：
+
+* **公共线路速度**：不自建服务器时默认走官方公共中继线路，国内晚高峰跨网连接偶尔可能出现延迟或掉帧；同一局域网内会自动直连，速度流畅。
+* **平台权限限制**：macOS 首次被控需在&quot;系统设置 → 隐私与安全性&quot;中手动开启&quot;屏幕录制&quot;与&quot;辅助功能&quot;权限；iOS 设备仅支持作为控制端操作电脑，不支持被远程操控。
+* **安全习惯**：远程协助完成后建议及时退出客户端或刷新随机密码，非必要不长期开启固定密码与无人值守权限，切勿将设备号与密码提供给陌生人。</itunes:summary>
+      <pubDate>Fri, 11 Dec 2026 05:24:51 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-11-haowu</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-11-haowu.mp3" length="6584123" type="audio/mpeg" />
+      <itunes:duration>00:06:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】美联储顶压加息引美股过山车、伊朗停工省气与无印良品取消连环欢迎光临</title>
       <description>【本期章节】
