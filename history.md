@@ -113,3 +113,10 @@
 ## 2026-12-11-haowu 【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk
 2026-12-11-haowu 【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk
 * 项目：rustdesk/rustdesk（https://github.com/rustdesk/rustdesk）— 开源免费的跨平台远程桌面工具，无需注册即可通过设备号与一次性密码远控协助与传文件，支持全程加密与自建中继服务。
+
+## 2026-12-11-kuaibao 【每日快报】以色列变天内塔尼亚胡下台、道指暴跌近1600点与黄仁勋年薪砍至1美元
+2026-12-11-kuaibao 【每日快报】以色列变天内塔尼亚胡下台、道指暴跌近1600点与黄仁勋年薪砍至1美元
+* 热点：以色列议会58比50通过信任投票，前总参谋长埃森科特宣誓就任新总理，内塔尼亚胡正式下台（https://edition.cnn.com/2026/12/10/world/live-news/israel-knesset-parliament-vote-netanyahu-eisenkot-live）
+* 热点：美国11月CPI同比3.7%叠加AI数据中心商Nscale暂停施工，隔夜道指暴跌1587点、纳指跌3.03%，现货黄金跌至3716美元附近（https://www.cnn.com/2026/12/10/investing/wall-street-faces-rate-hike-reality）
+* 热点：Anthropic CEO 达里奥·阿莫迪当选《时代》2026年度人物；英伟达将黄仁勋年薪削减至1美元并作废约1.89亿美元未归属股权奖励（https://www.straitstimes.com/world/anthropic-ceo-dario-amodei-named-times-person-of-the-year）
+* 热点：初创公司 Tacit"无声读唇"AI耳机演示视频播放破1100万；Spotify裁员5%，勃肯鞋因指引疲软单日大跌23%（https://www.cnn.com/business/tech/tacit-silent-speech-headphones-ai-intl-spc）

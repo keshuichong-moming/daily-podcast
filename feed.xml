@@ -9,13 +9,56 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Fri, 11 Dec 2026 05:24:51 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 06:40:03 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【每日快报】以色列变天内塔尼亚胡下台、道指暴跌近1600点与黄仁勋年薪砍至1美元</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:16 今日速览
+00:45 以色列变天内塔尼亚胡下台
+01:44 道指狂跌近千六黄金跳水
+03:07 年度人物出炉与一美元年薪
+04:17 动嘴不出声的耳机火了
+05:47 三十秒带走三句话
+
+# 【每日快报】以色列变天内塔尼亚胡下台、道指暴跌近1600点与黄仁勋年薪砍至1美元
+
+* 以色列议会以 58 比 50 通过信任投票，前总参谋长加迪·埃森科特（Gadi Eisenkot）宣誓就任以色列第 15 任总理，内塔尼亚胡正式下台：[CNN](https://edition.cnn.com/2026/12/10/world/live-news/israel-knesset-parliament-vote-netanyahu-eisenkot-live) / [AP News](https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026) / [CBS News](https://www.cbsnews.com/news/gazans-faint-hope-future-eisenkot-netanyahu-israel-leader/)
+* 美国 11 月 CPI 同比仍达 3.7% 叠加英伟达参投的数据中心商 Nscale 暂停项目施工，12 月 10 日道指暴跌 1587 点（-3.13%）、标普 500 跌 2.91%、纳指跌 3.03%，现货黄金跌 2.25% 至 3716 美元附近：[CNN Business](https://www.cnn.com/2026/12/10/investing/wall-street-faces-rate-hike-reality) / [The Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/)
+* 《时代》周刊（TIME）宣布 Anthropic CEO 达里奥·阿莫迪（Dario Amodei）当选 2026 年度人物：[The Straits Times / Reuters](https://www.straitstimes.com/world/anthropic-ceo-dario-amodei-named-times-person-of-the-year)
+* 英伟达监管文件披露：回归后的 CEO 黄仁勋年薪被削减至 1 美元，2028 财年前禁领现金奖金，且此前未归属的约 1.89 亿美元股票奖励作废：[Morningstar / MarketWatch](https://www.morningstar.com/news/marketwatch/20261209417/jensen-huangs-nvidia-pay-is-now-just-1-while-his-fellow-executives-get-big-bonuses-if-they-stay-on) / [Los Angeles Times](https://www.latimes.com/business/story/2026-12-10/nvidia-docks-jensen-huangs-pay-to-1-year)
+* 旧金山初创公司 Tacit 研发&quot;无声读唇&quot;AI 耳机（售价 499 美元），演示视频在 X 获超 1100 万播放：[CNN](https://www.cnn.com/business/tech/tacit-silent-speech-headphones-ai-intl-spc)
+* Spotify 宣布裁员 5%，勃肯鞋（Birkenstock）因财年业绩指引不及预期股价单日暴跌超 23%：[Los Angeles Times](https://www.latimes.com/business/story/2026-12-10/nvidia-docks-jensen-huangs-pay-to-1-year) / [The Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/)</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:16 今日速览
+00:45 以色列变天内塔尼亚胡下台
+01:44 道指狂跌近千六黄金跳水
+03:07 年度人物出炉与一美元年薪
+04:17 动嘴不出声的耳机火了
+05:47 三十秒带走三句话
+
+# 【每日快报】以色列变天内塔尼亚胡下台、道指暴跌近1600点与黄仁勋年薪砍至1美元
+
+* 以色列议会以 58 比 50 通过信任投票，前总参谋长加迪·埃森科特（Gadi Eisenkot）宣誓就任以色列第 15 任总理，内塔尼亚胡正式下台：[CNN](https://edition.cnn.com/2026/12/10/world/live-news/israel-knesset-parliament-vote-netanyahu-eisenkot-live) / [AP News](https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026) / [CBS News](https://www.cbsnews.com/news/gazans-faint-hope-future-eisenkot-netanyahu-israel-leader/)
+* 美国 11 月 CPI 同比仍达 3.7% 叠加英伟达参投的数据中心商 Nscale 暂停项目施工，12 月 10 日道指暴跌 1587 点（-3.13%）、标普 500 跌 2.91%、纳指跌 3.03%，现货黄金跌 2.25% 至 3716 美元附近：[CNN Business](https://www.cnn.com/2026/12/10/investing/wall-street-faces-rate-hike-reality) / [The Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/)
+* 《时代》周刊（TIME）宣布 Anthropic CEO 达里奥·阿莫迪（Dario Amodei）当选 2026 年度人物：[The Straits Times / Reuters](https://www.straitstimes.com/world/anthropic-ceo-dario-amodei-named-times-person-of-the-year)
+* 英伟达监管文件披露：回归后的 CEO 黄仁勋年薪被削减至 1 美元，2028 财年前禁领现金奖金，且此前未归属的约 1.89 亿美元股票奖励作废：[Morningstar / MarketWatch](https://www.morningstar.com/news/marketwatch/20261209417/jensen-huangs-nvidia-pay-is-now-just-1-while-his-fellow-executives-get-big-bonuses-if-they-stay-on) / [Los Angeles Times](https://www.latimes.com/business/story/2026-12-10/nvidia-docks-jensen-huangs-pay-to-1-year)
+* 旧金山初创公司 Tacit 研发&quot;无声读唇&quot;AI 耳机（售价 499 美元），演示视频在 X 获超 1100 万播放：[CNN](https://www.cnn.com/business/tech/tacit-silent-speech-headphones-ai-intl-spc)
+* Spotify 宣布裁员 5%，勃肯鞋（Birkenstock）因财年业绩指引不及预期股价单日暴跌超 23%：[Los Angeles Times](https://www.latimes.com/business/story/2026-12-10/nvidia-docks-jensen-huangs-pay-to-1-year) / [The Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/)</itunes:summary>
+      <pubDate>Fri, 11 Dec 2026 06:40:03 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-11-kuaibao</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-11-kuaibao.mp3" length="6543749" type="audio/mpeg" />
+      <itunes:duration>00:06:29</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk</title>
       <description>【本期章节】
