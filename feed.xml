@@ -9,13 +9,72 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Fri, 11 Dec 2026 06:40:03 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 05:08:46 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】换手机不怕丢、电脑端也能直接看：开源全平台两步验证码管家 Ente Auth</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:26 换手机再也不怕丢动态码
+02:27 提前偷看下一组跟离线踩坑
+05:24 谁值得装谁直接绕道
+
+# 【好物专题】换手机不怕丢、电脑端也能直接看：开源全平台两步验证码管家 Ente Auth
+
+本期介绍的实用工具是 Ente Auth（GitHub 开源两步验证器，支持 iOS、Android、macOS、Windows、Linux 及网页端，免费无广告、无账号数量限制）。
+
+* **官方网站（全平台下载）**：[Ente Auth 官网](https://ente.io/auth/)
+* **GitHub 开源仓库**：[ente-io/ente](https://github.com/ente-io/ente)
+* **离线模式与备份官方说明**：[Offline Mode - Ente Auth Docs](https://github.com/ente-io/ente/blob/main/docs/docs/auth/features/offline-mode.md)
+
+**适用场景**：
+
+* 日常在电脑前频繁登录各类账号，希望直接在桌面端复制 6 位动态验证码，不必反复掏手机
+* 担心更换手机或设备损坏导致动态验证码丢失，需要经过外部安全审计的端到端加密跨端同步
+* 账号数量较多，需要标签分类、置顶常用条目、备注说明、预览下一组即将刷新的验证码，或安全分享给家人/同事
+
+**注意事项**：
+
+* **切勿丢失主密码与恢复密钥**：开启端到端加密云同步后，官方无法替你找回密码，注册时务必妥善保存恢复密钥。
+* **离线模式换机须知**：选择&quot;不备份直接用（离线模式）&quot;时，本地保险箱密钥绑定当前设备安全存储；重装系统或换新手机前，务必在设置中手动导出带密码的加密备份文件（系统整机备份无法直接恢复离线密钥）。
+* **功能边界**：仅负责动态验证码管理，不替代常规密码管理器，也不支持作为硬件安全密钥使用。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:26 换手机再也不怕丢动态码
+02:27 提前偷看下一组跟离线踩坑
+05:24 谁值得装谁直接绕道
+
+# 【好物专题】换手机不怕丢、电脑端也能直接看：开源全平台两步验证码管家 Ente Auth
+
+本期介绍的实用工具是 Ente Auth（GitHub 开源两步验证器，支持 iOS、Android、macOS、Windows、Linux 及网页端，免费无广告、无账号数量限制）。
+
+* **官方网站（全平台下载）**：[Ente Auth 官网](https://ente.io/auth/)
+* **GitHub 开源仓库**：[ente-io/ente](https://github.com/ente-io/ente)
+* **离线模式与备份官方说明**：[Offline Mode - Ente Auth Docs](https://github.com/ente-io/ente/blob/main/docs/docs/auth/features/offline-mode.md)
+
+**适用场景**：
+
+* 日常在电脑前频繁登录各类账号，希望直接在桌面端复制 6 位动态验证码，不必反复掏手机
+* 担心更换手机或设备损坏导致动态验证码丢失，需要经过外部安全审计的端到端加密跨端同步
+* 账号数量较多，需要标签分类、置顶常用条目、备注说明、预览下一组即将刷新的验证码，或安全分享给家人/同事
+
+**注意事项**：
+
+* **切勿丢失主密码与恢复密钥**：开启端到端加密云同步后，官方无法替你找回密码，注册时务必妥善保存恢复密钥。
+* **离线模式换机须知**：选择&quot;不备份直接用（离线模式）&quot;时，本地保险箱密钥绑定当前设备安全存储；重装系统或换新手机前，务必在设置中手动导出带密码的加密备份文件（系统整机备份无法直接恢复离线密钥）。
+* **功能边界**：仅负责动态验证码管理，不替代常规密码管理器，也不支持作为硬件安全密钥使用。</itunes:summary>
+      <pubDate>Sat, 12 Dec 2026 05:08:46 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-12-haowu</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-12-haowu.mp3" length="6701701" type="audio/mpeg" />
+      <itunes:duration>00:06:39</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】以色列变天内塔尼亚胡下台、道指暴跌近1600点与黄仁勋年薪砍至1美元</title>
       <description>【本期章节】

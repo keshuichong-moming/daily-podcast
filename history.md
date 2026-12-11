@@ -112,3 +112,6 @@
 * 热点：美国11月CPI同比3.7%叠加AI数据中心商Nscale暂停施工，隔夜道指暴跌1587点、纳指跌3.03%，现货黄金跌至3716美元附近（https://www.cnn.com/2026/12/10/investing/wall-street-faces-rate-hike-reality）
 * 热点：Anthropic CEO 达里奥·阿莫迪当选《时代》2026年度人物；英伟达将黄仁勋年薪削减至1美元并作废约1.89亿美元未归属股权奖励（https://www.straitstimes.com/world/anthropic-ceo-dario-amodei-named-times-person-of-the-year）
 * 热点：初创公司 Tacit"无声读唇"AI耳机演示视频播放破1100万；Spotify裁员5%，勃肯鞋因指引疲软单日大跌23%（https://www.cnn.com/business/tech/tacit-silent-speech-headphones-ai-intl-spc）
+
+## 2026-12-12-haowu 【好物专题】换手机不怕丢、电脑端也能直接看：开源全平台两步验证码管家 Ente Auth
+* 项目：ente-io/ente（https://github.com/ente-io/ente）— 开源免费的跨平台两步验证码管理工具，支持端到端加密多端同步、预览下一组验证码及纯离线加密导出，解决换机丢码与电脑端反复掏手机的痛点。
