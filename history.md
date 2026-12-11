@@ -115,3 +115,9 @@
 
 ## 2026-12-12-haowu 【好物专题】换手机不怕丢、电脑端也能直接看：开源全平台两步验证码管家 Ente Auth
 * 项目：ente-io/ente（https://github.com/ente-io/ente）— 开源免费的跨平台两步验证码管理工具，支持端到端加密多端同步、预览下一组验证码及纯离线加密导出，解决换机丢码与电脑端反复掏手机的痛点。
+
+## 2026-12-12-kuaibao 【每日快报】迈阿密G20峰会官宣、国际油价暴跌超7%与GPT-6.3 Astra发布
+* 热点：中方宣布国家主席习近平将于12月13日至16日赴美国迈阿密出席G20峰会；美参议院85比14压哨推进临时拨款法案力避政府停摆（http://paper.people.com.cn/rmrb/pc/content/202612/12/content_30196002.html）
+* 热点：国际油价暴跌超7%创四个月新低（WTI跌至76美元附近），美股企稳，GameStop拟增发6亿股大跌超10%，比特币跌破4.6万美元（https://www.bnnbloomberg.ca/markets/2026/12/11/world-shares-sink-after-inflation-report-sends-us-stocks-tumbling-while-brent-crude-falls-5/）
+* 热点：OpenAI发布新一代旗舰模型GPT-6.3 Astra，首次原生支持直接理解视频与音频（https://openai.com/index/introducing-gpt-6-3-astra/）
+* 热点：《侠盗猎车手6》（GTA VI）横扫TGA 2026斩获8项大奖含年度最佳游戏；《美国派》传奇歌手唐·麦克林去世享年81岁（https://www.thedailystar.net/culture/entertainment/news/the-day-the-music-died-4358326）

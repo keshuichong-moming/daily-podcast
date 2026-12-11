@@ -9,13 +9,54 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Sat, 12 Dec 2026 05:08:46 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 06:13:16 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【每日快报】迈阿密G20峰会官宣、国际油价暴跌超7%与GPT-6.3 Astra发布</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:15 今日速览
+00:49 迈阿密峰会官宣与美国避停摆
+02:07 国际油价跳水与美股企稳
+03:29 新旗舰模型能直接看视频听声音
+04:33 游戏大作横扫奖项与民谣传奇谢幕
+05:44 三十秒带走三句话
+
+# 【每日快报】迈阿密G20峰会官宣、国际油价暴跌超7%与GPT-6.3 Astra发布
+
+* 外交部宣布：应美国总统特朗普邀请，国家主席习近平将于 12 月 13 日至 16 日赴迈阿密出席二十国集团（G20）领导人第二十一次峰会：[人民日报](http://paper.people.com.cn/rmrb/pc/content/202612/12/content_30196002.html) / [央视新闻](https://news.cctv.com/2026/12/11/ARTI9GnNfxvJdpaf5TNrFrtE261211.shtml)
+* 美国参议院以 85 比 14 压哨推进众议院临时拨款法案，力避午夜政府停摆（拟延续拨款至明年 3 月 19 日），期间参议员 Rick Scott 一度以永久夏令时法案相要挟：[CBS News](https://www.cbsnews.com/news/government-shutdown-senate-house/) / [WCNC](https://www.wcnc.com/article/news/nation-world/daylight-saving-bill-government-shutdown-sunshine-protection-act-rick-scott-florida/507-74853200-b990-491d-a73c-46175df3a177)
+* 国际油价暴跌超 7%（WTI 原油跌至 76 美元附近创四个月新低），美股在周四重挫后企稳，GameStop 因拟增发多达 6 亿股大跌超 10%，比特币跌破 4.6 万美元、黄金微调至 3707 美元附近：[BNN Bloomberg / AP](https://www.bnnbloomberg.ca/markets/2026/12/11/world-shares-sink-after-inflation-report-sends-us-stocks-tumbling-while-brent-crude-falls-5/) / [Around Prague 市场速览](https://aroundprague.cz/en/news/us/stock-market-today-dow-and-s-p-500-flat-nasdaq-edges-up-after-thursday-s-rout) / [The Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-midday-dec-11-tech-shares-rebound-slightly-micron-climbs/)
+* OpenAI 发布新一代旗舰模型 GPT-6.3 Astra，首次原生支持直接理解动态视频与音频，并大幅降低日常任务成本：[OpenAI 官方公告](https://openai.com/index/introducing-gpt-6-3-astra/)
+* 《侠盗猎车手 6》（GTA VI）在 2026 年度游戏大奖（The Game Awards 2026）9 项提名狂揽 8 项大奖并夺得年度最佳游戏；《美国派》（American Pie）传奇民谣歌手唐·麦克林（Don McLean）去世，享年 81 岁：[The Daily Star](https://www.thedailystar.net/culture/entertainment/news/the-day-the-music-died-4358326) / [NewsCord](https://newscord.org/article/don-mclean-dies-at-81-after-cardiac-arrest-in-palm-springs-california--Story_20261211_DonMcLeanwhowrotethe429cfe00)</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:15 今日速览
+00:49 迈阿密峰会官宣与美国避停摆
+02:07 国际油价跳水与美股企稳
+03:29 新旗舰模型能直接看视频听声音
+04:33 游戏大作横扫奖项与民谣传奇谢幕
+05:44 三十秒带走三句话
+
+# 【每日快报】迈阿密G20峰会官宣、国际油价暴跌超7%与GPT-6.3 Astra发布
+
+* 外交部宣布：应美国总统特朗普邀请，国家主席习近平将于 12 月 13 日至 16 日赴迈阿密出席二十国集团（G20）领导人第二十一次峰会：[人民日报](http://paper.people.com.cn/rmrb/pc/content/202612/12/content_30196002.html) / [央视新闻](https://news.cctv.com/2026/12/11/ARTI9GnNfxvJdpaf5TNrFrtE261211.shtml)
+* 美国参议院以 85 比 14 压哨推进众议院临时拨款法案，力避午夜政府停摆（拟延续拨款至明年 3 月 19 日），期间参议员 Rick Scott 一度以永久夏令时法案相要挟：[CBS News](https://www.cbsnews.com/news/government-shutdown-senate-house/) / [WCNC](https://www.wcnc.com/article/news/nation-world/daylight-saving-bill-government-shutdown-sunshine-protection-act-rick-scott-florida/507-74853200-b990-491d-a73c-46175df3a177)
+* 国际油价暴跌超 7%（WTI 原油跌至 76 美元附近创四个月新低），美股在周四重挫后企稳，GameStop 因拟增发多达 6 亿股大跌超 10%，比特币跌破 4.6 万美元、黄金微调至 3707 美元附近：[BNN Bloomberg / AP](https://www.bnnbloomberg.ca/markets/2026/12/11/world-shares-sink-after-inflation-report-sends-us-stocks-tumbling-while-brent-crude-falls-5/) / [Around Prague 市场速览](https://aroundprague.cz/en/news/us/stock-market-today-dow-and-s-p-500-flat-nasdaq-edges-up-after-thursday-s-rout) / [The Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-midday-dec-11-tech-shares-rebound-slightly-micron-climbs/)
+* OpenAI 发布新一代旗舰模型 GPT-6.3 Astra，首次原生支持直接理解动态视频与音频，并大幅降低日常任务成本：[OpenAI 官方公告](https://openai.com/index/introducing-gpt-6-3-astra/)
+* 《侠盗猎车手 6》（GTA VI）在 2026 年度游戏大奖（The Game Awards 2026）9 项提名狂揽 8 项大奖并夺得年度最佳游戏；《美国派》（American Pie）传奇民谣歌手唐·麦克林（Don McLean）去世，享年 81 岁：[The Daily Star](https://www.thedailystar.net/culture/entertainment/news/the-day-the-music-died-4358326) / [NewsCord](https://newscord.org/article/don-mclean-dies-at-81-after-cardiac-arrest-in-palm-springs-california--Story_20261211_DonMcLeanwhowrotethe429cfe00)</itunes:summary>
+      <pubDate>Sat, 12 Dec 2026 06:13:16 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-12-kuaibao</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-12-kuaibao.mp3" length="6568035" type="audio/mpeg" />
+      <itunes:duration>00:06:30</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【好物专题】换手机不怕丢、电脑端也能直接看：开源全平台两步验证码管家 Ente Auth</title>
       <description>【本期章节】
