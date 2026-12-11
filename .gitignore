@@ -10,6 +10,7 @@ __pycache__/
 .state/aistudio_dl/
 .state/gdrive_sync_state.json
 .state/audio_archive_state.json
+.state/health_alert_state.json
 .state/weekly_monitor_log.md
 .state/replaced/
 episodes/_test/

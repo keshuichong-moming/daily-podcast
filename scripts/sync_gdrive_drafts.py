@@ -169,6 +169,13 @@ def should_poll_now(channel, sync_state: dict[str, Any], force: bool) -> tuple[b
     if force:
         return True, "强制立即检查"
     now_bj = datetime.datetime.now(TZ_BJ)
+    # 夜间休眠窗（默认北京时间 23:30–05:05）：云端最早 05:00 才开工，半夜绝不每 10 分钟空拉 Chrome
+    quiet_enabled = os.environ.get("GDRIVE_QUIET_HOURS", "1").strip().lower() not in ("0", "false", "no")
+    if quiet_enabled:
+        bj_hm = now_bj.hour * 60 + now_bj.minute
+        if bj_hm < 5 * 60 + 5 or bj_hm >= 23 * 60 + 30:
+            return False, f"夜间休眠窗（北京时间 {now_bj.strftime('%H:%M')}，仅 05:05–23:30 巡检云盘），静默跳过"
+
     today_date = now_bj.strftime("%Y-%m-%d")
     now_ts = time.time()
     last_ts = float(sync_state.get("last_check_ts") or 0.0)
@@ -366,13 +373,14 @@ def ensure_history_updated(history_path: Path, stem: str, notes_md: str, hist_bl
 
     block = hist_block.strip()
     if block:
-        # 若云端写成了 `## YYYY-MM-DD 【栏目】...` 未带 `-kuaibao`/`-haowu` 后缀，自动规范化为精确 stem 便于核对与去重
+        # 无论云端首行写成 `## YYYY-MM-DD ...`、`# YYYY-MM-DD ...` 还是纯 `YYYY-MM-DD ...`，统一规范为单行 `## {stem} ...`，绝不重复标题行
         lines = block.splitlines()
-        if lines and lines[0].lstrip().startswith("## "):
-            m_hdr = re.match(r"^##\s+(\S+)(.*)$", lines[0].strip())
-            if m_hdr and m_hdr.group(1) != stem:
-                lines[0] = f"## {stem}{m_hdr.group(2)}"
-                block = "\n".join(lines)
+        first_clean = re.sub(r"^\s*#+\s*", "", lines[0]).strip() if lines else ""
+        m_hdr = re.match(r"^(20\d{2}-\d{2}-\d{2}(?:-[a-z0-9]+)?)(.*)$", first_clean, re.I)
+        if m_hdr:
+            rest = m_hdr.group(2).strip()
+            lines[0] = f"## {stem} {rest or title_line or '打瞌睡早报'}".rstrip()
+            block = "\n".join(lines)
         else:
             block = f"## {stem} {title_line or '打瞌睡早报'}\n{block}"
     else:

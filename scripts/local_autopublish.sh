@@ -24,6 +24,7 @@ PYTHON="/Users/admin/.local/bin/python3"
 SYNC_GDRIVE="$REPO/scripts/sync_gdrive_drafts.py"
 BUILDER="$REPO/scripts/daily_podcast_build.py"
 ARCHIVER="$REPO/scripts/archive_audio.py"
+HEALTH_ALERT="$REPO/scripts/health_alert.py"
 LOG="$HOME/Library/Logs/daily-podcast-autopush.log"
 LOCK="/tmp/daily-podcast-autopush.lock"
 
@@ -185,17 +186,28 @@ fi
 
 # 3. 若有未推送提交（包含上次断网未推成功的提交），拉取后推送到 origin main
 AHEAD=$(/usr/bin/git -C "$REPO" rev-list --count '@{u}..HEAD' 2>>"$LOG" || echo "0")
+PUSH_RC=0
 if [ "$AHEAD" -gt 0 ]; then
   log "检测到 ${AHEAD} 个待推送提交，开始 pull --rebase 并推送 origin main..."
+  PUSH_RC=1
   for attempt in 1 2 3; do
     if GIT_TERMINAL_PROMPT=0 /usr/bin/git -c http.version=HTTP/1.1 -C "$REPO" pull --rebase --autostash origin main >> "$LOG" 2>&1 \
       && GIT_TERMINAL_PROMPT=0 /usr/bin/git -c http.version=HTTP/1.1 -C "$REPO" push origin main >> "$LOG" 2>&1; then
       log "推送 GitHub Pages 成功 (attempt $attempt)"
-      exit 0
+      PUSH_RC=0
+      break
     fi
     log "推送第 $attempt 次失败，3 秒后重试..."
     sleep 3
   done
-  log "ERROR: 连续 3 次推送失败，将在下次 5 分钟巡检时自动重试"
-  exit 1
+  if [ "$PUSH_RC" -ne 0 ]; then
+    log "ERROR: 连续 3 次推送失败，将在下次 5 分钟巡检时自动重试"
+  fi
 fi
+
+# 4. 北京时间 08:00 后静默检查双更是否齐备：全绿零打扰，缺更才发 macOS 通知 + Gmail 提醒（每日最多 1 次）
+if [ -f "$HEALTH_ALERT" ]; then
+  REPO_DIR="$REPO" "$PYTHON" "$HEALTH_ALERT" --repo-dir "$REPO" >> "$LOG" 2>&1 || true
+fi
+
+exit "$PUSH_RC"

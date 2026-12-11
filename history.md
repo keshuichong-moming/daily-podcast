@@ -77,11 +77,9 @@
 - 热点：英超公开 958 页曼城财务违规完整裁决书引发体坛震动；伊朗史上首次向女性核发摩托车驾照
 
 ## 2026-12-08 【好物专题】不靠手动打卡，用开源工具 Dayflow 自动生成每天的工作时间线
-2026-12-08 【好物专题】不靠手动打卡，用开源工具 Dayflow 自动生成每天的工作时间线
 * 项目：JerryZLiu/Dayflow（https://github.com/JerryZLiu/Dayflow）— 免费开源、本地优先的 macOS 自动工作日志与时间线工具，定时低频截屏并用本地或云端 AI 总结每日工作内容与日报。
 
 ## 2026-12-08-kuaibao 【每日快报】政治局会议定调明年经济、美股开启23小时交易与特斯拉SpaceX合并告吹
-2026-12-08-kuaibao 【每日快报】政治局会议定调明年经济、美股开启23小时交易与特斯拉SpaceX合并告吹
 * 热点：中共中央政治局12月7日召开会议定调2027年经济工作，突出扩大内需、就业优先及稳住股市楼市（https://www.xinhuanet.com/20261207/edf155a26fde478496a3d57efd85a319/c.html）
 * 热点：伊朗证实三艘油轮在霍尔木兹海峡触雷起火漂流（https://apnews.com/article/iran-israel-eisenkot-houthis-december-7-2026-beb844aaa3dc06103923d0bf7f5aec91）
 * 热点：美股五家交易所开启"23×5"全天候交易机制；特斯拉与 SpaceX 正式宣布谈崩取消合并，拖累周一美股收跌（https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-fb1347340c470afd53d7fb31bbbf9428）
@@ -89,33 +87,27 @@
 * 热点：礼来新一代减重药 Retatrutide 三期试验平均减重 25.7% 击败替尔泊肽；优衣库回应时尚编辑门店穿搭挑战样衣争议（https://www.biospace.com/drug-development/lillys-next-gen-weight-loss-drug-beats-zepbound-in-head-to-head-study）
 
 ## 2026-12-09-haowu 【好物专题】不花冤枉钱也不怕隐私泄露：本地免费的开源 PDF 工具箱 Stirling PDF
-2026-12-09-haowu 【好物专题】不花冤枉钱也不怕隐私泄露：本地免费的开源 PDF 工具箱 Stirling PDF
 * 项目：Stirling-Tools/Stirling-PDF（https://github.com/Stirling-Tools/Stirling-PDF）— 开源免费的跨平台 PDF 工具箱，桌面端支持纯本地离线运行合并、拆分、压缩、涂黑与加水印，避免敏感文件上传陌生网页或被乱收费。
 
 ## 2026-12-09-kuaibao 【每日快报】美政府停摆危机波及欧洲、中美股市同步反弹与微软呼吁大模型实名制
-2026-12-09-kuaibao 【每日快报】美政府停摆危机波及欧洲、中美股市同步反弹与微软呼吁大模型实名制
 * 热点：五角大楼草案曝光若周五美国政府停摆拟暂停对乌情报支持并从欧洲撤军，同日美财政部制裁伊朗石油跨国航运网络（https://www.cbc.ca/news/world/us-defence-memo-shutdown-ukraine-war-9.7452167）
 * 热点：12月8日A股沪指涨1.08%、港股恒指涨0.9%，香港证监会停牌年内第四家涉IPO操纵公司上海汇舸；隔夜美股三大指数反弹静待美联储议息（https://thebusinessjournal.com/wall-street-rebounds-technology-stocks-selloff/）
 * 热点：微软总裁 Brad Smith 发文呼吁为前沿 AI 立法设限，并要求云服务商核查调用大模型客户身份（https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/）
 * 热点：NASA 罗曼空间望远镜发布首批十亿像素"宇宙泡泡糖"星云深空照；第84届金球奖提名揭晓，诺兰《奥德赛》9项领跑（https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/）
 
 ## 2026-12-10-haowu 【好物专题】把马赛克小图本地变高清：免费开源的 AI 图像放大神器 Upscayl
-2026-12-10-haowu 【好物专题】把马赛克小图本地变高清：免费开源的 AI 图像放大神器 Upscayl
 * 项目：upscayl/upscayl（https://github.com/upscayl/upscayl）— 免费开源的跨平台桌面端 AI 图片无损放大工具，支持断网纯本地批量放大 4 至 16 倍，无水印不限次数。
 
 ## 2026-12-10-kuaibao 【每日快报】美联储顶压加息引美股过山车、伊朗停工省气与无印良品取消连环欢迎光临
-2026-12-10-kuaibao 【每日快报】美联储顶压加息引美股过山车、伊朗停工省气与无印良品取消连环欢迎光临
 * 热点：美联储一致投票加息25个基点至4.00%–4.25%并暗示2027年再加两次，标普500盘中急跌1.4%后拉平，金价站上3811美元附近（https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/）
 * 热点：伊朗宣布全国停工放假一天节约冬季天然气并防流感；朝鲜向东部海域试射多枚短程弹道导弹（https://www.washingtonpost.com/world/2026/12/09/iran-declares-public-holiday-save-gas-thwart-flu-outbreak/）
 * 热点：Archer Aviation 电动空中出租车 Midnight 在洛杉矶完成首次载人试飞（https://www.latimes.com/business/story/2026-12-08/air-taxi-maker-archer-completes-first-flight-in-los-angeles）
 * 热点：无印良品回应门店过度服务吐槽宣布取消连环喊欢迎光临考核；Lululemon 新帅拍板砍掉鞋类业务回归主业（https://m.21jingji.com/article/20261209/herald/e46571ee4182b0b1737fcef1d2cbbfb1.html）
 
 ## 2026-12-11-haowu 【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk
-2026-12-11-haowu 【好物专题】告别免费版三分钟断连：开源跨平台远程桌面工具 RustDesk
 * 项目：rustdesk/rustdesk（https://github.com/rustdesk/rustdesk）— 开源免费的跨平台远程桌面工具，无需注册即可通过设备号与一次性密码远控协助与传文件，支持全程加密与自建中继服务。
 
 ## 2026-12-11-kuaibao 【每日快报】以色列变天内塔尼亚胡下台、道指暴跌近1600点与黄仁勋年薪砍至1美元
-2026-12-11-kuaibao 【每日快报】以色列变天内塔尼亚胡下台、道指暴跌近1600点与黄仁勋年薪砍至1美元
 * 热点：以色列议会58比50通过信任投票，前总参谋长埃森科特宣誓就任新总理，内塔尼亚胡正式下台（https://edition.cnn.com/2026/12/10/world/live-news/israel-knesset-parliament-vote-netanyahu-eisenkot-live）
 * 热点：美国11月CPI同比3.7%叠加AI数据中心商Nscale暂停施工，隔夜道指暴跌1587点、纳指跌3.03%，现货黄金跌至3716美元附近（https://www.cnn.com/2026/12/10/investing/wall-street-faces-rate-hike-reality）
 * 热点：Anthropic CEO 达里奥·阿莫迪当选《时代》2026年度人物；英伟达将黄仁勋年薪削减至1美元并作废约1.89亿美元未归属股权奖励（https://www.straitstimes.com/world/anthropic-ceo-dario-amodei-named-times-person-of-the-year）
