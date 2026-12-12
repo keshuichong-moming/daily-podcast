@@ -9,13 +9,70 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Sat, 12 Dec 2026 06:13:16 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 05:31:19 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】几个 G 的大视频两秒无损剪完：开源快剪神器 LosslessCut</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:29 两秒剪完几个大视频不发烫
+02:09 粗剪旅行素材跟踩坑实测
+04:43 谁值得装谁直接绕道
+
+# 【好物专题】几个 G 的大视频两秒无损剪完：开源快剪神器 LosslessCut
+
+本期介绍的实用工具是 **LosslessCut**（GitHub 开源无损音视频剪辑工具，支持 Windows、macOS 与 Linux，纯本地离线运行，无水印、无时长限制）。
+
+* **GitHub 开源主页（免费桌面版下载）**：[mifi/lossless-cut](https://github.com/mifi/lossless-cut)
+
+**适用场景**：
+
+* 快速裁剪运动相机、无人机、行车记录仪或长会议录屏中的多余片段，导出速度以秒计算且画质完全无损
+* 将同一设备/格式拍摄的多段视频无损合并为一条，或直接抽取视频中的音频轨、静音特定音轨
+* 在不重新编码的前提下快速替换音视频封装格式或截取原画质视频帧
+
+**注意事项**：
+
+* **认准免费下载渠道**：Mac App Store 与 Microsoft Store 中的版本为付费打赏版本；直接前往 GitHub Releases 页面下载安装包即可完全免费使用全部功能。
+* **不支持复杂剪辑**：定位为无损粗剪与轨道处理工具，无法添加字幕、滤镜、转场动画或进行多轨混剪。
+* **关键帧吸附限制**：由于不重新编码，剪切点会自动对齐到附近的关键帧（通常误差在 1–2 秒内），不适合需要精确到单帧卡点的精细剪辑。
+* **预览格式兼容**：内置浏览器同款播放器，MP4、MOV、WebM、MKV 等主流格式均可流畅预览；极少数冷门编码格式可能出现有声无画的情况。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:29 两秒剪完几个大视频不发烫
+02:09 粗剪旅行素材跟踩坑实测
+04:43 谁值得装谁直接绕道
+
+# 【好物专题】几个 G 的大视频两秒无损剪完：开源快剪神器 LosslessCut
+
+本期介绍的实用工具是 **LosslessCut**（GitHub 开源无损音视频剪辑工具，支持 Windows、macOS 与 Linux，纯本地离线运行，无水印、无时长限制）。
+
+* **GitHub 开源主页（免费桌面版下载）**：[mifi/lossless-cut](https://github.com/mifi/lossless-cut)
+
+**适用场景**：
+
+* 快速裁剪运动相机、无人机、行车记录仪或长会议录屏中的多余片段，导出速度以秒计算且画质完全无损
+* 将同一设备/格式拍摄的多段视频无损合并为一条，或直接抽取视频中的音频轨、静音特定音轨
+* 在不重新编码的前提下快速替换音视频封装格式或截取原画质视频帧
+
+**注意事项**：
+
+* **认准免费下载渠道**：Mac App Store 与 Microsoft Store 中的版本为付费打赏版本；直接前往 GitHub Releases 页面下载安装包即可完全免费使用全部功能。
+* **不支持复杂剪辑**：定位为无损粗剪与轨道处理工具，无法添加字幕、滤镜、转场动画或进行多轨混剪。
+* **关键帧吸附限制**：由于不重新编码，剪切点会自动对齐到附近的关键帧（通常误差在 1–2 秒内），不适合需要精确到单帧卡点的精细剪辑。
+* **预览格式兼容**：内置浏览器同款播放器，MP4、MOV、WebM、MKV 等主流格式均可流畅预览；极少数冷门编码格式可能出现有声无画的情况。</itunes:summary>
+      <pubDate>Sun, 13 Dec 2026 05:31:19 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-13-haowu</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-13-haowu.mp3" length="6063668" type="audio/mpeg" />
+      <itunes:duration>00:05:59</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】迈阿密G20峰会官宣、国际油价暴跌超7%与GPT-6.3 Astra发布</title>
       <description>【本期章节】

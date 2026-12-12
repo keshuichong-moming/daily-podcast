@@ -121,3 +121,6 @@
 * 热点：国际油价暴跌超7%创四个月新低（WTI跌至76美元附近），美股企稳，GameStop拟增发6亿股大跌超10%，比特币跌破4.6万美元（https://www.bnnbloomberg.ca/markets/2026/12/11/world-shares-sink-after-inflation-report-sends-us-stocks-tumbling-while-brent-crude-falls-5/）
 * 热点：OpenAI发布新一代旗舰模型GPT-6.3 Astra，首次原生支持直接理解视频与音频（https://openai.com/index/introducing-gpt-6-3-astra/）
 * 热点：《侠盗猎车手6》（GTA VI）横扫TGA 2026斩获8项大奖含年度最佳游戏；《美国派》传奇歌手唐·麦克林去世享年81岁（https://www.thedailystar.net/culture/entertainment/news/the-day-the-music-died-4358326）
+
+## 2026-12-13-haowu 【好物专题】几个 G 的大视频两秒无损剪完：开源快剪神器 LosslessCut
+* 项目：mifi/lossless-cut（https://github.com/mifi/lossless-cut）— 开源免费的跨平台无损音视频裁剪与合并工具，不重新编码即可秒级切分长视频、合并同格式片段及抽取音轨，保留原片画质且电脑不发热。
