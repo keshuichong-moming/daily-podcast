@@ -124,3 +124,9 @@
 
 ## 2026-12-13-haowu 【好物专题】几个 G 的大视频两秒无损剪完：开源快剪神器 LosslessCut
 * 项目：mifi/lossless-cut（https://github.com/mifi/lossless-cut）— 开源免费的跨平台无损音视频裁剪与合并工具，不重新编码即可秒级切分长视频、合并同格式片段及抽取音轨，保留原片画质且电脑不发热。
+
+## 2026-12-13-kuaibao 【每日快报】塞尔维亚炸药厂剧烈爆炸、比特币年内跌近半与AI黑客连攻17州
+* 热点：塞尔维亚贝尔格莱德附近巴里奇炸药厂突发剧烈连环爆炸致至少11死超1770伤，不排除人为破坏；特朗普签署临时拨款法案解除美政府年底停摆危机（https://www.cnn.com/2026/12/12/world/live-news/serbia-explosions-factory-baric-intl）
+* 热点：2026年比特币年内大跌约45%跑输黄金（约跌14%），现货比特币ETF全年净流出超70亿美元；官媒披露中央经济工作会议明年民生部署，明确治欠薪、涨养老金及年底困难补助（https://www.tradingview.com/news/cryptobriefing:8a566caab094b:0-bitcoin-down-about-45-in-2026-as-gold-slides-roughly-14/）
+* 热点：疑似AI驱动网络攻击冲击美国至少17州失业救济系统，改造工具将入侵提权压缩至3小时内（https://fortune.com/2026/12/12/ai-cyberattacks-unemployment-systems-17-states-artex/）
+* 热点：《复仇者联盟：毁灭之日》与《沙丘3》下周撞档引爆"沙丘末日"（Dunesday）票房预期；凯尔特人击败马刺夺得2026 NBA Cup冠军并揭晓最佳阵容（https://www.forbes.com/sites/conormurray/2026/12/12/dunesday-could-blow-away-barbenheimer-in-historic-box-office-boom/）

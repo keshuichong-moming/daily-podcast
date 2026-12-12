@@ -1,0 +1,9 @@
+# 【每日快报】塞尔维亚炸药厂剧烈爆炸、比特币年内跌近半与AI黑客连攻17州
+
+* 塞尔维亚首都贝尔格莱德附近巴里奇工业区"第一火花"（Prva Iskra）炸药厂发生剧烈连环爆炸，致至少 11 人遇难、超 1770 人受伤，当局发布疏散与空气/饮用水警报并调查是否涉及人为破坏：[CNN](https://www.cnn.com/2026/12/12/world/live-news/serbia-explosions-factory-baric-intl)
+* 美国总统特朗普周六正式签署国会临时拨款法案，联邦政府资金延续至 2027 年 3 月 19 日，年底前停摆警报正式解除：[PBS News / AP](https://www.pbs.org/newshour/politics/trump-signs-bill-that-keeps-the-government-open-and-averts-shutdown)
+* 2026 年终资产盘点：比特币年内累计下跌约 45%–48%（跌至 4.6 万–4.76 万美元区间），现货比特币 ETF 全年净流出超 70 亿美元；同期黄金年内跌幅约 14%–16%，"数字黄金"叙事承压：[TradingView / Crypto Briefing](https://www.tradingview.com/news/cryptobriefing:8a566caab094b:0-bitcoin-down-about-45-in-2026-as-gold-slides-roughly-14/)
+* 官媒集中披露中央经济工作会议明年民生部署：提出提高劳动报酬和居民收入"两个比重"、深化欠薪与外包治理、适当提高城乡居民基础养老金和退休人员基本养老金，并在年底前向几类困难群众发放一次性生活补助：[人民网财经](http://finance.people.com.cn/n1/2026/1213/c1004-40850149.html) / [新华网](http://www.news.cn/20261212/832a13ce749d4c69993ed492769ca1d8/c.html)
+* 疑似 AI 驱动网络攻击冲击美国至少 17 个州失业救济系统（迫使至少 7 州关停在线门户），改造后的开源安全工具将入侵提权时间从数月压缩至不到 3 小时：[Fortune](https://fortune.com/2026/12/12/ai-cyberattacks-unemployment-systems-17-states-artex/) / [The Washington Times](https://www.washingtontimes.com/news/2026/dec/10/suspected-ai-attacks-target-unemployment-systems-17-states/) / [Inc.](https://www.inc.com/chloe-aiello/hackers-attacked-unemployment-systems-in-17-states-is-yours-on-the-list/91450063)
+* 漫威《复仇者联盟：毁灭之日》（Avengers: Doomsday）与《沙丘 3》（Dune: Part Three）下周末同日撞档上映引发"沙丘末日"（Dunesday）热议，分析师预计首周末票房有望达 2023 年"芭本海默"近两倍：[Forbes](https://www.forbes.com/sites/conormurray/2026/12/12/dunesday-could-blow-away-barbenheimer-in-historic-box-office-boom/)
+* 2026 Emirates NBA Cup 最佳阵容揭晓：凯尔特人 94 比 84 击败马刺夺冠后，文班亚马、塔图姆、字母哥与弗拉格等球星入选最佳阵容：[KENS 5](https://www.kens5.com/article/sports/victor-wembanyama-stephon-castle-receive-nba-cup-all-tournament-team-honors/273-0d86b7d5-52b7-4de9-9167-75dfe1ed383d)
