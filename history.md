@@ -133,3 +133,9 @@
 
 ## 2026-12-14-haowu 【好物专题】截图、标序号、打码一气呵成：免费开源的桌面截图神器 Flameshot
 * 项目：flameshot-org/flameshot（https://github.com/flameshot-org/flameshot）— 开源免费的跨平台桌面截图标注工具，框选后即可直接画箭头、标递增步骤序号、打码模糊与悬浮置顶，无广告无水印且纯本地处理。
+
+## 2026-12-14-kuaibao 【每日快报】习近平抵达迈阿密出席G20、收官超级央行周与AI坑惨登山客
+* 热点：习近平抵达美国迈阿密出席2026 G20峰会，美媒称特朗普拟周二晚设私人晚宴；塞尔维亚炸药厂爆炸遇难人数升至14人并加强全国军工安保（http://politics.people.com.cn/n1/2026/1214/c461001-40850420.html）
+* 热点：全球迎来2026收官"超级央行周"，英欧日三大央行本周大概率排队加息；现货黄金上周收报3730美元附近，分析师看涨本周反弹（https://theedgemalaysia.com/node/829506）
+* 热点：全球多地山地救援队警告驴友盲信AI聊天机器人规划徒步路线频频遇险（https://www.theguardian.com/technology/2026/dec/13/ai-chatbots-hiking-dangers）
+* 热点：NASA钱德拉望远镜确认早期宇宙相距仅570光年的创纪录双超大黑洞；俄亥俄州立外接手杰里迈亚·史密斯夺2026海斯曼奖并致谢抗癌母亲（https://www.sciencedaily.com/releases/2026/12/261209235644.htm）
