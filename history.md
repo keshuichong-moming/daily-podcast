@@ -130,3 +130,6 @@
 * 热点：2026年比特币年内大跌约45%跑输黄金（约跌14%），现货比特币ETF全年净流出超70亿美元；官媒披露中央经济工作会议明年民生部署，明确治欠薪、涨养老金及年底困难补助（https://www.tradingview.com/news/cryptobriefing:8a566caab094b:0-bitcoin-down-about-45-in-2026-as-gold-slides-roughly-14/）
 * 热点：疑似AI驱动网络攻击冲击美国至少17州失业救济系统，改造工具将入侵提权压缩至3小时内（https://fortune.com/2026/12/12/ai-cyberattacks-unemployment-systems-17-states-artex/）
 * 热点：《复仇者联盟：毁灭之日》与《沙丘3》下周撞档引爆"沙丘末日"（Dunesday）票房预期；凯尔特人击败马刺夺得2026 NBA Cup冠军并揭晓最佳阵容（https://www.forbes.com/sites/conormurray/2026/12/12/dunesday-could-blow-away-barbenheimer-in-historic-box-office-boom/）
+
+## 2026-12-14-haowu 【好物专题】截图、标序号、打码一气呵成：免费开源的桌面截图神器 Flameshot
+* 项目：flameshot-org/flameshot（https://github.com/flameshot-org/flameshot）— 开源免费的跨平台桌面截图标注工具，框选后即可直接画箭头、标递增步骤序号、打码模糊与悬浮置顶，无广告无水印且纯本地处理。
