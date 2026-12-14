@@ -803,5 +803,32 @@
       }
     ],
     "pub_date": "2026-12-14T06:13:33+08:00"
+  },
+  "2026-12-15-haowu": {
+    "hash": "bb3b75d364a87dfa3622618acc1f351df23e2645f2e996153accadbc5f3cef4e",
+    "duration_sec": 378,
+    "chapters": [
+      {
+        "title": "开场钩子",
+        "start_ms": 0,
+        "end_ms": 29735
+      },
+      {
+        "title": "复制十次不再覆盖上一条",
+        "start_ms": 29735,
+        "end_ms": 140570
+      },
+      {
+        "title": "搜图里文字跟避坑实测",
+        "start_ms": 140570,
+        "end_ms": 307055
+      },
+      {
+        "title": "谁值得装谁直接绕道",
+        "start_ms": 307055,
+        "end_ms": 377910
+      }
+    ],
+    "pub_date": "2026-12-15T05:19:56+08:00"
   }
 }

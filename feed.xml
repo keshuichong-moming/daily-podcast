@@ -9,13 +9,68 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Mon, 14 Dec 2026 06:13:33 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 05:19:56 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】复制十次不再覆盖上一条：免费开源的本地剪贴板管家 EcoPaste</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:29 复制十次不再覆盖上一条
+02:20 搜图里文字跟避坑实测
+05:07 谁值得装谁直接绕道
+
+# 【好物专题】复制十次不再覆盖上一条：免费开源的本地剪贴板管家 EcoPaste
+
+本期介绍的实用工具是 **EcoPaste**（GitHub 开源跨平台剪贴板管理工具，支持 Windows 与 macOS，纯本地存储、免费无广告、无需注册账号）。
+
+* **GitHub 开源主页（安装包下载）**：[EcoPasteHub/EcoPaste](https://github.com/EcoPasteHub/EcoPaste)
+
+**适用场景**：
+
+* 日常写方案、填表、客服或编辑工作时，保留文字、富文本、链接、图片与文件等全部复制历史，一键快捷键呼出粘贴，再也不怕新复制把旧内容顶掉
+* 将发票抬头、收件地址、常用回复话术标星收藏并分组固定，随用随取
+* 利用内置的本地离线识字（OCR）与二维码识别能力，直接输入关键词搜索过去复制过的截图内容
+
+**注意事项**：
+
+* **不支持跨设备云同步**：为保障剪贴板隐私安全，所有记录仅保存在当前电脑本地硬盘，如需迁移需手动导入导出备份。
+* **隐私排除与容量管理**：建议安装后在设置中将密码管理器等敏感应用加入&quot;忽略名单&quot;，避免密码被记录在历史中；同时按需设置历史记录保留天数（如 30 天）或定期清理大体积图片，防止占用过多硬盘空间。
+* **功能定位轻量**：专注于日常剪贴板记录、检索与收藏，不提供高阶脚本自动化处理功能。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:29 复制十次不再覆盖上一条
+02:20 搜图里文字跟避坑实测
+05:07 谁值得装谁直接绕道
+
+# 【好物专题】复制十次不再覆盖上一条：免费开源的本地剪贴板管家 EcoPaste
+
+本期介绍的实用工具是 **EcoPaste**（GitHub 开源跨平台剪贴板管理工具，支持 Windows 与 macOS，纯本地存储、免费无广告、无需注册账号）。
+
+* **GitHub 开源主页（安装包下载）**：[EcoPasteHub/EcoPaste](https://github.com/EcoPasteHub/EcoPaste)
+
+**适用场景**：
+
+* 日常写方案、填表、客服或编辑工作时，保留文字、富文本、链接、图片与文件等全部复制历史，一键快捷键呼出粘贴，再也不怕新复制把旧内容顶掉
+* 将发票抬头、收件地址、常用回复话术标星收藏并分组固定，随用随取
+* 利用内置的本地离线识字（OCR）与二维码识别能力，直接输入关键词搜索过去复制过的截图内容
+
+**注意事项**：
+
+* **不支持跨设备云同步**：为保障剪贴板隐私安全，所有记录仅保存在当前电脑本地硬盘，如需迁移需手动导入导出备份。
+* **隐私排除与容量管理**：建议安装后在设置中将密码管理器等敏感应用加入&quot;忽略名单&quot;，避免密码被记录在历史中；同时按需设置历史记录保留天数（如 30 天）或定期清理大体积图片，防止占用过多硬盘空间。
+* **功能定位轻量**：专注于日常剪贴板记录、检索与收藏，不提供高阶脚本自动化处理功能。</itunes:summary>
+      <pubDate>Tue, 15 Dec 2026 05:19:56 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-15-haowu</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-15-haowu.mp3" length="6371169" type="audio/mpeg" />
+      <itunes:duration>00:06:18</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】习近平抵达迈阿密出席G20、收官超级央行周与AI坑惨登山客</title>
       <description>【本期章节】

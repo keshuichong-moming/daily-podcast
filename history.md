@@ -139,3 +139,6 @@
 * 热点：全球迎来2026收官"超级央行周"，英欧日三大央行本周大概率排队加息；现货黄金上周收报3730美元附近，分析师看涨本周反弹（https://theedgemalaysia.com/node/829506）
 * 热点：全球多地山地救援队警告驴友盲信AI聊天机器人规划徒步路线频频遇险（https://www.theguardian.com/technology/2026/dec/13/ai-chatbots-hiking-dangers）
 * 热点：NASA钱德拉望远镜确认早期宇宙相距仅570光年的创纪录双超大黑洞；俄亥俄州立外接手杰里迈亚·史密斯夺2026海斯曼奖并致谢抗癌母亲（https://www.sciencedaily.com/releases/2026/12/261209235644.htm）
+
+## 2026-12-15-haowu 【好物专题】复制十次不再覆盖上一条：免费开源的本地剪贴板管家 EcoPaste
+* 项目：EcoPasteHub/EcoPaste（https://github.com/EcoPasteHub/EcoPaste）— 开源免费的跨平台本地剪贴板管理工具，支持文字/图片/文件全格式历史记录、分组收藏与离线图片识字搜索，不上传云端且无广告。
