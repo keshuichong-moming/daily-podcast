@@ -142,3 +142,9 @@
 
 ## 2026-12-15-haowu 【好物专题】复制十次不再覆盖上一条：免费开源的本地剪贴板管家 EcoPaste
 * 项目：EcoPasteHub/EcoPaste（https://github.com/EcoPasteHub/EcoPaste）— 开源免费的跨平台本地剪贴板管理工具，支持文字/图片/文件全格式历史记录、分组收藏与离线图片识字搜索，不上传云端且无广告。
+
+## 2026-12-15-kuaibao 【每日快报】迈阿密G20首日谈大单也谈AI护栏、美股科技领跌与麦当劳被全网催改老装修
+* 热点：迈阿密G20峰会12月14日正式开幕，中方批评保护主义、美越达成零关税及20架波音客机采购协议，中俄加等多国罕见就AI安全与网络攻击管控发出相近警示（https://www.mprnews.org/story/2026/12/14/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit）
+* 热点：12月14日隔夜美股三大指数全线跌超1%（道指跌494点），A股三大指数微红、港股恒生科技指数大涨超2%，布伦特原油回升至87美元上方、黄金承压于3700美元附近（https://www.stl.news/stock-market-today-update-december-14-2026-430-pm-et/）
+* 热点：纽约市议会预测AI与股市热潮带来75亿美元额外财政税收（Anthropic上市单日贡献约6000万美元），但警示高波动风险；经济学家测算摊平AI资本开支后科技巨头真实市盈率或超90倍（https://fortune.com/2026/12/14/nyc-ai-tax-windfall-anthropic-ipo-council-forecast/）
+* 热点：麦当劳营销高管发帖征集2028年创意却被全网催着放弃冷冰冰的自助盒装装修、改回温暖老店；英超豪门曼联负于水晶宫后仅积11分濒临垫底（https://www.restaurantbusinessonline.com/financing/viral-social-post-consumers-show-what-they-really-want-out-restaurants）
