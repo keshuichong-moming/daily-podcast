@@ -148,3 +148,6 @@
 * 热点：12月14日隔夜美股三大指数全线跌超1%（道指跌494点），A股三大指数微红、港股恒生科技指数大涨超2%，布伦特原油回升至87美元上方、黄金承压于3700美元附近（https://www.stl.news/stock-market-today-update-december-14-2026-430-pm-et/）
 * 热点：纽约市议会预测AI与股市热潮带来75亿美元额外财政税收（Anthropic上市单日贡献约6000万美元），但警示高波动风险；经济学家测算摊平AI资本开支后科技巨头真实市盈率或超90倍（https://fortune.com/2026/12/14/nyc-ai-tax-windfall-anthropic-ipo-council-forecast/）
 * 热点：麦当劳营销高管发帖征集2028年创意却被全网催着放弃冷冰冰的自助盒装装修、改回温暖老店；英超豪门曼联负于水晶宫后仅积11分濒临垫底（https://www.restaurantbusinessonline.com/financing/viral-social-post-consumers-show-what-they-really-want-out-restaurants）
+
+## 2026-12-16-haowu 【好物专题】把关注的内容收进一个干净窗口、告别算法投喂：开源信息阅读器 Folo
+* 项目：RSSNext/Folo（https://github.com/RSSNext/Folo）— 开源免费的跨平台信息流阅读器，聚合文章、播客、视频与社交动态并支持 AI 摘要、双语翻译及多端同步，帮助用户摆脱平台算法干扰。

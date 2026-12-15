@@ -9,13 +9,70 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Tue, 15 Dec 2026 06:13:44 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 05:13:01 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】把关注的内容收进一个干净窗口、告别算法投喂：开源信息阅读器 Folo</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:35 把分散全网的关注收进一个窗口
+02:26 刷长文翻译跟避坑实测
+05:00 谁值得装谁直接绕道
+
+# 【好物专题】把关注的内容收进一个干净窗口、告别算法投喂：开源信息阅读器 Folo
+
+本期介绍的实用工具是 Folo（原名 Follow，GitHub 开源的新一代信息流阅读器，支持 Windows、macOS、Linux、iOS、Android 及网页端，基础阅读与多端同步完全免费、无广告）。
+
+* **官方网站（全平台下载）**：[Folo 官网](https://folo.is/)
+* **GitHub 开源仓库**：[RSSNext/Folo](https://github.com/RSSNext/Folo)
+
+**适用场景**：
+
+* 把散落在博客、新闻站、Newsletter、播客、视频频道及部分社交平台的关注内容汇总到同一条干净时间线，告别首页算法推荐与弹窗干扰
+* 针对文章、图片、视频和音频提供专属阅读排版，并支持电脑与手机实时同步阅读进度和收藏
+* 利用内置的 AI 每日摘要、双语对照翻译与自然语音朗读，快速消化大量未读更新，并一键转发至 Obsidian、Readwise 等常用笔记工具
+
+**注意事项**：
+
+* **AI 功能额度边界**：软件本身开源免费、无广告，基础订阅与阅读不花钱；AI 每日摘要、翻译与定时简报在免费额度之外，需绑定自己的模型 API 密钥或按官方规则充值使用。
+* **封闭平台抓取限制**：对于必须登录或强防爬的封闭内容平台，即使配合社区规则也可能存在仅显示摘要或偶发断更的情况，无法完全替代原平台。
+* **警惕信息过载**：建议初期精选 10–20 个核心信源，定期清理长期不看的频道，避免重新陷入&quot;上千条未读&quot;的焦虑。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:35 把分散全网的关注收进一个窗口
+02:26 刷长文翻译跟避坑实测
+05:00 谁值得装谁直接绕道
+
+# 【好物专题】把关注的内容收进一个干净窗口、告别算法投喂：开源信息阅读器 Folo
+
+本期介绍的实用工具是 Folo（原名 Follow，GitHub 开源的新一代信息流阅读器，支持 Windows、macOS、Linux、iOS、Android 及网页端，基础阅读与多端同步完全免费、无广告）。
+
+* **官方网站（全平台下载）**：[Folo 官网](https://folo.is/)
+* **GitHub 开源仓库**：[RSSNext/Folo](https://github.com/RSSNext/Folo)
+
+**适用场景**：
+
+* 把散落在博客、新闻站、Newsletter、播客、视频频道及部分社交平台的关注内容汇总到同一条干净时间线，告别首页算法推荐与弹窗干扰
+* 针对文章、图片、视频和音频提供专属阅读排版，并支持电脑与手机实时同步阅读进度和收藏
+* 利用内置的 AI 每日摘要、双语对照翻译与自然语音朗读，快速消化大量未读更新，并一键转发至 Obsidian、Readwise 等常用笔记工具
+
+**注意事项**：
+
+* **AI 功能额度边界**：软件本身开源免费、无广告，基础订阅与阅读不花钱；AI 每日摘要、翻译与定时简报在免费额度之外，需绑定自己的模型 API 密钥或按官方规则充值使用。
+* **封闭平台抓取限制**：对于必须登录或强防爬的封闭内容平台，即使配合社区规则也可能存在仅显示摘要或偶发断更的情况，无法完全替代原平台。
+* **警惕信息过载**：建议初期精选 10–20 个核心信源，定期清理长期不看的频道，避免重新陷入&quot;上千条未读&quot;的焦虑。</itunes:summary>
+      <pubDate>Wed, 16 Dec 2026 05:13:01 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-16-haowu</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-16-haowu.mp3" length="6383729" type="audio/mpeg" />
+      <itunes:duration>00:06:19</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】迈阿密G20首日谈大单也谈AI护栏、美股科技领跌与麦当劳被全网催改老装修</title>
       <description>【本期章节】

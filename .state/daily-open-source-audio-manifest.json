@@ -126,5 +126,13 @@
     "duration_sec": 495,
     "backend": "github-release",
     "release_tag": "episodes-audio"
+  },
+  "2026-12-16-haowu": {
+    "filename": "2026-12-16-haowu.mp3",
+    "url": "https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-16-haowu.mp3",
+    "size": 6383729,
+    "duration_sec": 379,
+    "backend": "github-release",
+    "release_tag": "episodes-audio"
   }
 }
