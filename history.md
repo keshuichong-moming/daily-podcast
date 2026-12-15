@@ -151,3 +151,9 @@
 
 ## 2026-12-16-haowu 【好物专题】把关注的内容收进一个干净窗口、告别算法投喂：开源信息阅读器 Folo
 * 项目：RSSNext/Folo（https://github.com/RSSNext/Folo）— 开源免费的跨平台信息流阅读器，聚合文章、播客、视频与社交动态并支持 AI 摘要、双语翻译及多端同步，帮助用户摆脱平台算法干扰。
+
+## 2026-12-16-kuaibao 【每日快报】俄乌三千四百人最大换俘、道指重挫近八百点与首款抽血查多癌获批
+* 热点：俄乌12月15日至16日在白俄罗斯推进开战以来最大规模3400人战俘交换；迈阿密G20峰会闭幕日欧洲就乌克兰议题与俄方交锋，中美以私人晚宴维系沟通（https://www.theguardian.com/world/2026/dec/15/russia-ukraine-prisoner-exchange）
+* 热点：12月15日隔夜美股连跌两天，道指重挫786点（-1.62%）、标普500跌1.30%，甲骨文云业务大涨但现金流承压带崩AI情绪；A股小幅分化、央行投放9000亿逆回购，WTI原油跌至76美元创四个月新低（https://aroundprague.cz/en/news/us/why-the-stock-market-fell-today-dow-drops-786-points-s-p-500-slips-1-30-as）
+* 热点：美国FDA正式批准GRAIL旗下多癌种血液早筛检测Galleri成为全球首款获批同类产品，自费价下调至799美元但不可替代常规体检（https://www.fda.gov/medical-devices/recently-approved-devices/galleri-p260005）
+* 热点：MIT团队利用NASA卫星发现孟菲斯超大规模AI数据中心临时燃气轮机氮氧化物排放达永久许可预期19倍；尼尔森报告显示韩国美妆全球广告投放暴涨23倍（https://www.ibtimes.co.uk/mit-study-space-x-colossus-2-emissions-1838887）
