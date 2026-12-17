@@ -142,5 +142,21 @@
     "duration_sec": 413,
     "backend": "github-release",
     "release_tag": "episodes-audio"
+  },
+  "2026-12-17-haowu": {
+    "filename": "2026-12-17-haowu.mp3",
+    "url": "https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-17-haowu.mp3",
+    "size": 6487909,
+    "duration_sec": 385,
+    "backend": "github-release",
+    "release_tag": "episodes-audio"
+  },
+  "2026-12-17-kuaibao": {
+    "filename": "2026-12-17-kuaibao.mp3",
+    "url": "https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-17-kuaibao.mp3",
+    "size": 6660477,
+    "duration_sec": 396,
+    "backend": "github-release",
+    "release_tag": "episodes-audio"
   }
 }

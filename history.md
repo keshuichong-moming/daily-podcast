@@ -157,3 +157,12 @@
 * 热点：12月15日隔夜美股连跌两天，道指重挫786点（-1.62%）、标普500跌1.30%，甲骨文云业务大涨但现金流承压带崩AI情绪；A股小幅分化、央行投放9000亿逆回购，WTI原油跌至76美元创四个月新低（https://aroundprague.cz/en/news/us/why-the-stock-market-fell-today-dow-drops-786-points-s-p-500-slips-1-30-as）
 * 热点：美国FDA正式批准GRAIL旗下多癌种血液早筛检测Galleri成为全球首款获批同类产品，自费价下调至799美元但不可替代常规体检（https://www.fda.gov/medical-devices/recently-approved-devices/galleri-p260005）
 * 热点：MIT团队利用NASA卫星发现孟菲斯超大规模AI数据中心临时燃气轮机氮氧化物排放达永久许可预期19倍；尼尔森报告显示韩国美妆全球广告投放暴涨23倍（https://www.ibtimes.co.uk/mit-study-space-x-colossus-2-emissions-1838887）
+
+## 2026-12-17-haowu 【好物专题】跨平台无限同步、彻底告别"忘记密码"：开源免费密码管家 Bitwarden
+* 项目：bitwarden/clients（https://github.com/bitwarden/clients）— 开源免费的跨平台密码管理器，免费版支持无限密码存储、无限设备端到端加密同步、自动生成填充及双人共享，解决跨系统密码割裂与撞库隐患。
+
+## 2026-12-17-kuaibao 【每日快报】印度一周连签欧美加三份大单、美股抹平全年涨幅与修图软件上线关闭AI开关
+* 热点：印度12月16日与欧盟签署全面自贸协定，一周内连签美欧加三份重大贸易协议；台积电选定美国得州建226亿美元芯片厂，苹果发货首批美国本土组装Mac mini（https://indianexpress.com/article/explained/explained-economics/india-trade-deals-us-eu-canada-trade-policy-shift-11008932/）
+* 热点：美国11月核心PPI环比涨0.4%超预期、纽约联储主席称通胀达标或拖至2029年，美股道指与纳斯达克双双抹平2026全年涨幅、标普500进入技术性回调，比特币跌破4.4万美元、黄金回落至3660美元附近；12月16日A股创业板指逆势涨1.29%（https://247wallst.com/investing/2026/12/16/the-dow-and-nasdaq-have-now-wiped-out-all-of-their-2026-gains/）
+* 热点：欧盟27国合格多数投票通过特斯拉辅助驾驶系统全欧盟通行许可，成首家获全欧盟统一放行的车企（https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/）
+* 热点：Adobe在新版Photoshop与Lightroom上线一键关闭生成式AI功能总开关引热议；阿玛尼接近向欧莱雅等出让15%股权（https://www.techradar.com/computing/creative-software/while-tech-companies-are-busy-forcing-ai-into-everything-adobe-just-gave-photoshop-users-an-ai-off-switch）
