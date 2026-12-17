@@ -166,3 +166,9 @@
 * 热点：美国11月核心PPI环比涨0.4%超预期、纽约联储主席称通胀达标或拖至2029年，美股道指与纳斯达克双双抹平2026全年涨幅、标普500进入技术性回调，比特币跌破4.4万美元、黄金回落至3660美元附近；12月16日A股创业板指逆势涨1.29%（https://247wallst.com/investing/2026/12/16/the-dow-and-nasdaq-have-now-wiped-out-all-of-their-2026-gains/）
 * 热点：欧盟27国合格多数投票通过特斯拉辅助驾驶系统全欧盟通行许可，成首家获全欧盟统一放行的车企（https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/）
 * 热点：Adobe在新版Photoshop与Lightroom上线一键关闭生成式AI功能总开关引热议；阿玛尼接近向欧莱雅等出让15%股权（https://www.techradar.com/computing/creative-software/while-tech-companies-are-busy-forcing-ai-into-everything-adobe-just-gave-photoshop-users-an-ai-off-switch）
+
+## 2026-12-18-kuaibao 【每日快报】英欧央行同日分道扬镳、纳指暴涨逾4%与美国拟推芯片"远程变砖"新规
+* 热点：12月17日超级央行周英欧分道扬镳，欧洲央行加息25个基点（存款利率升至2.75%），英国央行5比4胶着投票意外维持利率在4%不变（https://www.clickorlando.com/business/2026/12/17/european-central-bank-raises-rates-by-a-quarter-point-to-contain-inflation-from-iran-war/）
+* 热点：12月17日隔夜美股暴力反弹，纳斯达克大涨4.1%（+971点）、英伟达飙升逾10%领涨芯片股，WTI原油重回81美元上方、黄金返3700美元之上；A股12月17日平稳分化，创业板指微涨0.31%（https://www.kare11.com/article/syndication/associatedpress/how-major-us-stock-indexes-fared-thursday-12172026/616-6d313a50-9fd3-44b6-a984-fae005abe3c9）
+* 热点：美国商务部长卢特尼克听证会放话预计一个月内出台新规，要求科技公司对走私入华的高端AI芯片远程"变砖"（https://www.businessinsider.com/howard-lutnick-remote-gpu-kill-switch-brick-china-2026-12）
+* 热点：年底各类App扎堆弹窗推送"年度总结（Wrapped）"引发海外全网吐槽，科技媒体同步盘点2026年悄然停服退场的科技产品（https://mashable.com/life/wrapped-end-of-year-roundups-are-out-of-control）
