@@ -175,3 +175,9 @@
 
 ## 2026-12-19-haowu 【好物专题】彻底免费、不限张数、断网也能画流程图：开源神器 draw.io 桌面版
 * 项目：jgraph/drawio-desktop（https://github.com/jgraph/drawio-desktop）— 开源免费的跨平台离线流程图与架构图桌面工具，无水印不限张数且无需账号，支持把可编辑数据嵌入导出图片方便日后修改。
+
+## 2026-12-19-kuaibao 【每日快报】日本加息创31年新高、欧盟重罚TikTok 19亿欧元与Netflix拿下世界杯转播权
+* 热点：日本央行12月18日加息25个基点至约1.5%创1995年以来31年新高，但受美日利差压制日元仍徘徊于161附近（https://www.washingtonpost.com/business/2026/12/17/boj-japan-yen-rate-economy/8c8b3a3e-fa90-11f1-bec4-04625276562d_story.html）
+* 热点：12月18日隔夜美股两连涨收官，道指再涨600点、标普500站上7301点，苹果领跑2026大型科技股；支付巨头Block因放松反洗钱审查被罚近10亿美元（https://www.kvue.com/article/syndication/associatedpress/how-major-us-stock-indexes-fared-friday-12182026/616-a616f250-6535-435a-a2e2-537d734e037f）
+* 热点：欧盟以"令人上瘾的设计"对TikTok开出19亿欧元创纪录罚单，点名要求整改无限下滑与自动播放功能（https://apnews.com/video/tiktok-fined-1-9-billion-euros-as-eu-targets-features-that-keep-users-scrolling-5b7848c932c34210beec45c478b05fc9）
+* 热点：FIFA官宣Netflix以约37.5亿至40亿美元拿下2030与2034两届男足世界杯美国转播权，引发体育赛事全面会员付费化热议（https://www.pbs.org/newshour/nation/fifa-announces-netflix-wins-u-s-broadcast-rights-to-the-2030-and-2034-mens-world-cups）
