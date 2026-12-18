@@ -172,3 +172,6 @@
 * 热点：12月17日隔夜美股暴力反弹，纳斯达克大涨4.1%（+971点）、英伟达飙升逾10%领涨芯片股，WTI原油重回81美元上方、黄金返3700美元之上；A股12月17日平稳分化，创业板指微涨0.31%（https://www.kare11.com/article/syndication/associatedpress/how-major-us-stock-indexes-fared-thursday-12172026/616-6d313a50-9fd3-44b6-a984-fae005abe3c9）
 * 热点：美国商务部长卢特尼克听证会放话预计一个月内出台新规，要求科技公司对走私入华的高端AI芯片远程"变砖"（https://www.businessinsider.com/howard-lutnick-remote-gpu-kill-switch-brick-china-2026-12）
 * 热点：年底各类App扎堆弹窗推送"年度总结（Wrapped）"引发海外全网吐槽，科技媒体同步盘点2026年悄然停服退场的科技产品（https://mashable.com/life/wrapped-end-of-year-roundups-are-out-of-control）
+
+## 2026-12-19-haowu 【好物专题】彻底免费、不限张数、断网也能画流程图：开源神器 draw.io 桌面版
+* 项目：jgraph/drawio-desktop（https://github.com/jgraph/drawio-desktop）— 开源免费的跨平台离线流程图与架构图桌面工具，无水印不限张数且无需账号，支持把可编辑数据嵌入导出图片方便日后修改。
