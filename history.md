@@ -181,3 +181,6 @@
 * 热点：12月18日隔夜美股两连涨收官，道指再涨600点、标普500站上7301点，苹果领跑2026大型科技股；支付巨头Block因放松反洗钱审查被罚近10亿美元（https://www.kvue.com/article/syndication/associatedpress/how-major-us-stock-indexes-fared-friday-12182026/616-a616f250-6535-435a-a2e2-537d734e037f）
 * 热点：欧盟以"令人上瘾的设计"对TikTok开出19亿欧元创纪录罚单，点名要求整改无限下滑与自动播放功能（https://apnews.com/video/tiktok-fined-1-9-billion-euros-as-eu-targets-features-that-keep-users-scrolling-5b7848c932c34210beec45c478b05fc9）
 * 热点：FIFA官宣Netflix以约37.5亿至40亿美元拿下2030与2034两届男足世界杯美国转播权，引发体育赛事全面会员付费化热议（https://www.pbs.org/newshour/nation/fifa-announces-netflix-wins-u-s-broadcast-rights-to-the-2030-and-2034-mens-world-cups）
+
+## 2026-12-20-haowu 【好物专题】不交网盘会员费、两台电脑自动同步文件夹：开源神器 Syncthing
+* 项目：syncthing/syncthing（https://github.com/syncthing/syncthing）— 开源免费的跨平台点对点文件同步工具，无需账号与第三方网盘服务器，支持加密直连同步、无容量限制及文件历史版本管理。
