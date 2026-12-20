@@ -184,3 +184,6 @@
 
 ## 2026-12-20-haowu 【好物专题】不交网盘会员费、两台电脑自动同步文件夹：开源神器 Syncthing
 * 项目：syncthing/syncthing（https://github.com/syncthing/syncthing）— 开源免费的跨平台点对点文件同步工具，无需账号与第三方网盘服务器，支持加密直连同步、无容量限制及文件历史版本管理。
+
+## 2026-12-21-haowu 【好物专题】年底清硬盘别交查重过路费：开源免费的离线重复文件清理神器 Czkawka / Krokiet
+* 项目：qarmin/czkawka（https://github.com/qarmin/czkawka）— 开源免费、纯离线高速运行的跨平台重复文件与相似图片清理工具（新版官方推荐界面 Krokiet），支持缓存加速、移至回收站及十余项硬盘整理功能。
