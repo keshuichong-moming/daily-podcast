@@ -9,13 +9,54 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Mon, 21 Dec 2026 05:22:25 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 06:15:44 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【每日快报】2026-12-21（周一·冬至）：联合国65年首现看守秘书长｜尊界2.5万辆召回定责｜科技巨头天价安保费</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:29 今日速览
+01:12 联合国罕见迎看守掌门
+02:14 圣诞周大考与金价回调
+03:16 尊界调查定责与召回
+04:21 大佬安保费与高校体育变法
+05:40 三十秒带走三句话
+
+# 【每日快报】2026-12-21（周一·冬至）：联合国65年首现看守秘书长｜尊界2.5万辆召回定责｜科技巨头天价安保费
+
+* **国际｜联合国65年来首现看守秘书长**：现任秘书长古特雷斯任期将于 2026 年 12 月 31 日届满，安理会历经 11 轮非正式摸底投票仍无法弥合五常分歧，决定自 2027 年 1 月 1 日起任命临时看守秘书长（负责管理战略的副秘书长 Catherine Pollard 为最热门人选），系 1961 年以来首次。参考：[CGTN](https://newsaf.cgtn.com/news/2026-12-20/UN-set-to-appoint-interim-secretary-general-amid-leadership-deadlock-1T1Q2HT0Txm/p.html)、[Chosun Ilbo](https://www.chosun.com/english/world-en/2026/12/20/PLSFMII35ZH2NNIZGAD6NFJ4DE/)、[Kyiv Independent](https://kyivindependent.com/un-security-council-to-appoint-caretaker-after-failing-to-agree-on-new-secretary-general-diplomats-say/)。
+* **财经｜圣诞缩短周迎 PCE 与 LPR 检验，金价回调**：周一盘前标普 500 期货报 7,372.00（+1.53%）、纳斯达克 100 期货报 28,118.25（+1.63%）、道指期货报 50,003.00（+1.29%），VIX 跌 14.67% 至 17.39；美债 10 年期收益率逼近 4.99%，黄金回调 1.59% 至 3,675.10 美元/盎司，WTI 原油约 81.60 美元、布伦特约 87.80 美元。本周重点关注美国核心 PCE 通胀数据与 12 月 21 日中国 LPR 报价；证监会 20 日重申推动资本市场稳定健康发展。参考：[MarketPlayerPro](https://marketplayerpro.com/newsletter/2026-12-20?lang=en)、[新浪财经](https://finance.sina.com.cn/headline/2026-12-20/doc-inketqqe9248807.shtml?froms=pccs)。
+* **产业｜三部门通报尊界 V800 调查结果，江淮召回 25,321 辆**：工信部、中央网信办、市场监管总局联合调查组通报，尊界 V800 制动踏板总成支架断裂系同平台修改方案时未充分评估承载能力、导致结构强度设计存在缺陷（排除材料、制造工艺与老化因素）。江淮汽车致歉并备案召回尊界 S800、V800、V680 共计 25,321 辆，免费更换优化后总成并提供制动系统终身质保。参考：[求是网](https://www.qstheory.cn/20261220/55b0f61a03224085af99305fdb3766a0/c.html)、[新浪财经](https://cj.sina.cn/articles/view/4018301426/ef8269f207201k7vd?vt=4)、[凤凰网科技](https://tech.ifeng.com/c/8yx1l6Xtq2o)。
+* **商业｜硅谷科技巨头高管安保账单暴涨**：《财富》12 月 20 日报道，90 家大市值美企中 44.4% 在 2025 年为 CEO 提供私人安保；Meta 为扎克伯格支出 2,510 万美元安保及出行费（名义年薪 1 美元），特斯拉为马斯克支出 480 万美元（高于 2024 年的 280 万美元），苹果 2025 财年为库克安排约 168 万美元安保及专机费。参考：[Fortune](https://fortune.com/2026/12/20/tech-ceo-security-costs-zuckerberg-musk-huang/)、[TokenPost](https://www.tokenpost.com/news/business/79110)。
+* **体坛与政策｜美国国会通过《保护大学体育法案》送交特朗普**：允许高校每年额外投入 2,750 万美元留住运动员、收紧校外金主 NIL 挖角并规定 5 年参赛资格及 1 次免罚转学；但 2029 年起限制一级联赛国际运动员比例不超过 20% 的条款引发两党与高校教练强烈争议。参考：[PBS News](https://www.pbs.org/newshour/politics/congress-approves-sweeping-overhaul-of-college-sports-sending-it-to-trump)、[Los Angeles Times](https://www.latimes.com/sports/story/2026-12-19/congress-approves-sweeping-overhaul-of-college-sports)、[MPR News](https://www.mprnews.org/story/2026/12/20/congress-approves-sweeping-overhaul-of-college-sports-sending-it-to-trump)。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:29 今日速览
+01:12 联合国罕见迎看守掌门
+02:14 圣诞周大考与金价回调
+03:16 尊界调查定责与召回
+04:21 大佬安保费与高校体育变法
+05:40 三十秒带走三句话
+
+# 【每日快报】2026-12-21（周一·冬至）：联合国65年首现看守秘书长｜尊界2.5万辆召回定责｜科技巨头天价安保费
+
+* **国际｜联合国65年来首现看守秘书长**：现任秘书长古特雷斯任期将于 2026 年 12 月 31 日届满，安理会历经 11 轮非正式摸底投票仍无法弥合五常分歧，决定自 2027 年 1 月 1 日起任命临时看守秘书长（负责管理战略的副秘书长 Catherine Pollard 为最热门人选），系 1961 年以来首次。参考：[CGTN](https://newsaf.cgtn.com/news/2026-12-20/UN-set-to-appoint-interim-secretary-general-amid-leadership-deadlock-1T1Q2HT0Txm/p.html)、[Chosun Ilbo](https://www.chosun.com/english/world-en/2026/12/20/PLSFMII35ZH2NNIZGAD6NFJ4DE/)、[Kyiv Independent](https://kyivindependent.com/un-security-council-to-appoint-caretaker-after-failing-to-agree-on-new-secretary-general-diplomats-say/)。
+* **财经｜圣诞缩短周迎 PCE 与 LPR 检验，金价回调**：周一盘前标普 500 期货报 7,372.00（+1.53%）、纳斯达克 100 期货报 28,118.25（+1.63%）、道指期货报 50,003.00（+1.29%），VIX 跌 14.67% 至 17.39；美债 10 年期收益率逼近 4.99%，黄金回调 1.59% 至 3,675.10 美元/盎司，WTI 原油约 81.60 美元、布伦特约 87.80 美元。本周重点关注美国核心 PCE 通胀数据与 12 月 21 日中国 LPR 报价；证监会 20 日重申推动资本市场稳定健康发展。参考：[MarketPlayerPro](https://marketplayerpro.com/newsletter/2026-12-20?lang=en)、[新浪财经](https://finance.sina.com.cn/headline/2026-12-20/doc-inketqqe9248807.shtml?froms=pccs)。
+* **产业｜三部门通报尊界 V800 调查结果，江淮召回 25,321 辆**：工信部、中央网信办、市场监管总局联合调查组通报，尊界 V800 制动踏板总成支架断裂系同平台修改方案时未充分评估承载能力、导致结构强度设计存在缺陷（排除材料、制造工艺与老化因素）。江淮汽车致歉并备案召回尊界 S800、V800、V680 共计 25,321 辆，免费更换优化后总成并提供制动系统终身质保。参考：[求是网](https://www.qstheory.cn/20261220/55b0f61a03224085af99305fdb3766a0/c.html)、[新浪财经](https://cj.sina.cn/articles/view/4018301426/ef8269f207201k7vd?vt=4)、[凤凰网科技](https://tech.ifeng.com/c/8yx1l6Xtq2o)。
+* **商业｜硅谷科技巨头高管安保账单暴涨**：《财富》12 月 20 日报道，90 家大市值美企中 44.4% 在 2025 年为 CEO 提供私人安保；Meta 为扎克伯格支出 2,510 万美元安保及出行费（名义年薪 1 美元），特斯拉为马斯克支出 480 万美元（高于 2024 年的 280 万美元），苹果 2025 财年为库克安排约 168 万美元安保及专机费。参考：[Fortune](https://fortune.com/2026/12/20/tech-ceo-security-costs-zuckerberg-musk-huang/)、[TokenPost](https://www.tokenpost.com/news/business/79110)。
+* **体坛与政策｜美国国会通过《保护大学体育法案》送交特朗普**：允许高校每年额外投入 2,750 万美元留住运动员、收紧校外金主 NIL 挖角并规定 5 年参赛资格及 1 次免罚转学；但 2029 年起限制一级联赛国际运动员比例不超过 20% 的条款引发两党与高校教练强烈争议。参考：[PBS News](https://www.pbs.org/newshour/politics/congress-approves-sweeping-overhaul-of-college-sports-sending-it-to-trump)、[Los Angeles Times](https://www.latimes.com/sports/story/2026-12-19/congress-approves-sweeping-overhaul-of-college-sports)、[MPR News](https://www.mprnews.org/story/2026/12/20/congress-approves-sweeping-overhaul-of-college-sports-sending-it-to-trump)。</itunes:summary>
+      <pubDate>Mon, 21 Dec 2026 06:15:44 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-21-kuaibao</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-21-kuaibao.mp3" length="6371826" type="audio/mpeg" />
+      <itunes:duration>00:06:18</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【好物专题】年底清硬盘别交查重过路费：开源免费的离线重复文件清理神器 Czkawka / Krokiet</title>
       <description>【本期章节】
