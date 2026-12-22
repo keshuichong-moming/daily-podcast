@@ -9,13 +9,72 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Tue, 22 Dec 2026 06:15:38 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 05:20:06 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】大视频发不出去？开源老牌本地视频瘦身神器 HandBrake</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:36 视频太大发不出去靠它瘦身
+01:52 参数看着吓人但新手有捷径
+04:20 谁闭眼装谁直接绕道
+
+# 【好物专题】大视频发不出去？开源老牌本地视频瘦身神器 HandBrake
+
+本期介绍的实用工具是 **HandBrake**（开源免费、社区志愿维护超过二十年的跨平台视频转码与压缩工具，支持 Windows、macOS 与 Linux，完全本地离线处理、无水印、无账号、无广告）。
+
+* **唯一官方网站与下载页**：[HandBrake 官网](https://handbrake.fr/)
+* **GitHub 开源仓库**：[HandBrake/HandBrake](https://github.com/HandBrake/HandBrake)
+* **官方版本发布页（2026 年 12 月持续更新）**：[HandBrake Releases](https://github.com/HandBrake/HandBrake/releases)
+
+**适用场景**：
+
+* 给手机拍摄的 4K 视频、会议长录屏或教学演示&quot;挤水分&quot;瘦身，大幅缩小体积以便通过聊天软件、邮件或网盘分享，且保留良好清晰度
+* 与此前介绍过的无损快剪工具 LosslessCut 形成互补：先无损掐头去尾剪短，再用 HandBrake 压缩体积；内置现成预设（如 Social、Fast 1080p）及**短片预览**功能，避免盲等压废
+* 支持队列批量处理及硬件加速编码（Intel QSV、NVIDIA NVENC、AMD VCN、Apple VideoToolbox），显著缩短压制时间并降低风扇噪音
+
+**注意事项**：
+
+* **认准官方下载渠道**：网络上存在不少第三方修改版或捆绑软件的镜像站，请务必仅从 handbrake.fr 或官方 GitHub Releases 下载安装包。
+* **输出格式与功能边界**：仅支持导出 MP4、MKV、WebM 三种视频容器，不支持导出 AVI 或单独提取纯音频文件（如 MP3）；不支持直接读取带防拷贝保护的商业 DVD/蓝光光盘。
+* **上手门槛与硬件需求**：界面选项较多，新手直接选用内置预设并开启硬件加速即可，无需手动调整 RF 等参数。处理 HD 视频建议 16 GB 内存、4K 视频建议 32 GB 内存；新版 Windows 客户端需配合 .NET 10 Desktop Runtime 使用。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:36 视频太大发不出去靠它瘦身
+01:52 参数看着吓人但新手有捷径
+04:20 谁闭眼装谁直接绕道
+
+# 【好物专题】大视频发不出去？开源老牌本地视频瘦身神器 HandBrake
+
+本期介绍的实用工具是 **HandBrake**（开源免费、社区志愿维护超过二十年的跨平台视频转码与压缩工具，支持 Windows、macOS 与 Linux，完全本地离线处理、无水印、无账号、无广告）。
+
+* **唯一官方网站与下载页**：[HandBrake 官网](https://handbrake.fr/)
+* **GitHub 开源仓库**：[HandBrake/HandBrake](https://github.com/HandBrake/HandBrake)
+* **官方版本发布页（2026 年 12 月持续更新）**：[HandBrake Releases](https://github.com/HandBrake/HandBrake/releases)
+
+**适用场景**：
+
+* 给手机拍摄的 4K 视频、会议长录屏或教学演示&quot;挤水分&quot;瘦身，大幅缩小体积以便通过聊天软件、邮件或网盘分享，且保留良好清晰度
+* 与此前介绍过的无损快剪工具 LosslessCut 形成互补：先无损掐头去尾剪短，再用 HandBrake 压缩体积；内置现成预设（如 Social、Fast 1080p）及**短片预览**功能，避免盲等压废
+* 支持队列批量处理及硬件加速编码（Intel QSV、NVIDIA NVENC、AMD VCN、Apple VideoToolbox），显著缩短压制时间并降低风扇噪音
+
+**注意事项**：
+
+* **认准官方下载渠道**：网络上存在不少第三方修改版或捆绑软件的镜像站，请务必仅从 handbrake.fr 或官方 GitHub Releases 下载安装包。
+* **输出格式与功能边界**：仅支持导出 MP4、MKV、WebM 三种视频容器，不支持导出 AVI 或单独提取纯音频文件（如 MP3）；不支持直接读取带防拷贝保护的商业 DVD/蓝光光盘。
+* **上手门槛与硬件需求**：界面选项较多，新手直接选用内置预设并开启硬件加速即可，无需手动调整 RF 等参数。处理 HD 视频建议 16 GB 内存、4K 视频建议 32 GB 内存；新版 Windows 客户端需配合 .NET 10 Desktop Runtime 使用。</itunes:summary>
+      <pubDate>Wed, 23 Dec 2026 05:20:06 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-23-haowu</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-23-haowu.mp3" length="5649468" type="audio/mpeg" />
+      <itunes:duration>00:05:33</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】2026-12-22（周二）：OpenAI急关&quot;办婚礼&quot;失控模型｜铜价破1.2万美元｜美禁预测市场赌战争死亡</title>
       <description>【本期章节】
