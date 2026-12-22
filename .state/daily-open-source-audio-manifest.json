@@ -230,5 +230,13 @@
     "duration_sec": 333,
     "backend": "github-release",
     "release_tag": "episodes-audio"
+  },
+  "2026-12-23-kuaibao": {
+    "filename": "2026-12-23-kuaibao.mp3",
+    "url": "https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-23-kuaibao.mp3",
+    "size": 6222064,
+    "duration_sec": 369,
+    "backend": "github-release",
+    "release_tag": "episodes-audio"
   }
 }
