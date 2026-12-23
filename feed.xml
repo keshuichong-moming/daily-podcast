@@ -9,13 +9,72 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Wed, 23 Dec 2026 06:12:56 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 05:38:18 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】一个书架通吃全格式电子书：开源跨平台阅读管家 Koodo Reader</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:36 一个书架通吃全格式电子书
+02:21 免费版够用但云同步要看账单
+04:00 谁闭眼装谁用自带就够
+
+# 【好物专题】一个书架通吃全格式电子书：开源跨平台阅读管家 Koodo Reader
+
+本期介绍的实用工具是 Koodo Reader（开源跨平台的现代电子书阅读与管理软件，支持 Windows、macOS、Linux、Android、iOS 与网页端，本地核心阅读功能免费开源、无广告、无隐私追踪）。
+
+* **官方网站与定价说明**：[Koodo Reader Pricing](https://koodoreader.com/en/pricing)
+* **GitHub 开源仓库**：[koodo-reader/koodo-reader](https://github.com/koodo-reader/koodo-reader)
+* **版本更新日志（持续更新至 2026 年底）**：[Koodo Reader Releases](https://github.com/koodo-reader/koodo-reader/releases)
+
+**适用场景**：
+
+* 几乎通吃常见无加密电子书与文档格式：EPUB、PDF、无 DRM 的 MOBI/AZW3、TXT、漫画包（CBR/CBZ）、Word/PPT/Markdown/HTML，以及中文学术常见的 CAJ（导入时自动转换）与 OFD 格式
+* 界面清爽现代，支持单页/双页/连续滚动、护眼深色主题、朗读听书（TTS）、本地离线词典（MDX/StarDict 等）以及读书统计
+* 支持书签、高亮与笔记一键导出为 Markdown、HTML、TXT、PDF、CSV 等通用格式，方便二次整理到个人知识库
+
+**注意事项**：
+
+* **免费与进阶版边界**：桌面端本地阅读、书架管理与笔记导出免费；多端云盘自动同步等进阶功能需订阅 Pro（官网页面目前标注限时年费 **$4.99 / 年**）。
+* **不支持加密正版书（DRM）**：仅支持无 DRM 限制的电子书文件，各厂商书城锁定的加密书籍无法导入。
+* **体积与自定义 AI 成本**：基于 Electron 框架构建且功能丰富，内存占用与设置复杂度高于极简轻量阅读器；自定义 AI 翻译、词典与总结功能需自行配置模型 API 并承担相应费用。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:36 一个书架通吃全格式电子书
+02:21 免费版够用但云同步要看账单
+04:00 谁闭眼装谁用自带就够
+
+# 【好物专题】一个书架通吃全格式电子书：开源跨平台阅读管家 Koodo Reader
+
+本期介绍的实用工具是 Koodo Reader（开源跨平台的现代电子书阅读与管理软件，支持 Windows、macOS、Linux、Android、iOS 与网页端，本地核心阅读功能免费开源、无广告、无隐私追踪）。
+
+* **官方网站与定价说明**：[Koodo Reader Pricing](https://koodoreader.com/en/pricing)
+* **GitHub 开源仓库**：[koodo-reader/koodo-reader](https://github.com/koodo-reader/koodo-reader)
+* **版本更新日志（持续更新至 2026 年底）**：[Koodo Reader Releases](https://github.com/koodo-reader/koodo-reader/releases)
+
+**适用场景**：
+
+* 几乎通吃常见无加密电子书与文档格式：EPUB、PDF、无 DRM 的 MOBI/AZW3、TXT、漫画包（CBR/CBZ）、Word/PPT/Markdown/HTML，以及中文学术常见的 CAJ（导入时自动转换）与 OFD 格式
+* 界面清爽现代，支持单页/双页/连续滚动、护眼深色主题、朗读听书（TTS）、本地离线词典（MDX/StarDict 等）以及读书统计
+* 支持书签、高亮与笔记一键导出为 Markdown、HTML、TXT、PDF、CSV 等通用格式，方便二次整理到个人知识库
+
+**注意事项**：
+
+* **免费与进阶版边界**：桌面端本地阅读、书架管理与笔记导出免费；多端云盘自动同步等进阶功能需订阅 Pro（官网页面目前标注限时年费 **$4.99 / 年**）。
+* **不支持加密正版书（DRM）**：仅支持无 DRM 限制的电子书文件，各厂商书城锁定的加密书籍无法导入。
+* **体积与自定义 AI 成本**：基于 Electron 框架构建且功能丰富，内存占用与设置复杂度高于极简轻量阅读器；自定义 AI 翻译、词典与总结功能需自行配置模型 API 并承担相应费用。</itunes:summary>
+      <pubDate>Thu, 24 Dec 2026 05:38:18 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-24-haowu</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-24-haowu.mp3" length="5408079" type="audio/mpeg" />
+      <itunes:duration>00:05:18</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】2026-12-23（周三）：美芯片法案331:0全票过关｜苹果急补高危零日漏洞｜软件漏洞致空客双发熄火</title>
       <description>【本期章节】
