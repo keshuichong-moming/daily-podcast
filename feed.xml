@@ -9,13 +9,52 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Fri, 25 Dec 2026 05:31:28 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 06:25:00 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【每日快报】2026-12-25（周五·圣诞节）：中美贸易休战再延半年｜荷兰禁售Meta智能眼镜｜美股两连涨收官</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:15 今日速览
+00:53 中美贸易休战再延半年
+02:09 平安夜美股连涨黄金反弹
+03:29 荷兰法院禁售智能眼镜
+04:50 圣诞吃胖要被球队罚款
+05:59 三十秒带走三句话
+
+# 【每日快报】2026-12-25（周五·圣诞节）：中美贸易休战再延半年｜荷兰禁售Meta智能眼镜｜美股两连涨收官
+
+* **国际与经贸｜中美贸易休战再延 6 个月；俄乌圣诞 48 小时临时停火生效**：美方 12 月 23 日宣布、中国商务部 12 月 24 日确认，双方将原定 2027 年 1 月 10 日到期的贸易休战协议再延长半年至明年 7 月，在美芯片出口管制法案悬而未决之际释放稳关税预期信号；同日美国斡旋的俄乌三轮 48 小时节日停火首轮生效，但停火前夕俄军空袭致乌克兰多地伤亡断电、首日双方互指零星违规。参考：[The Guardian](https://www.theguardian.com/us-news/2026/dec/24/first-thing-us-china-trade-truce-extended-ai-chip-tension-nvidia)、[Fortune](https://fortune.com/2026/12/24/us-china-trade-truce-extended-july-2027-congress-chip-bills/)、[Global News / AP](https://globalnews.ca/news/12205598/us-china-trade-truce-extension/)、[CBS News](https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia/)、[Kyiv Independent](https://kyivindependent.com/trumps-christmas-ceasefire-faces-1st-day-violations-as-ukraine-reports-russian-attacks/)。
+* **财经与市场｜平安夜美股全线收涨实现周线两连涨，黄金与 A 股同步回暖**：12 月 24 日美股缩短交易日收高，道指涨 0.9%（+432.69 点）报 50,539.15 点，标普 500 涨 0.7% 报 7,430.93 点，纳指涨 0.6% 报 25,187.15 点（周五圣诞节休市）；现货黄金反弹 56 美元至约 3,637 美元/盎司，布伦特原油微调至约 91.47 美元/桶，比特币回升至约 48,179 美元；12 月 24 日 A 股三大指数全线收涨（沪指 +0.14% 报 3,583.72 点、深成指 +0.39%、创业板指 +0.48%、科创 50 +1.35%），两市成交 1.20 万亿元。参考：[AP News](https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023)、[Fortune 黄金](https://fortune.com/article/current-price-of-gold-12-24-2026/)、[Fortune 原油](https://fortune.com/article/price-of-oil-12-24-2026/)、[Fortune 比特币](https://fortune.com/article/price-of-bitcoin-12-24-2026/)、[21世纪经济报道](https://m.21jingji.com/article/20261224/herald/247836507695232f8f594b37b7cfacc3.html)、[中国经济网](http://finance.ce.cn/stock/gsgdbd/202612/t20261224_3341126.shtml)。
+* **科技与监管｜荷兰法院紧急禁售 Meta 智能眼镜；奥特曼呼吁设美国联邦 AI 监管机构**：阿姆斯特丹法院 12 月 24 日裁定以侵犯个人隐私为由立即禁止 Meta（含 Ray-Ban/Oakley 联名款）摄像头智能眼镜在荷销售，并禁止在无合法依据下使用荷兰居民影像训练 AI，若 2027 年 1 月 18 日前未合规将处每日 10 万欧元（上限 1,000 万欧元）罚款；同日 OpenAI CEO 山姆·奥特曼称&quot;眼下是 AI 的紧要关头&quot;，呼吁美国联邦政府设立专门机构监管前沿模型。参考：[The Guardian 荷兰禁令](https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns)、[CASRAI 裁决详情](https://casrai.org/news/amsterdam-court-meta-smart-glasses-ai-training-ban-2026)、[The Guardian / AP 奥特曼](https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai)、[TechRadar](https://www.techradar.com/pro/this-is-an-urgent-moment-for-ai-openai-ceo-sam-altman-says-a-new-federal-agency-is-needed-to-help-regulate-ai-claims-security-requires-the-attention-of-the-federal-government)。
+* **体坛趣闻与热议｜NFL 球员圣诞大餐吃胖要挨球队罚款；NBA 雄鹿队违规绕工资帽遭重罚**：美联社 12 月 24 日报道引发外网热议——NFL 球员合同设有严格称重条款，节后归队超标将直接罚款，比尔队主力 Dion Dawkins 调侃&quot;想多吃就得备好支票本&quot;；同周 NBA 亦对密尔沃基雄鹿队绕开工资帽签合同开出重磅罚单（罚款 1,500 万美元、没收 2031 与 2032 年首轮签，总经理 Jon Horst 停薪停职）。参考：[Boston 25 News / AP](https://www.boston25news.com/sports/eat-too-much-during/FVGZVQGXOI2QNPVSUJLY2QCO34/)、[Inc.](https://www.inc.com/christophercason/the-milwaukee-bucks-just-paid-15-million-for-a-lesson-in-short-term-thinking/91459133)。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:15 今日速览
+00:53 中美贸易休战再延半年
+02:09 平安夜美股连涨黄金反弹
+03:29 荷兰法院禁售智能眼镜
+04:50 圣诞吃胖要被球队罚款
+05:59 三十秒带走三句话
+
+# 【每日快报】2026-12-25（周五·圣诞节）：中美贸易休战再延半年｜荷兰禁售Meta智能眼镜｜美股两连涨收官
+
+* **国际与经贸｜中美贸易休战再延 6 个月；俄乌圣诞 48 小时临时停火生效**：美方 12 月 23 日宣布、中国商务部 12 月 24 日确认，双方将原定 2027 年 1 月 10 日到期的贸易休战协议再延长半年至明年 7 月，在美芯片出口管制法案悬而未决之际释放稳关税预期信号；同日美国斡旋的俄乌三轮 48 小时节日停火首轮生效，但停火前夕俄军空袭致乌克兰多地伤亡断电、首日双方互指零星违规。参考：[The Guardian](https://www.theguardian.com/us-news/2026/dec/24/first-thing-us-china-trade-truce-extended-ai-chip-tension-nvidia)、[Fortune](https://fortune.com/2026/12/24/us-china-trade-truce-extended-july-2027-congress-chip-bills/)、[Global News / AP](https://globalnews.ca/news/12205598/us-china-trade-truce-extension/)、[CBS News](https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia/)、[Kyiv Independent](https://kyivindependent.com/trumps-christmas-ceasefire-faces-1st-day-violations-as-ukraine-reports-russian-attacks/)。
+* **财经与市场｜平安夜美股全线收涨实现周线两连涨，黄金与 A 股同步回暖**：12 月 24 日美股缩短交易日收高，道指涨 0.9%（+432.69 点）报 50,539.15 点，标普 500 涨 0.7% 报 7,430.93 点，纳指涨 0.6% 报 25,187.15 点（周五圣诞节休市）；现货黄金反弹 56 美元至约 3,637 美元/盎司，布伦特原油微调至约 91.47 美元/桶，比特币回升至约 48,179 美元；12 月 24 日 A 股三大指数全线收涨（沪指 +0.14% 报 3,583.72 点、深成指 +0.39%、创业板指 +0.48%、科创 50 +1.35%），两市成交 1.20 万亿元。参考：[AP News](https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023)、[Fortune 黄金](https://fortune.com/article/current-price-of-gold-12-24-2026/)、[Fortune 原油](https://fortune.com/article/price-of-oil-12-24-2026/)、[Fortune 比特币](https://fortune.com/article/price-of-bitcoin-12-24-2026/)、[21世纪经济报道](https://m.21jingji.com/article/20261224/herald/247836507695232f8f594b37b7cfacc3.html)、[中国经济网](http://finance.ce.cn/stock/gsgdbd/202612/t20261224_3341126.shtml)。
+* **科技与监管｜荷兰法院紧急禁售 Meta 智能眼镜；奥特曼呼吁设美国联邦 AI 监管机构**：阿姆斯特丹法院 12 月 24 日裁定以侵犯个人隐私为由立即禁止 Meta（含 Ray-Ban/Oakley 联名款）摄像头智能眼镜在荷销售，并禁止在无合法依据下使用荷兰居民影像训练 AI，若 2027 年 1 月 18 日前未合规将处每日 10 万欧元（上限 1,000 万欧元）罚款；同日 OpenAI CEO 山姆·奥特曼称&quot;眼下是 AI 的紧要关头&quot;，呼吁美国联邦政府设立专门机构监管前沿模型。参考：[The Guardian 荷兰禁令](https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns)、[CASRAI 裁决详情](https://casrai.org/news/amsterdam-court-meta-smart-glasses-ai-training-ban-2026)、[The Guardian / AP 奥特曼](https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai)、[TechRadar](https://www.techradar.com/pro/this-is-an-urgent-moment-for-ai-openai-ceo-sam-altman-says-a-new-federal-agency-is-needed-to-help-regulate-ai-claims-security-requires-the-attention-of-the-federal-government)。
+* **体坛趣闻与热议｜NFL 球员圣诞大餐吃胖要挨球队罚款；NBA 雄鹿队违规绕工资帽遭重罚**：美联社 12 月 24 日报道引发外网热议——NFL 球员合同设有严格称重条款，节后归队超标将直接罚款，比尔队主力 Dion Dawkins 调侃&quot;想多吃就得备好支票本&quot;；同周 NBA 亦对密尔沃基雄鹿队绕开工资帽签合同开出重磅罚单（罚款 1,500 万美元、没收 2031 与 2032 年首轮签，总经理 Jon Horst 停薪停职）。参考：[Boston 25 News / AP](https://www.boston25news.com/sports/eat-too-much-during/FVGZVQGXOI2QNPVSUJLY2QCO34/)、[Inc.](https://www.inc.com/christophercason/the-milwaukee-bucks-just-paid-15-million-for-a-lesson-in-short-term-thinking/91459133)。</itunes:summary>
+      <pubDate>Fri, 25 Dec 2026 06:25:00 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-25-kuaibao</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-25-kuaibao.mp3" length="6844168" type="audio/mpeg" />
+      <itunes:duration>00:06:47</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【好物专题】告别笔记软件涨价与限额：开源加密的跨平台笔记本 Joplin</title>
       <description>【本期章节】
