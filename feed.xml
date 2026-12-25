@@ -9,13 +9,72 @@
     <atom:link href="https://keshuichong-moming.github.io/daily-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
     <description>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</description>
-    <lastBuildDate>Fri, 25 Dec 2026 06:25:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 05:29:05 +0800</lastBuildDate>
     <itunes:author>打瞌睡</itunes:author>
     <itunes:summary>每天 5–8 分钟，每日快报与好物专题分期放送：快报单人干脆聊国际局势、金融股市与全网飙升热点，专题双人对谈用大白话讲透一个实用新工具。</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://keshuichong-moming.github.io/daily-podcast/cover-v3.jpg" />
     <itunes:category text="News" />
+    <item>
+      <title>【好物专题】跨品牌手机电脑打通：开源免费的无线遥控与联动神器 KDE Connect</title>
+      <description>【本期章节】
+00:00 开场钩子
+00:35 手机秒变电脑遥控器和传话筒
+01:58 同一个网才能连苹果端打折扣
+03:38 谁值得装谁直接用自带
+
+# 【好物专题】跨品牌手机电脑打通：开源免费的无线遥控与联动神器 KDE Connect
+
+本期介绍的实用工具是 **KDE Connect**（开源免费、无需账号、不经过云端服务器的跨平台设备联动工具，支持 Linux、Windows、macOS、Android 与 iOS，在同一个局域网 Wi-Fi 下直接加密通信）。
+
+* **官方网站与全平台下载**：[KDE Connect Download](https://kdeconnect.kde.org/download.html)
+* **项目介绍与社区说明**：[KDE Community Wiki - KDEConnect](https://community.kde.org/KDEConnect)
+* **GitHub 镜像仓库**：[KDE/kdeconnect-kde](https://github.com/KDE/kdeconnect-kde)
+
+**适用场景**：
+
+* **安卓 + Mac / Windows 混搭党福音**：镜像手机通知与验证码到电脑、互传文件与网页链接、电脑一键让静音手机响铃（找手机）
+* **手机变电脑遥控器**：充当无线触控板、无线键盘、PPT 演示翻页笔及音乐/视频媒体遥控器（特别适合笔记本接电视追剧或会议室投屏）
+* **轻量且隐私友好**：常驻后台资源占用极低，纯本地 Wi-Fi 直连，可在设置里按需单独开关每个插件（通知、剪贴板、遥控等）
+
+**注意事项**：
+
+* **网络前提**：双方必须处于同一局域网（同一 Wi-Fi）；切换移动数据、连接访客隔离网络或被防火墙拦截时无法发现设备（默认使用 UDP/TCP 端口 1714–1764）。
+* **不支持投屏操作手机 App**：定位是用手机遥控电脑及双向传信息，不像微软 Phone Link 那样支持在电脑窗口里打开手机应用或直接拨打语音电话。
+* **平台权限差异**：受新版 Android 隐私限制，剪贴板从&quot;电脑 → 手机&quot;为自动同步，而&quot;手机 → 电脑&quot;常需在 App 内手动点击推送；iOS 版（iOS 16+）虽可从 App Store 获取，但受系统后台限制功能远少于 Android 端，苹果全家桶用户优先使用原生生态功能即可。</description>
+      <itunes:summary>【本期章节】
+00:00 开场钩子
+00:35 手机秒变电脑遥控器和传话筒
+01:58 同一个网才能连苹果端打折扣
+03:38 谁值得装谁直接用自带
+
+# 【好物专题】跨品牌手机电脑打通：开源免费的无线遥控与联动神器 KDE Connect
+
+本期介绍的实用工具是 **KDE Connect**（开源免费、无需账号、不经过云端服务器的跨平台设备联动工具，支持 Linux、Windows、macOS、Android 与 iOS，在同一个局域网 Wi-Fi 下直接加密通信）。
+
+* **官方网站与全平台下载**：[KDE Connect Download](https://kdeconnect.kde.org/download.html)
+* **项目介绍与社区说明**：[KDE Community Wiki - KDEConnect](https://community.kde.org/KDEConnect)
+* **GitHub 镜像仓库**：[KDE/kdeconnect-kde](https://github.com/KDE/kdeconnect-kde)
+
+**适用场景**：
+
+* **安卓 + Mac / Windows 混搭党福音**：镜像手机通知与验证码到电脑、互传文件与网页链接、电脑一键让静音手机响铃（找手机）
+* **手机变电脑遥控器**：充当无线触控板、无线键盘、PPT 演示翻页笔及音乐/视频媒体遥控器（特别适合笔记本接电视追剧或会议室投屏）
+* **轻量且隐私友好**：常驻后台资源占用极低，纯本地 Wi-Fi 直连，可在设置里按需单独开关每个插件（通知、剪贴板、遥控等）
+
+**注意事项**：
+
+* **网络前提**：双方必须处于同一局域网（同一 Wi-Fi）；切换移动数据、连接访客隔离网络或被防火墙拦截时无法发现设备（默认使用 UDP/TCP 端口 1714–1764）。
+* **不支持投屏操作手机 App**：定位是用手机遥控电脑及双向传信息，不像微软 Phone Link 那样支持在电脑窗口里打开手机应用或直接拨打语音电话。
+* **平台权限差异**：受新版 Android 隐私限制，剪贴板从&quot;电脑 → 手机&quot;为自动同步，而&quot;手机 → 电脑&quot;常需在 App 内手动点击推送；iOS 版（iOS 16+）虽可从 App Store 获取，但受系统后台限制功能远少于 Android 端，苹果全家桶用户优先使用原生生态功能即可。</itunes:summary>
+      <pubDate>Sat, 26 Dec 2026 05:29:05 +0800</pubDate>
+      <guid isPermaLink="false">daily-podcast-2026-12-26-haowu</guid>
+      <enclosure url="https://github.com/keshuichong-moming/daily-podcast/releases/download/episodes-audio/2026-12-26-haowu.mp3" length="5015226" type="audio/mpeg" />
+      <itunes:duration>00:04:53</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>【每日快报】2026-12-25（周五·圣诞节）：中美贸易休战再延半年｜荷兰禁售Meta智能眼镜｜美股两连涨收官</title>
       <description>【本期章节】
