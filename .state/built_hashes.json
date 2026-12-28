@@ -1705,5 +1705,47 @@
       }
     ],
     "pub_date": "2026-12-28T06:35:46+08:00"
+  },
+  "2026-12-29-kuaibao": {
+    "hash": "c6ee6a7ee4d0776f76ab8d960269938e607feda1ebe7dfd57d72ced9aca84a10",
+    "duration_sec": 366,
+    "chapters": [
+      {
+        "title": "开场钩子",
+        "start_ms": 0,
+        "end_ms": 26865
+      },
+      {
+        "title": "今日速览",
+        "start_ms": 26865,
+        "end_ms": 62100
+      },
+      {
+        "title": "美军空袭古巴引发断交",
+        "start_ms": 62100,
+        "end_ms": 131415
+      },
+      {
+        "title": "全球股市承压稀土走强",
+        "start_ms": 131415,
+        "end_ms": 197590
+      },
+      {
+        "title": "新加坡起诉芯片转运案",
+        "start_ms": 197590,
+        "end_ms": 257845
+      },
+      {
+        "title": "化学教授当选塞国总统",
+        "start_ms": 257845,
+        "end_ms": 326560
+      },
+      {
+        "title": "三十秒带走三句话",
+        "start_ms": 326560,
+        "end_ms": 365535
+      }
+    ],
+    "pub_date": "2026-12-29T06:29:24+08:00"
   }
 }
