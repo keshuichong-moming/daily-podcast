@@ -267,3 +267,9 @@
 * 版本核实：4.0.2（2026-11-02 发布；4.0.0 重大重构版于 2026-09-03 发布）
 * 一句话概括：经典开源免费音频剪辑软件迎来 25 年最大翻新（重构 Qt 现代界面、深色模式、片段编组与实时音效），但新工程格式无法退回老版且部分老功能仍在陆续补齐。
 * 官方链接：https://github.com/audacity/audacity
+
+## 2026-12-31-kuaibao 【每日快报】强厄尔尼诺撕裂太平洋、美股三连跌失守五万点而A股权重护盘、谷歌两款Gemini模型代码遭窃、古驰母公司CEO失言引发公关危机
+* 国际气候：破纪录强厄尔尼诺推高全球气温再超工业化前 +2°C，太平洋东岸（厄瓜多尔、秘鲁、巴拉圭、加州）洪涝频发，西岸与南太平洋（斐济、汤加、菲律宾）严重干旱，多国展开联合救灾（https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific）。
+* 金融市场：12 月 30 日美股三连跌，道指跌 493.43 点失守 50,000 点，标普跌 0.84%、纳指跌 0.83%；12 月 30 日 A 股沪指涨 0.59% 报 3,583.57 点走三连阳，但超 4,100 只个股下跌，大盘权重护盘、科技股回调（https://www.ifnews.com/article/2026/12/30/898812.html）。
+* 科技安全：谷歌公开披露黑客利用员工凭证于 12 月 24–25 日入侵测试环境，窃取 Gemini 4 Hydrogen 与 Gemini 4 Carbon 源代码，系大型 AI 公司首次公开披露核心模型代码遭窃（https://mashable.com/tech/google-gemini-hack）。
+* 全网热议：古驰母公司开云集团 CEO 卢卡·德梅奥内部会议称顶级客户为"疯子"且"像奶牛一样挤"视频外泄，拖累股价盘中跌超 4%，本人发视频紧急道歉（https://www.theguardian.com/business/2026/dec/30/boss-of-gucci-owner-kering-top-customers-milk-like-cows-in-leaked-video）。
