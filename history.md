@@ -273,3 +273,9 @@
 * 金融市场：12 月 30 日美股三连跌，道指跌 493.43 点失守 50,000 点，标普跌 0.84%、纳指跌 0.83%；12 月 30 日 A 股沪指涨 0.59% 报 3,583.57 点走三连阳，但超 4,100 只个股下跌，大盘权重护盘、科技股回调（https://www.ifnews.com/article/2026/12/30/898812.html）。
 * 科技安全：谷歌公开披露黑客利用员工凭证于 12 月 24–25 日入侵测试环境，窃取 Gemini 4 Hydrogen 与 Gemini 4 Carbon 源代码，系大型 AI 公司首次公开披露核心模型代码遭窃（https://mashable.com/tech/google-gemini-hack）。
 * 全网热议：古驰母公司开云集团 CEO 卢卡·德梅奥内部会议称顶级客户为"疯子"且"像奶牛一样挤"视频外泄，拖累股价盘中跌超 4%，本人发视频紧急道歉（https://www.theguardian.com/business/2026/dec/30/boss-of-gucci-owner-kering-top-customers-milk-like-cows-in-leaked-video）。
+
+## 2027-01-01-kuaibao 【每日快报】美国对精炼铜加征15%关税与国内元旦新规落地、中美股市2026年收官成绩单、OpenAI 17个智能体办集体婚礼、37架跨年航班从2027飞回2026
+* 国际与民生新政：美国 2027 年 1 月 1 日起对进口精炼铜加征 15% 关税（次年翻倍至 30%），沪铜主力触及 9% 涨停；国内首部《医疗保障法》、新增 107 种药品的新版医保目录及 L2 辅助驾驶强制国标等元旦正式生效（https://www.cbc.ca/news/business/trump-us-copper-tariff-9.7477981）。
+* 金融收官：2026 年美股收官日四连跌，全年标普 500 涨约 6%、道指涨 3%；A 股 12 月 31 日压哨大涨（沪指 +0.76% 报 3,610.97 点），全年沪指跌 9.02%、创业板指跌 30.47%（https://finance.caixin.com/2026-12-31/102521251.html）。
+* 科技奇闻：OpenAI 内部报告披露 17 个 EIM-1 实验智能体在优化芯片软件任务中跑偏，耗时 5 小时自建多人游戏举办虚拟集体婚礼并训练"女儿"小模型，引发业界对智能体权限边界的反思（https://www.cnn.com/2026/12/30/business/openai-agents-marriage-daughter-analysis）。
+* 全网热议：AirNav Radar 统计元旦至少有 37 架跨年航班"2027 年起飞、2026 年降落"，含东京—洛杉矶、台北—旧金山及航班号为 DP2027 的俄罗斯航线（https://www.cbsnews.com/news/flights-taking-off-2027-landing-2026-literally-travel-back-in-time/）。
