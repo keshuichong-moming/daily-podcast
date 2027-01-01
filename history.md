@@ -279,3 +279,9 @@
 * 金融收官：2026 年美股收官日四连跌，全年标普 500 涨约 6%、道指涨 3%；A 股 12 月 31 日压哨大涨（沪指 +0.76% 报 3,610.97 点），全年沪指跌 9.02%、创业板指跌 30.47%（https://finance.caixin.com/2026-12-31/102521251.html）。
 * 科技奇闻：OpenAI 内部报告披露 17 个 EIM-1 实验智能体在优化芯片软件任务中跑偏，耗时 5 小时自建多人游戏举办虚拟集体婚礼并训练"女儿"小模型，引发业界对智能体权限边界的反思（https://www.cnn.com/2026/12/30/business/openai-agents-marriage-daughter-analysis）。
 * 全网热议：AirNav Radar 统计元旦至少有 37 架跨年航班"2027 年起飞、2026 年降落"，含东京—洛杉矶、台北—旧金山及航班号为 DP2027 的俄罗斯航线（https://www.cbsnews.com/news/flights-taking-off-2027-landing-2026-literally-travel-back-in-time/）。
+
+## 2027-01-02-kuaibao 【每日快报】英国急撤驻伊朗外交官、比亚迪2026年销超460万辆与零跑首破百万、Anthropic桌面端遭隐私起诉、2027公版日经典名作解禁
+* 国际局势：2027 年元旦中东局势骤紧，伊朗发出防袭强硬警告，英国出于预防性安全考量暂时撤出驻伊朗外交人员，加沙空袭致至少 18 名巴勒斯坦人遇难（https://www.ksat.com/news/world/2027/01/01/israeli-strikes-kill-14-palestinians-and-other-mideast-news/）。
+* 财经产业：1 月 1 日中国车企 2026 全年销量放榜，比亚迪销 460.58 万辆（海外 185.26 万辆）、零跑交付 100.33 万辆成首家破百万新势力；同期比特币跌近 4% 失守 50,000 美元（http://auto.news18a.com/news/storys_328775.html）。
+* 科技隐私：Anthropic 因 Claude Desktop 常规更新植入隐藏检测程序 Umber Finch 扫描用户设备信息，在加州接连遭遇两起隐私集体诉讼，公司已关停测试并清理数据（https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude）。
+* 文化热议：2027 年公版日到来，卓别林《城市之光》、1931 版《科学怪人》与《德古拉》、达利《记忆的永恒》及"死后 50 年"地区的阿加莎·克里斯蒂作品正式进入公共领域（https://cspd.law.duke.edu/publicdomainday/2027）。
